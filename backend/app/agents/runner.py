@@ -105,7 +105,12 @@ def summarize_update(node: str, update: dict[str, Any] | None) -> str:
     if node == "approval":
         return f"{(update.get('approval') or {}).get('action')}"
     if node == "finalize":
-        return short((update.get("notification") or {}).get("status"))
+        notification = update.get("notification") or {}
+        status = notification.get("status")
+        if status == "failed":
+            # the reviewer must see that the customer was NOT told, and why
+            return short(f"failed: {notification.get('error') or 'unknown error'}")
+        return short(status)
     return ""
 
 

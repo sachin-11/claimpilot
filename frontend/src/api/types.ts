@@ -163,6 +163,8 @@ export interface AuditLogEntry {
   created_at: string
   actor_type: string
   actor_id: string | null
+  /** the user's e-mail when actor_type is user */
+  actor_email?: string | null
   action: string
   entity_type: string
   entity_id: string

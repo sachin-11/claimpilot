@@ -26,11 +26,19 @@ class AuditLogOut(BaseModel):
     created_at: datetime
     actor_type: str
     actor_id: str | None
+    actor_email: str | None = None  # resolved for actor_type=user (actor_id is the user's UUID)
     action: str
     entity_type: str
     entity_id: str
     details: dict[str, Any]
     request_id: str | None
+
+
+def _as_uuid(value: str | None) -> UUID | None:
+    try:
+        return UUID(value) if value else None
+    except ValueError:
+        return None
 
 
 @router.get("/audit-logs")
@@ -74,6 +82,15 @@ async def audit_logs(
         .scalars()
         .all()
     )
+    user_ids = {
+        uid
+        for r in rows
+        if r.actor_type == ActorType.USER and (uid := _as_uuid(r.actor_id)) is not None
+    }
+    emails: dict[str, str] = {}
+    if user_ids:
+        found = await session.execute(select(User.id, User.email).where(User.id.in_(user_ids)))
+        emails = {str(uid): email for uid, email in found.all()}
     return {
         "total": total,
         "items": [
@@ -82,6 +99,9 @@ async def audit_logs(
                 created_at=r.created_at,
                 actor_type=r.actor_type.value,
                 actor_id=r.actor_id,
+                actor_email=emails.get(str(_as_uuid(r.actor_id)))
+                if r.actor_type == ActorType.USER
+                else None,
                 action=r.action,
                 entity_type=r.entity_type,
                 entity_id=r.entity_id,

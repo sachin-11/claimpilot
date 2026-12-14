@@ -30,7 +30,7 @@ from app.models import (
 
 @contextlib.asynccontextmanager
 async def api_client(
-    session: AsyncSession, runtime_holder: dict, user=None
+    session: AsyncSession, runtime_holder: dict, user=None, redis=None
 ) -> AsyncIterator[httpx.AsyncClient]:
     from app.core.config import Settings
 
@@ -43,6 +43,8 @@ async def api_client(
         return runtime_holder["runtime"]
 
     bypass_auth(app, user)
+    if redis is not None:
+        app.state.redis = redis
     app.dependency_overrides[get_session] = shared_session
     app.dependency_overrides[get_runtime] = runtime
     async with httpx.AsyncClient(
@@ -247,6 +249,64 @@ async def test_a_client_can_attach_right_after_process(session: AsyncSession) ->
             assert (await http.get(base)).status_code == 200  # no checkpoint written yet
             stream = await http.get(f"{base}/stream")
             assert stream.status_code == 200 and "event: awaiting_approval" in stream.text
+
+
+class DictRedis:
+    """The few Redis calls the process endpoint makes (get / set with nx / delete)."""
+
+    def __init__(self) -> None:
+        self.data: dict[str, str] = {}
+
+    async def get(self, key: str):
+        return self.data.get(key)
+
+    async def set(self, key: str, value: str, ex=None, nx: bool = False):
+        if nx and key in self.data:
+            return None
+        self.data[key] = value
+        return True
+
+    async def delete(self, key: str) -> int:
+        return int(self.data.pop(key, None) is not None)
+
+
+async def test_a_second_run_is_refused_while_one_is_active(session: AsyncSession) -> None:
+    """QA check b: "Run agents again" stayed enabled while a run was going; no duplicate runs."""
+    world = await make_agent_world(session)
+    redis = DictRedis()
+    async with mcp_world(session, FakeRag(world.chunk)) as provider:
+        runtime = AgentRuntime(
+            agent_deps(session, provider, standard_llm(str(world.chunk.id))), InMemorySaver()
+        )
+        async with api_client(
+            session, {"runtime": runtime}, current_user_for(world.reviewer), redis=redis
+        ) as http:
+            run_id = await start(http, runtime, world.claim.id)  # pauses at the approval
+            assert redis.data[f"claim:{world.claim.id}:latest_run"] == run_id
+            assert f"claim:{world.claim.id}:starting" not in redis.data  # lock released
+
+            again = await http.post(f"/claims/{world.claim.id}/process")
+            assert again.status_code == 409
+            assert "awaiting approval" in again.text
+            assert list(runtime.channels) == [run_id]  # no second run was started
+
+
+async def test_a_double_click_is_refused_while_the_first_start_is_in_flight(
+    session: AsyncSession,
+) -> None:
+    world = await make_agent_world(session)
+    redis = DictRedis()
+    redis.data[f"claim:{world.claim.id}:starting"] = "1"  # the first click holds the lock
+    async with mcp_world(session, FakeRag(world.chunk)) as provider:
+        runtime = AgentRuntime(
+            agent_deps(session, provider, standard_llm(str(world.chunk.id))), InMemorySaver()
+        )
+        async with api_client(
+            session, {"runtime": runtime}, current_user_for(world.reviewer), redis=redis
+        ) as http:
+            resp = await http.post(f"/claims/{world.claim.id}/process")
+    assert resp.status_code == 409 and "already starting" in resp.text
+    assert runtime.channels == {}
 
 
 # ------------------------------------------------------------------ separation of duties

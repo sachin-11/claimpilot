@@ -1,6 +1,7 @@
 import type { RunEvent, RunSnapshot } from '@/api/types'
 
-export type StepStatus = 'running' | 'done' | 'error'
+/** warning: the step finished but the reviewer must know something went wrong (e.g. the notification failed) */
+export type StepStatus = 'running' | 'done' | 'warning' | 'error'
 
 export interface ToolCall {
   tool: string
@@ -50,6 +51,19 @@ export function formatArgs(args: unknown): string {
 
 function asList(value: unknown): string[] {
   return Array.isArray(value) ? value.map(String) : []
+}
+
+/** Finalize reports "failed: <reason>" when the customer could not be notified (the claim stays settled). */
+export function stepFailedSoftly(node: string, summary: string): boolean {
+  return node === 'finalize' && summary.startsWith('failed')
+}
+
+/** The finalize summary from a snapshot: the notification status and, if it failed, why. */
+export function notificationSummary(snapshot: RunSnapshot): string {
+  const n = snapshot.notification
+  if (!n?.status) return ''
+  if (n.status !== 'failed') return String(n.status)
+  return `failed: ${typeof n.error === 'string' && n.error ? n.error : 'unknown error'}`
 }
 
 /**
@@ -108,9 +122,9 @@ export function buildTimeline(events: RunEvent[]): Timeline {
       case 'node_completed': {
         const node = String(data.node)
         const row = openRow(node) ?? open(node, at)
-        row.status = 'done'
-        row.endedAt = at
         row.summary = String(data.summary ?? '')
+        row.status = stepFailedSoftly(node, row.summary) ? 'warning' : 'done'
+        row.endedAt = at
         break
       }
       case 'awaiting_approval':
@@ -146,25 +160,34 @@ export function withModels(timeline: Timeline, snapshot: RunSnapshot | null | un
     ...timeline,
     steps: timeline.steps.map((step) => {
       const model = snapshot.models_used[step.node] ?? null
-      return { ...step, model, fallback: !!model && !!fallback && model === fallback }
+      const patched = { ...step, model, fallback: !!model && !!fallback && model === fallback }
+      // events from before the reason was sent say only "failed": take the reason from the checkpoint
+      if (step.node === 'finalize' && step.status === 'warning' && step.summary === 'failed') {
+        const summary = notificationSummary(snapshot)
+        if (summary) patched.summary = summary
+      }
+      return patched
     }),
   }
 }
 
 /** A finished run opened from scratch (no events kept): one row per completed step. */
 export function timelineFromSnapshot(snapshot: RunSnapshot): Timeline {
-  const steps: TimelineStep[] = snapshot.completed_steps.map((node, i) => ({
-    key: `${node}-${i}`,
-    node,
-    status: 'done',
-    startedAt: 0,
-    endedAt: null,
-    summary: '',
-    tools: [],
-    routing: null,
-    model: null,
-    fallback: false,
-  }))
+  const steps: TimelineStep[] = snapshot.completed_steps.map((node, i) => {
+    const summary = node === 'finalize' ? notificationSummary(snapshot) : ''
+    return {
+      key: `${node}-${i}`,
+      node,
+      status: stepFailedSoftly(node, summary) ? 'warning' : 'done',
+      startedAt: 0,
+      endedAt: null,
+      summary,
+      tools: [],
+      routing: null,
+      model: null,
+      fallback: false,
+    }
+  })
   const state: Timeline['state'] =
     snapshot.status === 'awaiting_approval'
       ? 'awaiting_approval'

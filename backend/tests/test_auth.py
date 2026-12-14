@@ -544,6 +544,8 @@ async def test_audit_log_filters(session: AsyncSession) -> None:
             await http.get("/admin/audit-logs", params={"actor_id": str(admin.id)}, headers=h)
         ).json()
         assert {i["action"] for i in mine["items"]} == {"login"}
+        # QA check d: the "Who" column can show the user, not only a UUID
+        assert {i["actor_email"] for i in mine["items"]} == {"admin@example.com"}
         future = (datetime.now(UTC) + timedelta(days=1)).isoformat()
         none = (await http.get("/admin/audit-logs", params={"since": future}, headers=h)).json()
         assert none["total"] == 0

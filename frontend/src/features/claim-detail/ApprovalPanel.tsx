@@ -27,12 +27,19 @@ const ACTION_LABEL: Record<ApprovalAction, string> = {
   rejected: 'Reject',
 }
 
+const CONFIRM_TITLE: Record<ApprovalAction, string> = {
+  approved: 'Approve this claim?',
+  edited: 'Approve with a new amount?',
+  rejected: 'Reject this claim?',
+}
+
 export function ApprovalPanel({
   claimId,
   runId,
   decision,
   claimedAmount,
   uploadedByMe,
+  customerLinked,
   onDone,
 }: {
   claimId: string
@@ -40,6 +47,8 @@ export function ApprovalPanel({
   decision: DecisionDraft
   claimedAmount: number
   uploadedByMe: boolean
+  /** false when the claim has no customer record: there is nobody to notify */
+  customerLinked: boolean
   onDone: () => void
 }) {
   const admin = isAdmin(useAuth((s) => s.user))
@@ -164,7 +173,7 @@ export function ApprovalPanel({
       <Dialog
         open={confirming !== null}
         onClose={() => setConfirming(null)}
-        title={`${ACTION_LABEL[action]} this claim?`}
+        title={CONFIRM_TITLE[action]}
         footer={
           <>
             <Button onClick={() => setConfirming(null)} disabled={mutation.isPending}>
@@ -184,7 +193,11 @@ export function ApprovalPanel({
         {action === 'edited' && confirming && (
           <p className="mt-2 font-medium">New amount: {formatINR(confirming.amount)}</p>
         )}
-        <p className="mt-2 text-muted">The customer is notified, and this cannot be undone.</p>
+        <p className="mt-2 text-muted">
+          {customerLinked
+            ? 'The customer is notified, and this cannot be undone.'
+            : 'No customer is linked to this claim, so no notification can be sent. This cannot be undone.'}
+        </p>
       </Dialog>
     </Card>
   )

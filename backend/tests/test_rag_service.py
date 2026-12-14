@@ -12,6 +12,11 @@ from app.core.config import get_settings
 from app.core.redis import create_redis
 from app.ingestion.pipeline import IngestionPipeline, IngestResult
 from app.rag.answerer import (
+    STREAMING_SYSTEM,
+    STRUCTURED_SYSTEM,
+    Answerer,
+    StreamingAnswer,
+    chunks_for_clause_mentions,
     format_clauses,
     insufficient_answer,
     validate_answer,
@@ -424,6 +429,83 @@ async def test_stream_marks_insufficient_context_and_drops_bad_markers(session_f
     assert events[-1].event == "done"
     assert done["insufficient_context"] is True and done["answer"] == "Not covered [9]."
     assert done["citations"] == []  # [9] points at no clause
+
+
+def test_clause_mentions_resolve_to_the_chunk_that_holds_the_clause() -> None:
+    """QA bug 2: the model wrote "Clause 7.19" instead of [n]; the chat showed no citation."""
+    chunks = [
+        make_chunk(1, content="3.26. ICU Charges means ...\n3.27. Day care ..."),
+        make_chunk(
+            2,
+            content="7.16 War ...\n\n7.19 Treatment taken outside the geographical limits of India",
+        ),
+        make_chunk(3, content="Section 7.19 is mentioned here only in the middle of a line"),
+    ]
+    text = "Treatment abroad is excluded under Clause 7.19."
+    assert chunks_for_clause_mentions(text, chunks) == [2]
+    # a number no chunk starts a line with, or one found in two chunks, is not guessed
+    assert chunks_for_clause_mentions("see clause 9.9", chunks) == []
+    twice = [*chunks, make_chunk(4, content="7.19 duplicate heading")]
+    assert chunks_for_clause_mentions(text, twice) == []
+    # 7.1 must not match a 7.19 heading
+    assert chunks_for_clause_mentions("clause 7.1", chunks) == []
+
+
+async def test_streamed_answer_cites_a_clause_named_without_a_marker() -> None:
+    chunks = [
+        make_chunk(1, content="4.1 Hospitalisation expenses ..."),
+        make_chunk(
+            2, content="7.16 War ...\n7.19 Treatment taken outside the geographical limits of India"
+        ),
+    ]
+    tokens = ["Treatment abroad is excluded. ", "Clause 7.19 excludes treatment outside India."]
+    answerer = Answerer(lambda: FakeChat(stream_tokens=tokens), rag_settings())
+    stream = StreamingAnswer(answerer, "Is treatment abroad covered?", chunks)
+
+    assert "".join([t async for t in stream.tokens()]).startswith("Treatment abroad is excluded.")
+
+    answer = stream.outcome.answer
+    assert answer.insufficient_context is False
+    assert [c.chunk_id for c in answer.citations] == [chunks[1].chunk_id]
+    assert answer.confidence == "medium"
+
+
+async def test_streamed_not_covered_answer_gets_no_guessed_citation() -> None:
+    chunks = [
+        make_chunk(1, content="7.19 Treatment taken outside the geographical limits of India")
+    ]
+    tokens = [
+        "INSUFFICIENT:",
+        " The text does not mention car insurance (clause 7.19 is unrelated).",
+    ]
+    answerer = Answerer(lambda: FakeChat(stream_tokens=tokens), rag_settings())
+    stream = StreamingAnswer(answerer, "Does it cover car insurance?", chunks)
+    _ = [t async for t in stream.tokens()]
+
+    assert stream.outcome.answer.insufficient_context is True
+    assert stream.outcome.answer.citations == []
+
+
+async def test_streamed_exclusion_with_sentinel_and_marker_is_an_answer() -> None:
+    """Seen live on gpt-4o-mini: "INSUFFICIENT: ... is excluded [1]"; the UI showed "not covered"."""
+    chunks = [
+        make_chunk(1, content="7.19 Treatment taken outside the geographical limits of India")
+    ]
+    tokens = ["INSUFFICIENT:", " Treatment outside India is excluded [1]."]
+    answerer = Answerer(lambda: FakeChat(stream_tokens=tokens), rag_settings())
+    stream = StreamingAnswer(answerer, "Is treatment abroad covered?", chunks)
+    text = "".join([t async for t in stream.tokens()])
+
+    answer = stream.outcome.answer
+    assert "INSUFFICIENT" not in text  # the sentinel is never shown
+    assert answer.answer == "Treatment outside India is excluded [1]."
+    assert answer.insufficient_context is False
+    assert [c.chunk_id for c in answer.citations] == [chunks[0].chunk_id]
+
+
+def test_rule_two_says_an_exclusion_is_an_answer() -> None:
+    for system in (STREAMING_SYSTEM, STRUCTURED_SYSTEM):
+        assert "An exclusion IS an answer" in system
 
 
 async def test_stream_error_becomes_an_error_event(session_factory) -> None:

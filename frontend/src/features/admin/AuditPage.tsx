@@ -82,7 +82,13 @@ export default function AuditPage() {
                     <td className="whitespace-nowrap px-4 py-2.5 text-muted">{formatDateTime(entry.created_at)}</td>
                     <td className="px-4 py-2.5">
                       <Badge>{entry.actor_type}</Badge>
-                      {entry.actor_id && <span className="ml-1.5 text-xs text-muted">{entry.actor_id.slice(0, 18)}</span>}
+                      {entry.actor_email ? (
+                        <span className="ml-1.5 text-xs text-muted" title={entry.actor_id ?? undefined}>
+                          {entry.actor_email}
+                        </span>
+                      ) : (
+                        entry.actor_id && <span className="ml-1.5 text-xs text-muted">{entry.actor_id.slice(0, 18)}</span>
+                      )}
                     </td>
                     <td className="px-4 py-2.5 font-medium">{entry.action}</td>
                     <td className="px-4 py-2.5">

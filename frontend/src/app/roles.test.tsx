@@ -70,7 +70,7 @@ const decision = {
 
 describe('approval panel permissions', () => {
   const panel = (uploadedByMe: boolean) => (
-    <ApprovalPanel claimId="c1" runId="r1" decision={decision} claimedAmount={70000} uploadedByMe={uploadedByMe} onDone={() => {}} />
+    <ApprovalPanel claimId="c1" runId="r1" decision={decision} claimedAmount={70000} uploadedByMe={uploadedByMe} customerLinked onDone={() => {}} />
   )
 
   it('explains why an officer cannot decide the claim they uploaded, and offers no buttons', () => {
