@@ -23,6 +23,7 @@ from app.rag.answerer import (
 )
 from app.rag.cache import SemanticCache
 from app.rag.reranker import CohereReranker, NoopReranker
+from app.rag.rewriter import needs_rewrite
 from app.rag.schemas import ChatTurn, Citation, PolicyAnswer
 from app.rag.service import RetrievalService
 
@@ -252,6 +253,46 @@ async def test_follow_up_is_rewritten_into_a_standalone_question(session_factory
     assert "Is cosmetic surgery covered?" in chat.calls_of("text")[0][1].content
 
 
+async def test_standalone_question_is_not_rewritten_even_with_history(session_factory) -> None:
+    """QA: after two other questions, "What is the initial waiting period?" was rewritten to
+    "... for the insurance policy?" and clause 6.2 fell out of the top results."""
+    chat = FakeChat(
+        structured=cites_first(), text="What is the initial waiting period for the policy?"
+    )
+    standalone = "What is the waiting period for cataract surgery?"
+    embeddings = FakeEmbeddings({standalone: QUERY_VEC})
+    service = make_service(session_factory, chat=chat, embeddings=embeddings)
+    history = [
+        ChatTurn(role="user", content="Is treatment abroad covered?"),
+        ChatTurn(role="assistant", content="It is excluded [1]."),
+    ]
+
+    result = await service.answer(standalone, ["POL-A"], chat_history=history, use_cache=False)
+
+    assert chat.calls_of("text") == []  # no rewrite call
+    assert embeddings.calls == [standalone]  # searched exactly as typed
+    assert result.rewritten_query is None
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("What is the initial waiting period?", False),
+        ("Is cosmetic surgery covered?", False),
+        ("Is treatment abroad covered?", False),
+        ("What is the room rent limit per day?", False),
+        ("and for cataract?", True),
+        ("What about maternity?", True),
+        ("Is it covered for my mother?", True),
+        ("How long is that waiting period?", True),
+        ("Does it cover car insurance?", True),
+        ("cataract?", True),  # too short to stand alone
+    ],
+)
+def test_needs_rewrite_only_for_messages_that_point_back(query: str, expected: bool) -> None:
+    assert needs_rewrite(query) is expected
+
+
 async def test_multi_query_is_off_by_default_and_merges_variants_when_on(session_factory) -> None:
     chat = FakeChat(
         structured=cites_first(), text="cataract eye surgery wait\nlens operation delay"
@@ -326,6 +367,76 @@ async def test_cache_hit_on_near_identical_query_miss_on_other_filter_or_topic(
     assert not other_policy.cache_hit  # same text, different policy filter
     assert not other_topic.cache_hit
     assert len(chat.calls_of("structured")) == 3  # first + other_policy + other_topic
+
+
+async def test_answers_cached_by_older_answer_logic_are_not_served(session_factory, redis) -> None:
+    """QA: a stale "not covered" answer kept coming back from the cache after the exclusion fix."""
+    client, prefix = redis
+    chat = FakeChat(structured=cites_first())
+    embeddings = FakeEmbeddings({"q": vec(c=1)})
+    settings = rag_settings(cache_prefix=prefix)
+
+    old = make_service(
+        session_factory,
+        chat=chat,
+        embeddings=embeddings,
+        cache_prefix=prefix,
+        cache=SemanticCache(client, settings, version="old-logic"),
+    )
+    await old.answer("q", ["POL-A"])
+    assert (await old.answer("q", ["POL-A"])).cache_hit  # same logic: served
+
+    new = make_service(
+        session_factory,
+        chat=chat,
+        embeddings=embeddings,
+        cache_prefix=prefix,
+        cache=SemanticCache(client, settings, version="new-logic"),
+    )
+    assert not (await new.answer("q", ["POL-A"])).cache_hit  # changed logic: answered again
+
+
+def test_answer_fingerprint_changes_with_the_prompts_and_the_logic_version(monkeypatch) -> None:
+    from app.rag import answerer
+
+    base = answerer.answer_fingerprint()
+    assert base == answerer.answer_fingerprint()  # stable between processes / calls
+    # the cache namespaces its keys with the fingerprint by default
+    assert SemanticCache(None, rag_settings(cache_prefix="p")).namespace.startswith(f"p:v{base}-")
+    monkeypatch.setattr(answerer, "ANSWER_LOGIC_VERSION", answerer.ANSWER_LOGIC_VERSION + 1)
+    bumped = answerer.answer_fingerprint()
+    monkeypatch.setattr(answerer, "STREAMING_SYSTEM", answerer.STREAMING_SYSTEM + " changed")
+    assert len({base, bumped, answerer.answer_fingerprint()}) == 3
+
+
+@pytest.mark.parametrize(
+    "unsure",
+    [
+        PolicyAnswer(
+            answer="Not covered by the text.", insufficient_context=True, confidence="low"
+        ),
+        PolicyAnswer(answer="Maybe.", confidence="low"),
+    ],
+)
+async def test_not_covered_or_low_confidence_answers_are_not_cached(
+    session_factory, redis, unsure
+) -> None:
+    """QA: a wrong "not covered" answer was cached and served again in a new chat."""
+    chat = FakeChat(structured=unsure)
+    embeddings = FakeEmbeddings({"q": vec(c=1)})
+    service, _ = cached_service(session_factory, redis, chat, embeddings)
+
+    await service.answer("q", ["POL-A"])
+    again = await service.answer("q", ["POL-A"])
+
+    assert not again.cache_hit
+    assert len(chat.calls_of("structured")) == 2  # answered afresh
+
+
+def test_prompt_applies_general_clauses_and_lists_every_period() -> None:
+    for system in (STREAMING_SYSTEM, STRUCTURED_SYSTEM):
+        assert "a fever is an illness" in system
+        assert "48 Months waiting period" in system and "give every one of them" in system
 
 
 async def test_cache_can_be_bypassed(session_factory, redis) -> None:

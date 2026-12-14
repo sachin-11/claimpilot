@@ -4,12 +4,14 @@ Entries are stored per policy filter (the sorted policy codes, or "*" for all po
 compares the new query embedding with the cached ones of the SAME filter and hits when the cosine
 similarity reaches CACHE_SIM_THRESHOLD.
 
-Redis layout (prefix = CACHE_PREFIX):
+Redis layout (p = CACHE_PREFIX + ":v" + answer fingerprint, so a change to the prompts or to
+ANSWER_LOGIC_VERSION starts an empty namespace and stale answers are never served):
     {p}:entry:{id}          JSON {embedding, result}            TTL = CACHE_TTL_SECONDS
     {p}:idx:{filter}        sorted set of entry ids by time     (per-filter index, trimmed)
     {p}:policy:{code}       set of entry ids that used that policy (for invalidation)
 """
 
+import hashlib
 import json
 import logging
 import time
@@ -19,12 +21,33 @@ from collections.abc import Sequence
 import numpy as np
 from redis.asyncio import Redis
 
+from app.rag.answerer import answer_fingerprint
 from app.rag.config import RagSettings
 from app.rag.schemas import PolicyAnswerResult
 
 logger = logging.getLogger(__name__)
 
 ALL_POLICIES = "*"
+
+
+def retrieval_fingerprint(settings: RagSettings) -> str:
+    """Settings that change which clauses an answer is built from (a different reranker or depth
+    gives different answers, so their cached answers must not be mixed)."""
+    parts = (
+        settings.vector_search_enabled,
+        settings.keyword_search_enabled,
+        settings.vector_top_k,
+        settings.keyword_top_k,
+        settings.fused_top_k,
+        settings.rrf_k,
+        settings.keep_top_per_retriever,
+        settings.keep_vector_top_in_results,
+        settings.aspect_queries,
+        settings.reranker,
+        settings.rerank_top_n,
+        settings.multi_query,
+    )
+    return hashlib.sha256(repr(parts).encode()).hexdigest()[:8]
 
 
 def filter_key(policy_codes: Sequence[str] | None) -> str:
@@ -37,18 +60,24 @@ def cosine(a: np.ndarray, b: np.ndarray) -> float:
 
 
 class SemanticCache:
-    def __init__(self, redis: Redis, settings: RagSettings):
+    def __init__(self, redis: Redis, settings: RagSettings, *, version: str | None = None):
         self.redis = redis
         self.settings = settings
+        # answers made by older prompts / answer logic / retrieval settings live under another
+        # namespace: never served
+        self.namespace = (
+            f"{settings.cache_prefix}:v{version or answer_fingerprint()}"
+            f"-{retrieval_fingerprint(settings)}"
+        )
 
     def _entry(self, entry_id: str) -> str:
-        return f"{self.settings.cache_prefix}:entry:{entry_id}"
+        return f"{self.namespace}:entry:{entry_id}"
 
     def _index(self, key: str) -> str:
-        return f"{self.settings.cache_prefix}:idx:{key}"
+        return f"{self.namespace}:idx:{key}"
 
     def _policy(self, code: str) -> str:
-        return f"{self.settings.cache_prefix}:policy:{code}"
+        return f"{self.namespace}:policy:{code}"
 
     async def lookup(
         self, policy_codes: Sequence[str] | None, embedding: Sequence[float]

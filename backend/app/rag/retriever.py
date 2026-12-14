@@ -81,8 +81,13 @@ def rrf_fuse(
     *,
     k: int = 60,
     top_k: int = 20,
+    keep_per_list: int = 0,
 ) -> list[RetrievedChunk]:
-    """Reciprocal Rank Fusion: score = sum over lists of 1 / (k + rank)."""
+    """Reciprocal Rank Fusion: score = sum over lists of 1 / (k + rank).
+
+    `keep_per_list`: the first N hits of each list are always among the `top_k` returned (in fused
+    order), so one strong signal is not averaged away by a weak rank in the other list. Paraphrases
+    move the keyword rank much more than the vector rank; the reranker then decides."""
     merged: dict[UUID, RetrievedChunk] = {}
     for hits, field_name in ((vector_hits, "vector_rank"), (keyword_hits, "keyword_rank")):
         for rank, hit in enumerate(hits, start=1):
@@ -97,7 +102,70 @@ def rrf_fuse(
             str(c.chunk_id),
         ),
     )
-    return ordered[:top_k]
+    if keep_per_list <= 0:
+        return ordered[:top_k]
+    protected = {h.chunk_id for hits in (vector_hits, keyword_hits) for h in hits[:keep_per_list]}
+    chosen: set[UUID] = set(protected)
+    for chunk in ordered:  # fill the remaining places in fused order
+        if len(chosen) >= top_k:
+            break
+        chosen.add(chunk.chunk_id)
+    return [c for c in ordered if c.chunk_id in chosen]
+
+
+def keep_chunks(
+    ranked: Sequence[RetrievedChunk], must_keep: Sequence[RetrievedChunk], *, top_n: int
+) -> list[RetrievedChunk]:
+    """`ranked[:top_n]` with every chunk of `must_keep` present: missing ones replace the
+    lowest-ranked entries that are not themselves in `must_keep`, and go last (the ranking of the
+    rest is kept)."""
+    result = list(ranked)[:top_n]
+    if top_n <= 0:
+        return result
+    keep_ids = {c.chunk_id for c in must_keep}
+    present = {c.chunk_id for c in result}
+    for chunk in must_keep:
+        if chunk.chunk_id in present:
+            continue
+        if len(result) >= top_n:
+            for i in range(len(result) - 1, -1, -1):
+                if result[i].chunk_id not in keep_ids:
+                    result.pop(i)
+                    break
+            else:
+                break  # everything left is protected
+        result.append(chunk)
+        present.add(chunk.chunk_id)
+    return result
+
+
+def keep_best_vector_hits(
+    ranked: Sequence[RetrievedChunk],
+    candidates: Sequence[RetrievedChunk],
+    *,
+    top_n: int,
+    keep: int,
+) -> list[RetrievedChunk]:
+    """`ranked` (the reranker's top-n) with the `keep` best vector hits among `candidates` put
+    back if the reranker dropped them. They replace the lowest-ranked entries and go last, so the
+    reranker's order is kept for everything else."""
+    return keep_chunks(ranked, best_vector_hits(candidates, keep), top_n=top_n)
+
+
+def best_vector_hits(candidates: Sequence[RetrievedChunk], keep: int) -> list[RetrievedChunk]:
+    """The candidates whose vector rank is within the first `keep` (best first, no duplicates)."""
+    if keep <= 0:
+        return []
+    seen: set[UUID] = set()
+    best: list[RetrievedChunk] = []
+    for c in sorted(
+        (c for c in candidates if c.vector_rank is not None and c.vector_rank <= keep),
+        key=lambda c: c.vector_rank or 0,
+    ):
+        if c.chunk_id not in seen:
+            seen.add(c.chunk_id)
+            best.append(c)
+    return best
 
 
 def merge_ranked(
@@ -240,7 +308,11 @@ class Retriever:
         start = time.perf_counter()
         with span("rag.fuse"):
             fused = rrf_fuse(
-                vector_hits, keyword_hits, k=self.settings.rrf_k, top_k=self.settings.fused_top_k
+                vector_hits,
+                keyword_hits,
+                k=self.settings.rrf_k,
+                top_k=self.settings.fused_top_k,
+                keep_per_list=self.settings.keep_top_per_retriever,
             )
         timings["fuse"] = round((time.perf_counter() - start) * 1000, 1)
         return HybridResult(chunks=fused, timings_ms=timings, warnings=warnings)

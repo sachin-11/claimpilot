@@ -1,6 +1,7 @@
 """Query rewriting: follow-ups -> standalone questions, and optional multi-query."""
 
 import logging
+import re
 from collections.abc import Callable
 
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -25,6 +26,60 @@ MULTI_QUERY_SYSTEM = (
 )
 
 
+# Words that point back into the conversation. A question without any of them already stands on
+# its own and is searched as typed: rewriting it only adds words ("... for the insurance policy")
+# that can push the right clause out of the top results (QA: "What is the initial waiting period?"
+# after two other questions lost clause 6.2).
+_REFERENCE_RE = re.compile(
+    r"\b(it|its|it's|this|that|these|those|they|them|their|there|same|above|previous|earlier|"
+    r"also|too|else|another|again|one|ones|he|she|his|her|him)\b",
+    re.IGNORECASE,
+)
+_FOLLOW_UP_START_RE = re.compile(r"^\s*(and|or|but|so|what about|how about|then)\b", re.IGNORECASE)
+_MIN_STANDALONE_WORDS = 4
+
+
+# A question that says how long ago the policy started ("two weeks after buying", "10 days ago",
+# "within a month", "right after I took the policy") is about the initial waiting period, whatever
+# illness it names. The illness and "hospitalised" dominate the search, so the waiting-period
+# clause was not retrieved at all (QA: dengue two weeks after buying -> "not covered").
+_NUM = r"(?:\d+|a|an|one|two|three|four|five|six|few|couple of)"
+_UNIT = r"(?:day|days|week|weeks|fortnight|month|months)"
+# buying / starting the policy (not "after discharge" or "after admission")
+_PURCHASE = r"(?:buy|buying|bought|purchas\w*|take|taking|took|start\w*|join\w*|issued)"
+_THE_POLICY = r"(?:the|my|this|our|a)\s+(?:new\s+)?(?:policy|cover|insurance)"
+_STARTED = rf"(?:(?:i\s+|we\s+)?{_PURCHASE}|{_THE_POLICY})"
+_TIMING_PATTERNS = [
+    rf"\b{_NUM}\s+{_UNIT}\s+(?:after|since|into)\s+{_STARTED}",  # two weeks after buying
+    rf"\b{_PURCHASE}\b[^.?!]{{0,40}}?\b{_NUM}\s+{_UNIT}\s+ago\b",  # bought it 10 days ago
+    rf"\bwithin\s+(?:the\s+)?(?:first\s+)?{_NUM}?\s*{_UNIT}\s+(?:of|after|from)\s+{_STARTED}",
+    rf"\b(?:first|initial|opening)\s+(?:\d+\s+)?{_UNIT}\s+(?:of|after|in|under)\s+{_THE_POLICY}",
+    rf"\b(?:right|just|soon|immediately|shortly)\s+after\s+{_STARTED}",  # right after I took
+    rf"\b(?:just|recently|newly)\s+{_PURCHASE}\b",  # just bought
+]
+_TIMING_RE = re.compile("|".join(f"(?:{p})" for p in _TIMING_PATTERNS), re.IGNORECASE)
+WAITING_PERIOD_QUERY = (
+    "waiting period for treatment of any illness from the first policy commencement date"
+)
+
+
+def aspect_queries(query: str) -> list[str]:
+    """Extra searches for an aspect the question implies but does not name (no LLM call).
+
+    Today one aspect: time since the policy started -> the initial waiting period. The best hit of
+    each extra search is kept in the final clauses, so the answer step can apply it."""
+    return [WAITING_PERIOD_QUERY] if _TIMING_RE.search(query) else []
+
+
+def needs_rewrite(query: str) -> bool:
+    """True when the message likely depends on the conversation (a pronoun, "and for X?", or too
+    short to stand alone). Deterministic, so a standalone question costs no LLM call."""
+    words = re.findall(r"[\w']+", query)
+    if len(words) < _MIN_STANDALONE_WORDS:
+        return True
+    return bool(_REFERENCE_RE.search(query) or _FOLLOW_UP_START_RE.search(query))
+
+
 def _text(message) -> str:  # type: ignore[no-untyped-def]
     content = message.content
     if isinstance(content, list):  # some providers return content blocks
@@ -40,9 +95,9 @@ class QueryRewriter:
         self.settings = settings
 
     async def rewrite(self, query: str, history: list[ChatTurn] | None) -> str:
-        """Standalone version of `query`. With no history nothing is rewritten and no LLM call
-        is made (saves a round trip on first questions)."""
-        if not history:
+        """Standalone version of `query`. With no history, or a question that already stands on
+        its own, nothing is rewritten and no LLM call is made."""
+        if not history or not needs_rewrite(query):
             return query
         recent = history[-self.settings.max_history_turns :]
         transcript = "\n".join(f"{turn.role}: {turn.content}" for turn in recent)

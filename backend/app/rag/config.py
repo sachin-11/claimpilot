@@ -19,6 +19,16 @@ class RagSettings(BaseSettings):
     keyword_top_k: int = 20
     fused_top_k: int = 20
     rrf_k: int = 60
+    # The top hits of EACH search always reach the reranker, whatever their fused rank. RRF
+    # averages the two ranks, so a clause that is vector #1 but keyword #23 (it lacks the query's
+    # words, e.g. "initial" vs "First Thirty Days") fell below FUSED_TOP_K and was never reranked.
+    keep_top_per_retriever: int = 3
+    # The best vector hits always stay in the final top-n, after reranking too. The cross-encoder
+    # misses "any illness" -> "a fever" (scored the right clause 0.0001 and dropped it), embeddings
+    # do not. 0 = off.
+    keep_vector_top_in_results: int = 1
+    # extra deterministic searches for implied aspects (time since purchase -> waiting period)
+    aspect_queries: bool = True
     hnsw_ef_search: int = 100  # candidates the HNSW index looks at before filters apply
     max_keyword_terms: int = 12
 
