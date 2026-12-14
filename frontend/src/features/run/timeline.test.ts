@@ -127,3 +127,50 @@ describe('tool arguments', () => {
     expect(t.steps[0]?.tools[0]?.args).toBe('claim_number=CLM-014')
   })
 })
+
+describe('failed customer notification (QA bug 1)', () => {
+  const reason = 'Claim CLM-031 is not linked to a customer.'
+
+  it('marks a live finalize row as a warning, not a green tick', () => {
+    const t = buildTimeline([
+      ev('node_started', { node: 'finalize' }),
+      ev('tool_called', { agent: 'finalize', tool: 'send_status_update', args: { template: 'documents_requested' } }),
+      ev('node_completed', { node: 'finalize', summary: `failed: ${reason}` }),
+      ev('completed', {}),
+    ])
+    expect(t.steps[0]).toMatchObject({ node: 'finalize', status: 'warning', summary: `failed: ${reason}` })
+    expect(t.state).toBe('completed')
+  })
+
+  it('keeps a sent notification as done', () => {
+    const t = buildTimeline([
+      ev('node_started', { node: 'finalize' }),
+      ev('node_completed', { node: 'finalize', summary: 'sent_mock' }),
+    ])
+    expect(t.steps[0]?.status).toBe('done')
+  })
+
+  it('takes the reason from the snapshot when an older event says only "failed"', () => {
+    const live = buildTimeline([
+      ev('node_started', { node: 'finalize' }),
+      ev('node_completed', { node: 'finalize', summary: 'failed' }),
+    ])
+    const t = withModels(
+      live,
+      snapshot({ status: 'completed', notification: { status: 'failed', template: 'documents_requested', error: reason } }),
+    )
+    expect(t.steps[0]).toMatchObject({ status: 'warning', summary: `failed: ${reason}` })
+  })
+
+  it('shows the failure and its reason when the run is opened from the snapshot', () => {
+    const t = timelineFromSnapshot(
+      snapshot({
+        status: 'completed',
+        completed_steps: ['intake', 'decision', 'approval', 'finalize'],
+        notification: { status: 'failed', template: 'documents_requested', error: reason },
+      }),
+    )
+    expect(t.steps.find((s) => s.node === 'finalize')).toMatchObject({ status: 'warning', summary: `failed: ${reason}` })
+    expect(t.steps.find((s) => s.node === 'intake')?.status).toBe('done')
+  })
+})

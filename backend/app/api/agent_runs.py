@@ -1,6 +1,7 @@
 """Agent runs on a claim: start, stream (SSE), inspect, and the human approval."""
 
 import asyncio
+import contextlib
 import json
 import logging
 from collections.abc import AsyncIterator
@@ -129,6 +130,45 @@ def bind_run_trace(request: Request, run_id: str) -> None:
     request.state.trace_id = trace_id_for(run_id)
 
 
+# a run in one of these states still owns the claim: a second run would race it (or, after the
+# approval interrupt, try processing again and fail the claim)
+ACTIVE_RUN_STATUSES = frozenset({"queued", "running", "awaiting_approval"})
+START_LOCK_SECONDS = 15
+
+
+async def _claim_start_lock(request: Request, runtime: AgentRuntime, claim_id: UUID) -> bool:
+    """409 when the claim already has an active run or another start is in flight (double click).
+
+    Returns True when this request holds the start lock (release it after the run is recorded).
+    Redis down: fail open like the rate limits, the claim state machine still guards the writes."""
+    try:
+        redis = request.app.state.redis
+        latest = await redis.get(f"claim:{claim_id}:latest_run")
+    except Exception:  # noqa: BLE001
+        logger.warning("run_guard_unavailable", exc_info=True)
+        return False
+    if latest:
+        latest = latest.decode() if isinstance(latest, bytes) else str(latest)
+        try:
+            status = (await runtime.get_run_state(latest))["status"]
+        except RunNotFoundError:
+            status = None
+        if status in ACTIVE_RUN_STATUSES:
+            raise HTTPException(
+                409, f"This claim already has a run that is {status.replace('_', ' ')}."
+            )
+    try:
+        acquired = await redis.set(
+            f"claim:{claim_id}:starting", "1", nx=True, ex=START_LOCK_SECONDS
+        )
+    except Exception:  # noqa: BLE001
+        logger.warning("run_guard_unavailable", exc_info=True)
+        return False
+    if not acquired:
+        raise HTTPException(409, "A run for this claim is already starting.")
+    return True
+
+
 @router.post("/{claim_id}/process", status_code=202)
 async def process_claim(
     request: Request,
@@ -136,15 +176,21 @@ async def process_claim(
     runtime: AgentRuntime = Depends(get_runtime),
     user: CurrentUser = Depends(llm_guard),
 ) -> ProcessResponse:
+    locked = await _claim_start_lock(request, runtime, claim_id)
     try:
-        run_id = await runtime.start_run(claim_id, user_id=str(user.id))
-    except RunNotFoundError as exc:
-        raise HTTPException(404, str(exc)) from exc
-    bind_run_trace(request, run_id)
-    try:  # so a reload of the claim page finds the run that is still going
-        await request.app.state.redis.set(f"claim:{claim_id}:latest_run", run_id, ex=7 * 86400)
-    except Exception:  # noqa: BLE001 - only a hint
-        logger.warning("latest_run_hint_failed", exc_info=True)
+        try:
+            run_id = await runtime.start_run(claim_id, user_id=str(user.id))
+        except RunNotFoundError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        bind_run_trace(request, run_id)
+        try:  # so a reload of the claim page finds the run that is still going
+            await request.app.state.redis.set(f"claim:{claim_id}:latest_run", run_id, ex=7 * 86400)
+        except Exception:  # noqa: BLE001 - only a hint
+            logger.warning("latest_run_hint_failed", exc_info=True)
+    finally:
+        if locked:
+            with contextlib.suppress(Exception):
+                await request.app.state.redis.delete(f"claim:{claim_id}:starting")
     return ProcessResponse(claim_id=claim_id, run_id=run_id)
 
 

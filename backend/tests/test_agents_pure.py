@@ -814,3 +814,22 @@ def test_amount_checks_follow_the_calculation() -> None:
     assert [c.result for c in got] == ["partial", "partial"]
     assert "deduction" in got[0].explanation and got[1].explanation == "x"  # already consistent
     assert reconcile_amount_checks([wrongly_failed], None)[0].result == "fail"  # nothing to compare
+
+
+# ---------------------------------------------------------------- finalize summary (QA bug 1)
+
+
+def test_finalize_summary_shows_a_failed_notification_and_its_reason() -> None:
+    from app.agents.runner import summarize_update
+
+    update = {
+        "notification": {
+            "status": "failed",
+            "template": "documents_requested",
+            "error": "Claim CLM-031 is not linked to a customer.",
+        }
+    }
+    assert (
+        summarize_update("finalize", update) == "failed: Claim CLM-031 is not linked to a customer."
+    )
+    assert summarize_update("finalize", {"notification": {"status": "sent_mock"}}) == "sent_mock"

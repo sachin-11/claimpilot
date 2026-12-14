@@ -14,7 +14,7 @@ export default function AdminLayout() {
   return (
     <>
       <PageHeader title="Admin" subtitle="Policies, audit trail, LLM spend and evaluation results." />
-      <nav aria-label="Admin sections" className="mb-5 flex gap-1 overflow-x-auto border-b border-line">
+      <nav aria-label="Admin sections" className="mb-5 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line">
         {links.map((link) => (
           <NavLink
             key={link.to}

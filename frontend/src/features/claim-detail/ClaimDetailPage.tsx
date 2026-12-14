@@ -23,6 +23,7 @@ import { DecisionTab } from './DecisionTab'
 import { DocumentViewer, type DocumentTarget } from './DocumentViewer'
 import { ExtractionTab } from './ExtractionTab'
 import { HistorySection } from './HistorySection'
+import { payableTile } from './payable'
 import { claimKey, runKey, useClaim, useExtraction, useRunSnapshot } from './queries'
 import { RiskTab } from './RiskTab'
 
@@ -85,9 +86,7 @@ function SummaryStrip({ run, onOpen }: { run: RunSnapshot; onOpen: (tab: TabId) 
   const applicable = (run.coverage ?? []).filter((c) => c.applies)
   const passed = applicable.filter((c) => c.result === 'pass').length
   const score = run.risk?.score ?? null
-  const claimed = Number(decision.claimed_amount)
-  const payable = Number(decision.payable_amount)
-  const cut = claimed > 0 ? Math.round(((claimed - payable) / claimed) * 100) : 0
+  const payable = payableTile(decision)
   const riskTone = score === null ? '' : score >= 50 ? 'text-bad' : score >= 25 ? 'text-warn' : 'text-ok'
   const tile = 'rounded-lg border border-line bg-surface p-3 text-left transition-colors hover:bg-surface-2'
   return (
@@ -99,9 +98,11 @@ function SummaryStrip({ run, onOpen }: { run: RunSnapshot; onOpen: (tab: TabId) 
         </div>
       </button>
       <button type="button" className={tile} onClick={() => onOpen('decision')}>
-        <p className="text-xs text-muted">Payable</p>
-        <p className="text-xl font-semibold tabular-nums text-accent">{formatINR(payable)}</p>
-        <p className="text-xs text-muted">{cut > 0 ? `${cut}% below the ${formatINR(claimed)} claimed` : 'Full amount claimed'}</p>
+        <p className="text-xs text-muted">Draft payable</p>
+        <p className="text-xl font-semibold tabular-nums text-accent" data-testid="draft-payable">
+          {formatINR(payable.amount)}
+        </p>
+        <p className="text-xs text-muted">{payable.caption}</p>
       </button>
       <button type="button" className={tile} onClick={() => onOpen('coverage')}>
         <p className="text-xs text-muted">Coverage checks</p>
@@ -159,8 +160,10 @@ function ClaimScreen({ claim }: { claim: ClaimDetail }) {
   const run = snapshot.data
   const awaiting = claim.status === 'awaiting_approval' && run?.status === 'awaiting_approval' && run.decision
   const canStart =
-    ['submitted', 'failed', 'documents_requested'].includes(claim.status) &&
-    !(runId && timeline.state === 'running' && stream.connection !== 'failed' && claim.status === 'processing')
+    // processing without a live run: extracted only (upload "extract" mode) or a run that died mid-way
+    ['submitted', 'processing', 'failed', 'documents_requested'].includes(claim.status) &&
+    // a run that is still going owns the claim, even while the status still reads "submitted" (queued, intake)
+    !(runId && timeline.state === 'running' && stream.connection !== 'failed')
 
   const tabs = [
     { id: 'extraction' as const, label: 'Extraction' },
@@ -190,6 +193,7 @@ function ClaimScreen({ claim }: { claim: ClaimDetail }) {
               decision={run.decision!}
               claimedAmount={Number(claim.claimed_amount)}
               uploadedByMe={claim.uploaded_by_me}
+              customerLinked={claim.customer != null}
               onDone={refreshAll}
             />
           )}

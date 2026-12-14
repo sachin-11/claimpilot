@@ -20,6 +20,8 @@ const NODE_LABEL: Record<string, string> = {
 function StepIcon({ step }: { step: TimelineStep }) {
   if (step.status === 'running') return <Loader2 className="size-5 animate-spin text-info" aria-label="Running" />
   if (step.status === 'error') return <AlertTriangle className="size-5 text-bad" aria-label="Failed" />
+  if (step.status === 'warning')
+    return <AlertTriangle className="size-5 text-warn" aria-label="Finished with a problem" />
   return <CheckCircle2 className="size-5 text-ok" aria-label="Done" />
 }
 
@@ -58,7 +60,7 @@ const TOOL_LABEL: Record<string, string> = {
   search_policy: 'Searched the policy wording',
   update_claim_status: 'Updated the claim status',
   save_decision_draft: 'Saved the draft decision',
-  send_status_update: 'Notified the customer',
+  send_status_update: 'Called the notification service',
 }
 
 const RESULT_TONE: Record<string, 'ok' | 'bad' | 'warn' | 'neutral'> = {
@@ -130,6 +132,23 @@ function StepSummary({ summary }: { summary: string }) {
   )
 }
 
+/** "sent_mock" -> customer notified; "failed: <reason>" -> a warning the reviewer cannot miss. */
+function FinalizeSummary({ step }: { step: TimelineStep }) {
+  if (step.status === 'warning') {
+    const reason = step.summary.replace(/^failed:?\s*/, '')
+    return (
+      <p role="status" className="mt-1.5 rounded-md bg-warn-soft px-3 py-2 text-warn" data-testid="notify-failed">
+        <strong>The customer was not notified.</strong> {reason}
+      </p>
+    )
+  }
+  return (
+    <p className="mt-1 text-fg/80">
+      Customer notified <span className="text-muted">({humanize(step.summary)})</span>
+    </p>
+  )
+}
+
 function Step({ step, last }: { step: TimelineStep; last: boolean }) {
   const duration = durationMs(step)
   return (
@@ -152,7 +171,11 @@ function Step({ step, last }: { step: TimelineStep; last: boolean }) {
             {duration !== null && <span>{formatDuration(duration)}</span>}
           </span>
         </div>
-        {step.summary && <StepSummary summary={step.summary} />}
+        {step.node === 'finalize' && step.summary ? (
+          <FinalizeSummary step={step} />
+        ) : (
+          step.summary && <StepSummary summary={step.summary} />
+        )}
         {step.routing && (
           <p className="mt-1 text-fg/80">
             Next:{' '}
