@@ -247,6 +247,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Feedback
+         * @description How often the human reviewer agreed with the agents' draft over the last `days` days, broken
+         *     down by draft decision, deduction rule and risk flag, with the latest disagreements. In
+         *     production this is the ground truth the golden set only approximates.
+         */
+        get: operations["feedback_admin_feedback_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/policies/ingest": {
         parameters: {
             query?: never;
@@ -517,6 +539,27 @@ export interface paths {
         put?: never;
         /** Process Claim */
         post: operations["process_claim_claims__claim_id__process_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/claims/{claim_id}/runs/{run_id}/continue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Continue Run
+         * @description Take a `stalled` run (its process died mid-node) up again from its last checkpoint. Only the
+         *     claim's latest run: continuing an older one would race the newer run for the claim.
+         */
+        post: operations["continue_run_claims__claim_id__runs__run_id__continue_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1677,6 +1720,39 @@ export interface operations {
             };
         };
     };
+    feedback_admin_feedback_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     start_ingestion_policies_ingest_post: {
         parameters: {
             query?: never;
@@ -2161,6 +2237,38 @@ export interface operations {
             header?: never;
             path: {
                 claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProcessResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    continue_run_claims__claim_id__runs__run_id__continue_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+                run_id: string;
             };
             cookie?: never;
         };

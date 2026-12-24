@@ -269,7 +269,16 @@ any node --fails--> error -> END          nodes: nodes/{intake,coverage,risk,dec
   and resume still work; the event buffer is gone, the stream replays the current state).
 - **Tests:** `test_agents_pure.py`, `test_agents_graph.py` (real MCP servers in memory + test DB + scripted fake
   LLM, `tests/agent_helpers.py`), `test_agents_api.py`. Checkpoints in the test DB are committed: use fresh run ids.
-- Not covered: resuming a run killed MID-node (status `stalled`); one active run per claim is not enforced.
+- One active run per claim: `POST /process` returns 409 while the latest run (Redis `claim:<id>:latest_run`) is queued / running /
+  awaiting approval, and a 15 s `starting` lock stops double clicks (QA round 1).
+- Stalled runs (the process died mid-node, nothing executes the run): `POST /claims/{id}/runs/{run_id}/continue` (only the claim's
+  latest run, only when `stalled`) -> `AgentRuntime.continue_run` re-dispatches from the last checkpoint (the cut-off node runs again,
+  finished ones do not; safe because agent writes are idempotent). The worker enqueues it under a new job id `<run>:<epoch>:continue-<x>`
+  (stored as `job` in the run meta; `recovery.py` reads it). The claim page shows a "Continue run" button for a stalled run.
+- Bug found while testing this (fixed): the coverage ReAct subgraph (`react.py`) inherited the parent's checkpointer, so a coverage
+  node re-executed in a NEW invocation (continue, or the worker's orphan recovery after SIGKILL) replayed the finished loop without
+  calling the tools -> no tool records -> every citation dropped -> all checks `unclear` -> flag_for_review. Now compiled with
+  `checkpointer=False`. An in-process RetryPolicy retry was not affected.
 
 ### What the end-to-end runs showed (real LLM gpt-4o-mini + real MCP servers + Postgres checkpoints)
 - CLM-014 (POL-AS room rent Rs 8,400/day vs Rs 5,000 limit): `partial_approve`, payable Rs 53,666.86 (golden 53,666),
@@ -494,3 +503,15 @@ agent state, are typed by hand in `src/api/types.ts`). Details and layout: `fron
   viewer shows the document type instead of a file name; the audit log shows actor ids, not names; the first agent run after a cold start is slow
   (the coverage step took 21 s once, the whole run ~6 s afterwards; probably first-use loading, not investigated); no pagination of the decision history; no mobile-specific layout for the
   two-column claim screen (it stacks below 1280 px) and the mobile layout was only checked by reading the CSS, not in a phone-sized browser.
+
+## Reviewer feedback + reliability (after Module 12) - branch `feat/feedback-loop-reliability`
+- **Reviewer feedback loop** (`agents/feedback.py`, pure): every approval is compared with the draft it settled -> `accepted` /
+  `amount_changed` / `overturned` / `flag_resolved` (a flag_for_review draft has nothing to agree with and is left out of the agreement rate).
+  `GET /admin/feedback?days=30` (admin): totals (agreement rate, overturn rate, mean / net amount change), breakdowns by draft decision,
+  deduction rule (`claim_decisions.deductions[].clause`) and risk flag (worst agreement first), the latest disagreements with the
+  reviewer's internal note. UI: Admin -> Reviewer feedback. On approval the run's Langfuse trace gets scores `review_outcome` (categorical)
+  and `human_agreement` (1/0). Coverage check results live only in the checkpoint, so there is no per-check breakdown yet.
+- **Fallback chaos test** (`tests/test_chaos_fallback.py`): the real `build_chat_model` (OpenAI + breaker, Groq fallback) drives the real graph
+  with every OpenAI call failing: same decision and amount as the healthy run, the breaker stops calling OpenAI after 3 failures, every node
+  reports the fallback model. The production Groq key is still the invalid one (see Module 9), so this proves the wiring, not the live key.
+

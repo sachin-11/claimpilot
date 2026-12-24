@@ -416,3 +416,111 @@ async def test_an_admin_who_did_not_upload_needs_no_override(session: AsyncSessi
             select(AuditLog).where(AuditLog.action == "separation_of_duties_override")
         )
     ).first() is None
+
+
+async def test_a_run_that_died_mid_node_is_continued_from_its_checkpoint(
+    session: AsyncSession,
+) -> None:
+    """The process dies inside the coverage node (the run's task is cancelled from outside while the
+    model call hangs, as on SIGKILL / OOM). A new process sees the run as `stalled`; POST .../continue
+    takes it up from the last checkpoint: intake is not run again, coverage is, and the run reaches
+    the approval."""
+    import asyncio
+
+    from app.agents.nodes.coverage import CoverageLLMOutput
+
+    world = await make_agent_world(session)
+    chunk_id = str(world.chunk.id)
+    saver = InMemorySaver()
+    redis = DictRedis()
+    in_flight = asyncio.Event()
+
+    class Hangs:
+        async def ainvoke(self, _messages):
+            in_flight.set()
+            await asyncio.Event().wait()  # never answers
+
+    class DyingLLM(type(standard_llm(chunk_id))):  # ScriptedLLM
+        def with_structured_output(self, schema, **kw):
+            return (
+                Hangs()
+                if schema is CoverageLLMOutput
+                else super().with_structured_output(schema, **kw)
+            )
+
+    script = standard_llm(chunk_id)
+    dying = DyingLLM(structured=script.structured, react=script.react)
+    async with mcp_world(session, FakeRag(world.chunk)) as provider:
+        before = AgentRuntime(agent_deps(session, provider, dying), saver)
+        holder = {"runtime": before}
+        async with api_client(
+            session, holder, current_user_for(world.reviewer), redis=redis
+        ) as http:
+            resp = await http.post(f"/claims/{world.claim.id}/process")
+            run_id = resp.json()["run_id"]
+            await asyncio.wait_for(in_flight.wait(), 10)
+            task = before.channels[run_id].task
+            task.cancel()  # the process goes away mid-node
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
+
+            healthy = standard_llm(chunk_id)
+            after = AgentRuntime(agent_deps(session, provider, healthy), saver)  # new process
+            holder["runtime"] = after
+            base = f"/claims/{world.claim.id}/runs/{run_id}"
+            stalled = (await http.get(base)).json()
+            assert stalled["status"] == "stalled"
+            # risk (same super-step as coverage) finished and kept its result; coverage never did
+            assert "coverage" not in stalled["completed_steps"]
+            assert stalled["completed_steps"][0] == "intake"
+            risk_done_before = "risk" in stalled["completed_steps"]
+
+            resp = await http.post(f"{base}/continue")
+            assert resp.status_code == 202 and resp.json()["run_id"] == run_id
+            await after.channels[run_id].task
+            done = (await http.get(base)).json()
+            assert f"claim:{world.claim.id}:starting" not in redis.data  # lock released
+            # a run that is not stalled (any more) cannot be continued
+            refused = await http.post(f"{base}/continue")
+            assert refused.status_code == 409 and "not stalled" in refused.text
+
+    assert done["status"] == "awaiting_approval"
+    assert done["decision"]["decision"] == "partial_approve"
+    assert done["completed_steps"].count("intake") == 1  # not repeated
+    assert "coverage" in done["completed_steps"]
+    # coverage ran again on the new process, including its policy search (citations need the
+    # tool results of THIS execution; replaying the old ReAct loop used to drop them all)
+    assert "react" in healthy.calls and "CoverageLLMOutput" in healthy.calls
+    assert all(c["cited_clauses"] for c in done["coverage"] if c["applies"])
+    assert done["completed_steps"].count("risk") == 1
+    if risk_done_before:  # finished work is not redone
+        assert "RiskLLMOutput" not in healthy.calls
+    assert (await session.get(Claim, world.claim.id)).status == ClaimStatus.AWAITING_APPROVAL
+
+
+async def test_only_the_latest_run_of_a_claim_can_be_continued(session: AsyncSession) -> None:
+    world = await make_agent_world(session)
+    redis = DictRedis()
+    redis.data[f"claim:{world.claim.id}:latest_run"] = "a-newer-run"
+    async with mcp_world(session, FakeRag(world.chunk)) as provider:
+        runtime = AgentRuntime(
+            agent_deps(session, provider, standard_llm(str(world.chunk.id))), InMemorySaver()
+        )
+        run_id = "old-" + world.claim.claim_number
+        await runtime.graph.aupdate_state(  # a checkpoint that stopped after intake
+            runtime._config(run_id),
+            {
+                "claim_id": str(world.claim.id),
+                "claim_number": world.claim.claim_number,
+                "run_id": run_id,
+                "completed_steps": ["intake"],
+            },
+            as_node="intake",
+        )
+        assert (await runtime.get_run_state(run_id))["status"] == "stalled"
+        async with api_client(
+            session, {"runtime": runtime}, current_user_for(world.reviewer), redis=redis
+        ) as http:
+            resp = await http.post(f"/claims/{world.claim.id}/runs/{run_id}/continue")
+    assert resp.status_code == 409 and "newer run" in resp.text
+    assert run_id not in runtime.channels  # nothing was started

@@ -177,8 +177,15 @@ class AgentRuntime:
         return claim, policy_code
 
     async def start_run(self, claim_id: UUID, user_id: str | None = None) -> str:
-        claim, policy_code = await self.claim_and_policy(claim_id)
         run_id = uuid.uuid4().hex
+        initial, meta = await self._start_input(claim_id, run_id, user_id)
+        await self._dispatch("start", run_id, initial, meta)
+        return run_id
+
+    async def _start_input(
+        self, claim_id: UUID, run_id: str, user_id: str | None
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        claim, policy_code = await self.claim_and_policy(claim_id)
         initial: ClaimState = {
             "claim_id": str(claim.id),
             "claim_number": claim.claim_number,
@@ -193,8 +200,21 @@ class AgentRuntime:
             "policy_code": policy_code,
             "user_id": user_id,
         }
-        await self._dispatch("start", run_id, dict(initial), meta)
-        return run_id
+        return dict(initial), meta
+
+    async def continue_run(self, run_id: str, user_id: str | None = None) -> None:
+        """Take a `stalled` run (its process died mid-node and nothing is executing it) up again
+        from its last checkpoint: the node that was cut off runs again, finished ones do not. Safe
+        because every write the agents make is idempotent (MCP idempotency keys per run)."""
+        snapshot = await self.get_run_state(run_id)
+        if snapshot["status"] != "stalled":
+            raise RunStateError(f"run {run_id} is '{snapshot['status']}', not stalled")
+        if not snapshot["claim_id"]:
+            raise RunStateError(f"run {run_id} has no claim to continue")
+        # the start input too: a run that died before its first checkpoint starts from the top
+        initial, meta = await self._start_input(UUID(snapshot["claim_id"]), run_id, user_id)
+        logger.warning("run_continued", extra={"run_id": run_id, "next": snapshot["next"]})
+        await self._dispatch("continue", run_id, initial, meta)
 
     async def resume_run(self, run_id: str, approval: HumanApproval) -> None:
         snapshot = await self.get_run_state(run_id)
@@ -213,7 +233,12 @@ class AgentRuntime:
     ) -> None:
         """Hand a start / resume to whatever executes it: a background task in this process here,
         a Redis job for the worker in `QueuedAgentRuntime`."""
-        run_input = payload if kind == "start" else Command(resume=payload)
+        if kind == "start":
+            run_input: Any = payload
+        elif kind == "resume":
+            run_input = Command(resume=payload)
+        else:  # continue: from the checkpoint (None), or the start input if there is none yet
+            run_input = await self._input_for("start", run_id, payload)
         self._launch(run_id, run_input, **meta)
 
     async def execute(
@@ -415,7 +440,7 @@ class AgentRuntime:
         elif "finalize" in steps:
             status = "completed"
         else:
-            status = "stalled"  # e.g. the process died mid-run: not resumable from here
+            status = "stalled"  # the process died mid-run: `continue_run` takes it up again
         return {
             "run_id": run_id,
             "claim_id": values.get("claim_id"),

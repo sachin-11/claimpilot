@@ -1,6 +1,6 @@
 """Admin only: audit-log search, LLM spend and user management."""
 
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID
 
@@ -11,10 +11,20 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.agents.feedback import Review, summarize
 from app.auth.deps import CurrentUser, require_admin
 from app.core.db import get_session
 from app.core.eval_results import EvalNotFoundError, list_eval_runs, read_eval_run
-from app.models import ActorType, AuditLog, Claim, ClaimStatus, User, UserRole
+from app.models import (
+    ActorType,
+    AuditLog,
+    Claim,
+    ClaimApproval,
+    ClaimDecision,
+    ClaimStatus,
+    User,
+    UserRole,
+)
 from app.observability.usage import IST, read_runs, read_spend, today
 from app.repositories.audit import AuditLogRepository
 
@@ -294,3 +304,44 @@ async def metrics_summary(
         "runs_today": runs,
         "claims_by_status": by_status,
     }
+
+
+# ------------------------------------------------------------------ reviewer feedback
+
+
+@router.get("/feedback")
+async def feedback(
+    days: int = Query(30, ge=1, le=365), session: AsyncSession = Depends(get_session)
+) -> dict[str, Any]:
+    """How often the human reviewer agreed with the agents' draft over the last `days` days, broken
+    down by draft decision, deduction rule and risk flag, with the latest disagreements. In
+    production this is the ground truth the golden set only approximates."""
+    since = datetime.now(UTC) - timedelta(days=days)
+    rows = (
+        await session.execute(
+            select(ClaimApproval, ClaimDecision, Claim.claim_number, Claim.claimed_amount)
+            .join(ClaimDecision, ClaimDecision.id == ClaimApproval.decision_id)
+            .join(Claim, Claim.id == ClaimApproval.claim_id)
+            .where(ClaimApproval.created_at >= since)
+            .order_by(ClaimApproval.created_at)
+        )
+    ).all()
+    reviews = [
+        Review(
+            claim_number=claim_number,
+            run_id=decision.agent_run_id,
+            draft=decision.decision.value,
+            draft_amount=decision.payable_amount,
+            claimed_amount=claimed,
+            action=approval.action.value,
+            final_amount=approval.final_amount,
+            reviewed_at=approval.created_at,
+            comment=approval.comment,
+            deduction_rules=tuple(
+                str(d.get("clause")) for d in decision.deductions or [] if d.get("clause")
+            ),
+            risk_flags=tuple(str(f) for f in decision.risk_flags or []),
+        )
+        for approval, decision, claim_number, claimed in rows
+    ]
+    return {"days": days, **summarize(reviews)}

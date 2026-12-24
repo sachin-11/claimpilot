@@ -240,3 +240,46 @@ export interface RunEvent {
   data: Record<string, unknown>
   receivedAt: number
 }
+
+export type ReviewOutcome = 'accepted' | 'amount_changed' | 'overturned' | 'flag_resolved'
+
+export interface FeedbackTally {
+  reviewed: number
+  accepted: number
+  amount_changed: number
+  overturned: number
+  flag_resolved: number
+  agreement_rate: number | null
+}
+
+export interface FeedbackGroup extends FeedbackTally {
+  key: string
+}
+
+export interface FeedbackDisagreement {
+  claim_number: string
+  run_id: string | null
+  outcome: ReviewOutcome
+  draft: string
+  draft_amount: string | null
+  action: 'approved' | 'rejected' | 'edited'
+  final_amount: string | null
+  claimed_amount: string | null
+  amount_delta: string | null
+  comment: string | null
+  reviewed_at: string
+}
+
+export interface FeedbackResponse {
+  days: number
+  totals: FeedbackTally & {
+    decided: number
+    overturn_rate: number | null
+    mean_abs_amount_change: string | null
+    net_amount_change: string | null
+  }
+  by_draft_decision: FeedbackGroup[]
+  by_deduction_rule: FeedbackGroup[]
+  by_risk_flag: FeedbackGroup[]
+  recent_disagreements: FeedbackDisagreement[]
+}

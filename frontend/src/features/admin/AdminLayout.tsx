@@ -8,12 +8,13 @@ const links = [
   { to: 'audit', label: 'Audit log' },
   { to: 'usage', label: 'Usage' },
   { to: 'evals', label: 'Evaluations' },
+  { to: 'feedback', label: 'Reviewer feedback' },
 ]
 
 export default function AdminLayout() {
   return (
     <>
-      <PageHeader title="Admin" subtitle="Policies, audit trail, LLM spend and evaluation results." />
+      <PageHeader title="Admin" subtitle="Policies, audit trail, LLM spend, evaluation results and reviewer feedback." />
       <nav aria-label="Admin sections" className="mb-5 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line">
         {links.map((link) => (
           <NavLink
