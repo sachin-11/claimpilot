@@ -7,6 +7,7 @@ status and events come from Redis instead of from an in-process task."""
 import asyncio
 import logging
 import time
+import uuid
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -29,11 +30,22 @@ class QueuedAgentRuntime(AgentRuntime):
     async def _dispatch(
         self, kind: str, run_id: str, payload: dict[str, Any], meta: dict[str, Any]
     ) -> None:
-        epoch = START_EPOCH if kind == "start" else RESUME_EPOCH
-        await self.bus.set_meta(run_id, state="queued", epoch=epoch, kind=kind, **meta)
-        # One job per run and phase: enqueueing the same one twice is a no-op (None comes back)
+        if kind == "continue":
+            # the phase the run stalled in; a new job id, because the old job's result is still
+            # stored and arq would refuse the same id again
+            epoch = int((await self.bus.get_meta(run_id)).get("epoch") or START_EPOCH)
+            job_kind = "start" if epoch == START_EPOCH else "resume"
+            job_id = f"{run_id}:{epoch}:continue-{uuid.uuid4().hex[:8]}"
+        else:
+            epoch = START_EPOCH if kind == "start" else RESUME_EPOCH
+            job_kind = kind
+            # One job per run and phase: enqueueing the same one twice is a no-op (None comes back)
+            job_id = f"{run_id}:{epoch}"
+        await self.bus.set_meta(
+            run_id, state="queued", epoch=epoch, kind=kind, job=job_id, worker="", **meta
+        )
         job = await self.queue.enqueue_job(
-            JOB_START, kind, run_id, payload, meta, _job_id=f"{run_id}:{epoch}"
+            JOB_START, job_kind, run_id, payload, meta, _job_id=job_id
         )
         logger.info(
             "run_enqueued",

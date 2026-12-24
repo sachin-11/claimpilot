@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.approvals import ApprovalConflictError, record_approval
 from app.agents.deps import AgentDeps
+from app.agents.feedback import classify
 from app.agents.outcome import ApprovalError
 from app.agents.runner import AgentRuntime, RunNotFoundError, RunStateError
 from app.agents.state import HumanApproval
@@ -26,7 +27,7 @@ from app.core.config import get_settings
 from app.core.db import get_session
 from app.core.llm import get_chat_model
 from app.models import ActorType, Claim
-from app.observability.tracing import trace_id_for
+from app.observability.tracing import score_trace, trace_id_for
 from app.repositories.audit import AuditLogRepository
 from app.worker.bus import RunBus
 from app.worker.runtime import QueuedAgentRuntime
@@ -84,6 +85,23 @@ async def build_runtime(app) -> AgentRuntime:  # type: ignore[no-untyped-def]
 class ProcessResponse(BaseModel):
     claim_id: UUID
     run_id: str
+
+
+def _score_review(run_id: str, decision: dict, action: str, amount: Decimal | None) -> None:
+    """The reviewer's verdict on the draft, as a score on the run's trace (no-op without tracing):
+    `review_outcome` (accepted / amount_changed / overturned / flag_resolved) and `human_agreement`
+    (1 / 0; not set for a flag_for_review draft, which had nothing to agree with)."""
+    draft_amount = decision.get("payable_amount")
+    outcome = classify(
+        decision["decision"],
+        None if draft_amount is None else Decimal(str(draft_amount)),
+        action,
+        amount,
+    )
+    trace_id = trace_id_for(run_id)
+    score_trace(trace_id, "review_outcome", outcome)
+    if outcome != "flag_resolved":
+        score_trace(trace_id, "human_agreement", 1.0 if outcome == "accepted" else 0.0)
 
 
 class ApproveRequest(BaseModel):
@@ -194,6 +212,39 @@ async def process_claim(
     return ProcessResponse(claim_id=claim_id, run_id=run_id)
 
 
+@router.post(
+    "/{claim_id}/runs/{run_id}/continue", status_code=202, dependencies=[Depends(bind_run_trace)]
+)
+async def continue_run(
+    request: Request,
+    claim_id: UUID,
+    run_id: str,
+    runtime: AgentRuntime = Depends(get_runtime),
+    user: CurrentUser = Depends(llm_guard),
+) -> ProcessResponse:
+    """Take a `stalled` run (its process died mid-node) up again from its last checkpoint. Only the
+    claim's latest run: continuing an older one would race the newer run for the claim."""
+    snapshot = await _owned_run(runtime, claim_id, run_id)
+    if snapshot["status"] != "stalled":
+        raise HTTPException(409, f"run is '{snapshot['status']}', not stalled")
+    latest = None
+    with contextlib.suppress(Exception):  # Redis down: no hint, the start lock below fails open
+        raw = await request.app.state.redis.get(f"claim:{claim_id}:latest_run")
+        latest = raw.decode() if isinstance(raw, bytes) else raw
+    if latest and latest != run_id:
+        raise HTTPException(409, "A newer run exists for this claim; continue that one instead.")
+    locked = await _claim_start_lock(request, runtime, claim_id)
+    try:
+        await runtime.continue_run(run_id, user_id=str(user.id))
+    except RunStateError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    finally:
+        if locked:
+            with contextlib.suppress(Exception):
+                await request.app.state.redis.delete(f"claim:{claim_id}:starting")
+    return ProcessResponse(claim_id=claim_id, run_id=run_id)
+
+
 async def _owned_run(runtime: AgentRuntime, claim_id: UUID, run_id: str) -> dict:
     try:
         snapshot = await runtime.get_run_state(run_id)
@@ -296,6 +347,8 @@ async def approve_run(
     except ApprovalConflictError as exc:
         raise HTTPException(409, str(exc)) from exc
 
+    if not already:
+        _score_review(run_id, decision, approval.action, amount)
     if override:
         await AuditLogRepository(session).log(
             actor_type=ActorType.USER,

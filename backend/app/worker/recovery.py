@@ -42,7 +42,7 @@ async def recover_orphans(ctx: dict[str, Any]) -> int:
             continue
         if await redis.exists(ALIVE_PREFIX + worker):
             continue  # its worker is alive
-        job_id = f"{run_id}:{int(meta.get('epoch') or 0)}"
+        job_id = meta.get("job") or f"{run_id}:{int(meta.get('epoch') or 0)}"
         if await redis.zscore(ctx.get("queue_name") or QUEUE_NAME, job_id) is None:
             # not queued any more: the job ended without marking the run, nothing to take again
             await bus.set_meta(run_id, state="idle", status="stalled")

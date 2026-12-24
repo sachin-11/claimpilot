@@ -18,6 +18,7 @@ const AdminPolicies = lazy(() => import('@/features/admin/PoliciesPage'))
 const AdminAudit = lazy(() => import('@/features/admin/AuditPage'))
 const AdminUsage = lazy(() => import('@/features/admin/UsagePage'))
 const AdminEvals = lazy(() => import('@/features/admin/EvalsPage'))
+const AdminFeedback = lazy(() => import('@/features/admin/FeedbackPage'))
 
 const Loading = () => (
   <div className="space-y-3" role="status" aria-label="Loading">
@@ -53,6 +54,7 @@ export function App() {
                 <Route path="audit" element={<AdminAudit />} />
                 <Route path="usage" element={<AdminUsage />} />
                 <Route path="evals" element={<AdminEvals />} />
+                <Route path="feedback" element={<AdminFeedback />} />
               </Route>
               <Route path="*" element={<EmptyState title="Page not found" />} />
             </Route>

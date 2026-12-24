@@ -49,8 +49,10 @@ export function useRunStream(
   claimId: string | undefined,
   runId: string | null | undefined,
   onFinished?: () => void,
+  /** bump to reconnect to the same run (it was continued after stalling) */
+  attempt = 0,
 ): Result {
-  const key = claimId && runId ? `${claimId}/${runId}` : null
+  const key = claimId && runId ? `${claimId}/${runId}#${attempt}` : null
   const [state, setState] = useState<StreamState>({ key: null, events: [], connection: 'idle' })
   const onFinishedRef = useRef(onFinished)
   useEffect(() => {

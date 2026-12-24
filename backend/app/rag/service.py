@@ -17,8 +17,8 @@ from app.rag.answerer import Answerer, AnswerGenerationError
 from app.rag.cache import SemanticCache
 from app.rag.config import RagSettings, get_rag_settings
 from app.rag.reranker import Reranker, build_reranker
-from app.rag.retriever import Retriever, merge_ranked
-from app.rag.rewriter import QueryRewriter
+from app.rag.retriever import Retriever, best_vector_hits, keep_chunks, merge_ranked
+from app.rag.rewriter import QueryRewriter, aspect_queries
 from app.rag.schemas import ChatTurn, PolicyAnswerResult, RetrievedChunk, StreamEvent
 
 logger = logging.getLogger(__name__)
@@ -41,6 +41,7 @@ class _Prepared:
     timings: dict[str, float]
     warnings: list[str] = field(default_factory=list)
     cached: PolicyAnswerResult | None = None
+    aspects: list[str] = field(default_factory=list)  # extra searches for implied aspects
 
 
 def _ms(start: float) -> float:
@@ -211,6 +212,9 @@ class RetrievalService:
             variants = [standalone]
             if self.settings.multi_query:
                 variants += await self.rewriter.alternatives(standalone)
+            aspects = aspect_queries(standalone) if self.settings.aspect_queries else []
+            first_aspect = len(variants)
+            variants += aspects
         timings["rewrite"] = _ms(start)
 
         start = time.perf_counter()
@@ -256,10 +260,27 @@ class RetrievalService:
         fused = merge_ranked(
             [r.chunks for r in results], k=self.settings.rrf_k, top_k=self.settings.fused_top_k
         )
+        # the best clause of each implied-aspect search must reach the answer step. "Best" is
+        # its vector #1: the aspect query is a paraphrase of the clause, while keyword search
+        # favours definitions that repeat its words (live: 6.2 vector #1, keyword #16, so the
+        # RRF #1 was a definition). Keyword-only (embeddings down): the fused #1.
+        aspect_best = [
+            (best_vector_hits(r.chunks, 1) or r.chunks[:1])[0]
+            for r in results[first_aspect:]
+            if r.chunks
+        ]
 
         start = time.perf_counter()
         with span("rag.rerank", metadata={"candidates": len(fused), "top_n": top_n}):
-            prepared.chunks = await self._rerank(standalone, fused, top_n, warnings)
+            reranked = await self._rerank(standalone, fused, top_n, warnings)
+            # one call, so neither protected list can push the other one out
+            must_keep = best_vector_hits(
+                [c for r in results[:first_aspect] for c in r.chunks],
+                self.settings.keep_vector_top_in_results,
+            ) + [c for c in aspect_best]
+            prepared.chunks = keep_chunks(reranked, must_keep, top_n=top_n)
+        if aspects:
+            prepared.aspects = aspects
         timings["rerank"] = _ms(start)
         return prepared
 
@@ -306,6 +327,10 @@ class RetrievalService:
     ) -> None:
         if not use_cache or self.cache is None or prepared.embedding is None or result.warnings:
             return  # degraded answers (failed reranker / no vectors) are not worth caching
+        if result.insufficient_context or result.confidence == "low":
+            # a "not covered" / unsure answer is often a retrieval or reading miss: answering again
+            # costs one call, serving it for 24 h repeats the miss (QA: the fever questions)
+            return
         try:
             await self.cache.store(policy_codes, prepared.embedding, result)
         except Exception:  # noqa: BLE001
@@ -371,6 +396,8 @@ class RetrievalService:
             extra={
                 "kind": kind,
                 "query": query[:200],
+                "rewritten_query": (prepared.rewritten_query or "")[:200] or None,
+                "aspect_queries": prepared.aspects or None,
                 "policy_codes": list(policy_codes) if policy_codes else None,
                 "chunk_ids": [str(c.chunk_id) for c in chunks],
                 "cache_hit": cache_hit,

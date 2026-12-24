@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, Play } from 'lucide-react'
+import { ArrowLeft, Play, RotateCw } from 'lucide-react'
 import { useCallback, useId, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
@@ -127,6 +127,7 @@ function ClaimScreen({ claim }: { claim: ClaimDetail }) {
   const tabsId = useId()
   const [tab, setTab] = useState<TabId>('extraction')
   const [startedRun, setStartedRun] = useState<string | null>(null)
+  const [streamAttempt, setStreamAttempt] = useState(0)
   const [target, setTarget] = useState<DocumentTarget | null>(null)
   const runId = startedRun ?? claim.latest_run_id
 
@@ -137,7 +138,7 @@ function ClaimScreen({ claim }: { claim: ClaimDetail }) {
     void queryClient.invalidateQueries({ queryKey: ['claims'] })
   }, [queryClient, claim.claim_number, claim.id, runId])
 
-  const stream = useRunStream(claim.id, runId, refreshAll)
+  const stream = useRunStream(claim.id, runId, refreshAll, streamAttempt)
   const snapshot = useRunSnapshot(claim.id, runId)
   const extraction = useExtraction(claim.id, claim.status === 'processing' ? 4000 : false)
 
@@ -157,7 +158,26 @@ function ClaimScreen({ claim }: { claim: ClaimDetail }) {
     onError: (error) => toast.error(errorMessage(error)),
   })
 
+  const resume = useMutation({
+    mutationFn: (stalledRun: string) =>
+      unwrap(
+        api.POST('/claims/{claim_id}/runs/{run_id}/continue', {
+          params: { path: { claim_id: claim.id, run_id: stalledRun } },
+        }),
+      ),
+    onSuccess: (result) => {
+      // same run id: reconnect the stream, which replays the run and follows it live again
+      setStartedRun(result.run_id)
+      setStreamAttempt((n) => n + 1)
+      setTab('run')
+      refreshAll()
+    },
+    onError: (error) => toast.error(errorMessage(error)),
+  })
+
   const run = snapshot.data
+  // the process that ran it died mid-step: it can continue from its last checkpoint
+  const stalled = !!runId && run?.status === 'stalled' && timeline.state !== 'running'
   const awaiting = claim.status === 'awaiting_approval' && run?.status === 'awaiting_approval' && run.decision
   const canStart =
     // processing without a live run: extracted only (upload "extract" mode) or a run that died mid-way
@@ -200,8 +220,24 @@ function ClaimScreen({ claim }: { claim: ClaimDetail }) {
           <Card>
             <div className="sticky top-[6.5rem] z-10 flex flex-wrap items-center justify-between gap-2 rounded-t-lg bg-surface pr-3">
               <Tabs tabs={tabs} value={tab} onChange={setTab} label="Claim details" className="flex-1 border-b-0" />
+              {stalled && (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  loading={resume.isPending}
+                  onClick={() => resume.mutate(runId!)}
+                  title="The run stopped part-way (its process ended). Continue from the last finished step."
+                >
+                  <RotateCw className="size-3.5" aria-hidden /> Continue run
+                </Button>
+              )}
               {canStart && (
-                <Button variant="primary" size="sm" loading={start.isPending} onClick={() => start.mutate()}>
+                <Button
+                  variant={stalled ? 'secondary' : 'primary'}
+                  size="sm"
+                  loading={start.isPending}
+                  onClick={() => start.mutate()}
+                >
                   <Play className="size-3.5" aria-hidden /> {runId ? 'Run agents again' : 'Run agents'}
                 </Button>
               )}

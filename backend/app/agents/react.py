@@ -62,7 +62,11 @@ def build_react_graph(  # type: ignore[no-untyped-def]
     graph.add_edge(START, "agent")
     graph.add_conditional_edges("agent", route, {"tools": "tools", END: END})
     graph.add_edge("tools", "agent")
-    return graph.compile()
+    # Never inherit the parent's checkpointer: a coverage node that runs again (a retry, or a run
+    # continued after its process died) would replay the finished loop from that checkpoint without
+    # calling the tools, so the tool records that citations are checked against would be empty and
+    # every check would turn `unclear`. The loop is cheap to redo and must see its own tool results.
+    return graph.compile(checkpointer=False)
 
 
 async def run_react(

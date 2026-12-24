@@ -22,7 +22,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.runner import AgentRuntime, RunNotFoundError
 from app.agents.state import HumanApproval
 from app.core.config import Settings
-from app.models import ClaimDecision
+from app.models import ActorType, ClaimDecision, ClaimStatus
+from app.repositories.claim import ClaimRepository
 from app.worker import tasks
 from app.worker.bus import TERMINAL_EVENTS, RunBus
 from app.worker.queue import JOB_EXTRACT, JOB_RUN, QUEUE_NAME, enqueue_extraction
@@ -438,3 +439,50 @@ async def test_a_dead_workers_run_is_taken_again(pool: ArqRedis, bus: RunBus) ->
     assert await pool.exists(ALIVE_PREFIX + "w-live") == 0
     assert await recover_orphans(ctx) == 0  # r-busy's job is not queued: marked stalled, not re-run
     assert (await bus.get_meta("r-busy"))["status"] == "stalled"
+
+
+async def test_a_stalled_run_is_continued_through_the_queue(
+    session: AsyncSession, pool: ArqRedis, bus: RunBus
+) -> None:
+    """The worker died after intake and its job is gone (`stalled`): continuing enqueues a NEW job id
+    (the old one's result is still stored, arq would refuse it), recovery can find it under that id,
+    and the worker takes the run from its checkpoint to the approval."""
+    world = await make_agent_world(session)
+    saver = InMemorySaver()
+    async with mcp_world(session, FakeRag(world.chunk)) as provider:
+        deps = agent_deps(session, provider, standard_llm(str(world.chunk.id)))
+        api = QueuedAgentRuntime(deps, saver, queue=pool, bus=bus)
+        worker_runtime = AgentRuntime(deps, saver)
+        ctx = {"runtime": worker_runtime, "bus": bus, "max_tries": 3, "worker_id": "test"}
+        run_id = "stalled-" + world.claim.claim_number
+        await worker_runtime.graph.aupdate_state(  # what the dead worker left behind
+            worker_runtime._config(run_id),
+            {
+                "claim_id": str(world.claim.id),
+                "claim_number": world.claim.claim_number,
+                "run_id": run_id,
+                "completed_steps": ["intake"],
+            },
+            as_node="intake",
+        )
+        # intake had moved the claim to processing before the worker died
+        await ClaimRepository(session).update_status(
+            world.claim, ClaimStatus.PROCESSING, actor_type=ActorType.AGENT
+        )
+        await bus.set_meta(run_id, state="idle", status="stalled", epoch=0, job=f"{run_id}:0")
+        assert (await api.get_run_state(run_id))["status"] == "stalled"
+
+        await api.continue_run(run_id, user_id=str(world.reviewer.id))
+        meta = await bus.get_meta(run_id)
+        assert meta["state"] == "queued" and meta["job"].startswith(f"{run_id}:0:continue-")
+        (job,) = await pool.queued_jobs(queue_name=TEST_QUEUE)
+        assert job.job_id == meta["job"] and job.args[:2] == ("start", run_id)
+        assert (await api.get_run_state(run_id))["status"] == "queued"
+
+        await burst(pool, [tasks.run_agent], ctx)
+        done = await api.get_run_state(run_id)
+    assert done["status"] == "awaiting_approval"
+    assert done["state"]["completed_steps"].count("intake") == 1
+    # a draft was made (its value is not the point here: this checkpoint has no intake facts; the
+    # API test of a real mid-node death checks the decision itself)
+    assert done["state"]["decision"]["decision_id"]
