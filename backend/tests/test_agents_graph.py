@@ -17,6 +17,7 @@ from agent_helpers import (
     make_agent_world,
     mcp_world,
     passing_coverage,
+    search_call,
     standard_llm,
 )
 from langchain_core.messages import AIMessage
@@ -410,10 +411,15 @@ async def test_transient_errors_are_retried_then_routed_to_error(session: AsyncS
         return passing_coverage(str(world.chunk.id))
 
     llm = standard_llm(str(world.chunk.id), {CoverageLLMOutput: flaky})
+    llm.react = [search_call(), AIMessage(content="done")] * 3  # each attempt searches again
     async with mcp_world(session, FakeRag(world.chunk)) as provider:
         deps = agent_deps(session, provider, llm, node_retry_initial_interval=0.01)
         final = await build_graph(deps, InMemorySaver()).ainvoke(initial_state(world), config())
     assert attempts["n"] == 3 and not final.get("errors")  # succeeded on the third attempt
+    # the retried coverage node searched again: its checks keep their citations (the ReAct loop used
+    # to replay from the parent's checkpoint without tool results, turning every check unclear)
+    assert all(c["cited_clauses"] for c in final["coverage"] if c["applies"])
+    assert final["decision"]["decision"] == "partial_approve"
 
     # a transient error that never clears: retries run out, the run ends on the error path
     world2 = await make_agent_world(session, number="CLM-A2", policy_code="POL-T2")
