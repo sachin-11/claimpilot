@@ -21,10 +21,11 @@ def suite(request):
 def test_committed_answers_match_the_builder(suite) -> None:
     name, planned, pairs = suite
     committed = json.loads((ROOT / name / "expected.json").read_text(encoding="utf-8"))
-    assert [{k: v for k, v in r.items() if k != "clause"} for r in committed] == [
+    assert [{k: v for k, v in r.items() if k not in ("clause", "scan_kind")} for r in committed] == [
         p.golden.model_dump(mode="json") for p in planned.values()
     ]
-    assert json.loads((ROOT / name / "pairs.json").read_text(encoding="utf-8")) == pairs
+    committed_pairs = json.loads((ROOT / name / "pairs.json").read_text(encoding="utf-8"))
+    assert committed_pairs == ([] if name == "scan" else pairs)
     for p in planned.values():
         form = json.loads(
             (ROOT / name / "claims" / p.spec.claim_id / "claim_form.json").read_text("utf-8")
@@ -64,3 +65,16 @@ def test_heldout_shares_the_situations_but_no_claim_with_dev() -> None:
     assert len(dev) == len(CASES) + len(RENAMED)
     amounts = {p.spec.claimed_amount for p in dev} & {p.spec.claimed_amount for p in heldout}
     assert not amounts
+
+
+def test_scan_suite_is_dev_with_images_only() -> None:
+    dev, scan = (build_suite(s)[0] for s in ("dev", "scan"))
+    ids = {"claim_id", "policy_number", "patient", "hospital", "bill_no"}
+    for a, b in zip(dev, scan, strict=True):
+        assert a.spec.model_dump(exclude=ids) == b.spec.model_dump(exclude=ids)
+        assert a.spec.policy_number != b.spec.policy_number
+        names = {f.name for f in (ROOT / "scan" / "claims" / b.spec.claim_id).iterdir()}
+        assert not [n for n in names if n.endswith(".pdf")]
+        assert any(n.startswith("hospital_bill_scanned") for n in names)
+    kinds = [r["scan_kind"] for r in json.loads((ROOT / "scan" / "expected.json").read_text())]
+    assert {k: kinds.count(k) for k in kinds} == {"scan": 10, "fax": 10, "photo": 10}

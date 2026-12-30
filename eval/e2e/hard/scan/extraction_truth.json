@@ -1,0 +1,4972 @@
+[
+  {
+    "claim_id": "SCN-001",
+    "scenario": "rejected",
+    "subtype": "initial_waiting:29_days",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2025/7250137",
+      "patient_name": "Fatima Sheikh",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-12",
+      "discharge_date": "2025-09-15",
+      "diagnosis_text": "Enteric Fever (Typhoid)",
+      "icd10_code": "A01.0",
+      "bill_subtotal": 59985,
+      "taxes": 0,
+      "bill_total": 59985,
+      "claimed_amount": 59985,
+      "line_item_count": 15,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 3000,
+        "amount": 9000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 3858,
+        "amount": 3858,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 4661,
+        "amount": 4661,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 1024,
+        "amount": 4096,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 1638,
+        "amount": 6552,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 3718,
+        "amount": 7436,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 850,
+        "amount": 3400,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 2701,
+        "amount": 2701,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 2367,
+        "amount": 2367,
+        "is_duplicate": false
+      },
+      {
+        "description": "Widal Test",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2180,
+        "amount": 2180,
+        "is_duplicate": false
+      },
+      {
+        "description": "Blood Culture",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3767,
+        "amount": 3767,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3586,
+        "amount": 3586,
+        "is_duplicate": false
+      },
+      {
+        "description": "Liver Function Test",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3629,
+        "amount": 3629,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1586,
+        "amount": 1586,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1166,
+        "amount": 1166,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-12",
+      "summary_discharge_date": "2025-09-15",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Fatima Sheikh",
+      "phone": "9725013701",
+      "email": "fatima1@example.com",
+      "address": "1, Test Nagar, Bhopal",
+      "uhid": "UH7250137"
+    }
+  },
+  {
+    "claim_id": "SCN-002",
+    "scenario": "risk",
+    "subtype": "initial_waiting:30_days",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2025/7250274",
+      "patient_name": "Gurpreet Singh",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-19",
+      "discharge_date": "2025-09-22",
+      "diagnosis_text": "Enteric Fever (Typhoid)",
+      "icd10_code": "A01.0",
+      "bill_subtotal": 57993,
+      "taxes": 0,
+      "bill_total": 57993,
+      "claimed_amount": 57993,
+      "line_item_count": 14,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 3000,
+        "amount": 9000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 3105,
+        "amount": 3105,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 5957,
+        "amount": 5957,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 2931,
+        "amount": 8793,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 8,
+        "rate": 504,
+        "amount": 4032,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 632,
+        "amount": 6320,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 2222,
+        "amount": 2222,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3084,
+        "amount": 3084,
+        "is_duplicate": false
+      },
+      {
+        "description": "Widal Test",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1972,
+        "amount": 1972,
+        "is_duplicate": false
+      },
+      {
+        "description": "Blood Culture",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3458,
+        "amount": 3458,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 4494,
+        "amount": 4494,
+        "is_duplicate": false
+      },
+      {
+        "description": "Liver Function Test",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3003,
+        "amount": 3003,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1520,
+        "amount": 1520,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1033,
+        "amount": 1033,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-19",
+      "summary_discharge_date": "2025-09-22",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Gurpreet Singh",
+      "phone": "9725027402",
+      "email": "gurpreet2@example.com",
+      "address": "2, Test Nagar, Pune",
+      "uhid": "UH7250274"
+    }
+  },
+  {
+    "claim_id": "SCN-003",
+    "scenario": "risk",
+    "subtype": "early_admission:59_days",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2025/7250411",
+      "patient_name": "Lakshmi Iyer",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-06",
+      "discharge_date": "2025-09-09",
+      "diagnosis_text": "Dengue Fever with Thrombocytopenia",
+      "icd10_code": "A90",
+      "bill_subtotal": 89991,
+      "taxes": 0,
+      "bill_total": 89991,
+      "claimed_amount": 89991,
+      "line_item_count": 15,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Private Room",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 4500,
+        "amount": 13500,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 7199,
+        "amount": 7199,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 7729,
+        "amount": 7729,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 3977,
+        "amount": 7954,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 899,
+        "amount": 8990,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 999,
+        "amount": 4995,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 4488,
+        "amount": 8976,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4552,
+        "amount": 4552,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3039,
+        "amount": 3039,
+        "is_duplicate": false
+      },
+      {
+        "description": "NS1 Antigen",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5913,
+        "amount": 5913,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dengue IgM/IgG Serology",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6097,
+        "amount": 6097,
+        "is_duplicate": false
+      },
+      {
+        "description": "Platelet Count Serial",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2741,
+        "amount": 2741,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 4917,
+        "amount": 4917,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1702,
+        "amount": 1702,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1687,
+        "amount": 1687,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-06",
+      "summary_discharge_date": "2025-09-09",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Lakshmi Iyer",
+      "phone": "9725041103",
+      "email": "lakshmi3@example.com",
+      "address": "3, Test Nagar, Bhopal",
+      "uhid": "UH7250411"
+    }
+  },
+  {
+    "claim_id": "SCN-004",
+    "scenario": "partial",
+    "subtype": "early_admission:60_days",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2025/7250548",
+      "patient_name": "Joseph D'Souza",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-13",
+      "discharge_date": "2025-09-16",
+      "diagnosis_text": "Dengue Fever with Thrombocytopenia",
+      "icd10_code": "A90",
+      "bill_subtotal": 90988,
+      "taxes": 0,
+      "bill_total": 90988,
+      "claimed_amount": 90988,
+      "line_item_count": 15,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Private Room",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 4500,
+        "amount": 13500,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 7127,
+        "amount": 7127,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 7566,
+        "amount": 7566,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 1638,
+        "amount": 8190,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 3303,
+        "amount": 9909,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 932,
+        "amount": 5592,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 7,
+        "rate": 826,
+        "amount": 5782,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 5174,
+        "amount": 5174,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4728,
+        "amount": 4728,
+        "is_duplicate": false
+      },
+      {
+        "description": "NS1 Antigen",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3346,
+        "amount": 3346,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dengue IgM/IgG Serology",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 7267,
+        "amount": 7267,
+        "is_duplicate": false
+      },
+      {
+        "description": "Platelet Count Serial",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 4815,
+        "amount": 4815,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 4207,
+        "amount": 4207,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1875,
+        "amount": 1875,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1910,
+        "amount": 1910,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-13",
+      "summary_discharge_date": "2025-09-16",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Joseph D'Souza",
+      "phone": "9725054804",
+      "email": "joseph4@example.com",
+      "address": "4, Test Nagar, Pune",
+      "uhid": "UH7250548"
+    }
+  },
+  {
+    "claim_id": "SCN-005",
+    "scenario": "rejected",
+    "subtype": "pre_existing:1_day_short_of_36_months",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2022/7250685",
+      "patient_name": "Ananya Banerjee",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-20",
+      "discharge_date": "2025-09-23",
+      "diagnosis_text": "Diabetic Ketoacidosis",
+      "icd10_code": "E11.10",
+      "bill_subtotal": 97990,
+      "taxes": 0,
+      "bill_total": 97990,
+      "claimed_amount": 97990,
+      "line_item_count": 15,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 4000,
+        "amount": 12000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 9220,
+        "amount": 9220,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6555,
+        "amount": 6555,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 1567,
+        "amount": 6268,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 2260,
+        "amount": 9040,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 3441,
+        "amount": 10323,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 1073,
+        "amount": 10730,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 2658,
+        "amount": 2658,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 5613,
+        "amount": 5613,
+        "is_duplicate": false
+      },
+      {
+        "description": "Blood Ketones",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6304,
+        "amount": 6304,
+        "is_duplicate": false
+      },
+      {
+        "description": "HbA1c",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5554,
+        "amount": 5554,
+        "is_duplicate": false
+      },
+      {
+        "description": "Arterial Blood Gas",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5312,
+        "amount": 5312,
+        "is_duplicate": false
+      },
+      {
+        "description": "Serum Electrolytes",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3914,
+        "amount": 3914,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2306,
+        "amount": 2306,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2193,
+        "amount": 2193,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-20",
+      "summary_discharge_date": "2025-09-23",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Ananya Banerjee",
+      "phone": "9725068505",
+      "email": "ananya5@example.com",
+      "address": "5, Test Nagar, Bhopal",
+      "uhid": "UH7250685"
+    }
+  },
+  {
+    "claim_id": "SCN-006",
+    "scenario": "partial",
+    "subtype": "pre_existing:exactly_36_months",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2022/7250822",
+      "patient_name": "Mohammed Irfan",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-07",
+      "discharge_date": "2025-09-10",
+      "diagnosis_text": "Diabetic Ketoacidosis",
+      "icd10_code": "E11.10",
+      "bill_subtotal": 98995,
+      "taxes": 0,
+      "bill_total": 98995,
+      "claimed_amount": 98995,
+      "line_item_count": 15,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 4000,
+        "amount": 12000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 5741,
+        "amount": 5741,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 10073,
+        "amount": 10073,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 1300,
+        "amount": 6500,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 1898,
+        "amount": 9490,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 1879,
+        "amount": 11274,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 4018,
+        "amount": 8036,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4460,
+        "amount": 4460,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4849,
+        "amount": 4849,
+        "is_duplicate": false
+      },
+      {
+        "description": "Blood Ketones",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5925,
+        "amount": 5925,
+        "is_duplicate": false
+      },
+      {
+        "description": "HbA1c",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6590,
+        "amount": 6590,
+        "is_duplicate": false
+      },
+      {
+        "description": "Arterial Blood Gas",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3975,
+        "amount": 3975,
+        "is_duplicate": false
+      },
+      {
+        "description": "Serum Electrolytes",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6042,
+        "amount": 6042,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2310,
+        "amount": 2310,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1730,
+        "amount": 1730,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-07",
+      "summary_discharge_date": "2025-09-10",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Mohammed Irfan",
+      "phone": "9725082206",
+      "email": "mohammed6@example.com",
+      "address": "6, Test Nagar, Pune",
+      "uhid": "UH7250822"
+    }
+  },
+  {
+    "claim_id": "SCN-007",
+    "scenario": "rejected",
+    "subtype": "pre_existing:early_months",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2024/7250959",
+      "patient_name": "Kavita Patil",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-14",
+      "discharge_date": "2025-09-17",
+      "diagnosis_text": "Diabetic Ketoacidosis",
+      "icd10_code": "E11.10",
+      "bill_subtotal": 104984,
+      "taxes": 0,
+      "bill_total": 104984,
+      "claimed_amount": 104984,
+      "line_item_count": 14,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 3500,
+        "amount": 10500,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 9479,
+        "amount": 9479,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 7724,
+        "amount": 7724,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 9,
+        "rate": 1357,
+        "amount": 12213,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 1079,
+        "amount": 10790,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 3348,
+        "amount": 13392,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 5697,
+        "amount": 5697,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4777,
+        "amount": 4777,
+        "is_duplicate": false
+      },
+      {
+        "description": "Blood Ketones",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6449,
+        "amount": 6449,
+        "is_duplicate": false
+      },
+      {
+        "description": "HbA1c",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6139,
+        "amount": 6139,
+        "is_duplicate": false
+      },
+      {
+        "description": "Arterial Blood Gas",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5901,
+        "amount": 5901,
+        "is_duplicate": false
+      },
+      {
+        "description": "Serum Electrolytes",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5925,
+        "amount": 5925,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 3153,
+        "amount": 3153,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2845,
+        "amount": 2845,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-14",
+      "summary_discharge_date": "2025-09-17",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Kavita Patil",
+      "phone": "9725095907",
+      "email": "kavita7@example.com",
+      "address": "7, Test Nagar, Bhopal",
+      "uhid": "UH7250959"
+    }
+  },
+  {
+    "claim_id": "SCN-008",
+    "scenario": "rejected",
+    "subtype": "specific_waiting:1_day_short_of_24_months",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2023/7251096",
+      "patient_name": "Tenzin Dorje",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-21",
+      "discharge_date": "2025-09-23",
+      "diagnosis_text": "Inguinal Hernia",
+      "icd10_code": "K40.90",
+      "bill_subtotal": 83992,
+      "taxes": 0,
+      "bill_total": 83992,
+      "claimed_amount": 83992,
+      "line_item_count": 18,
+      "length_of_stay_days": 2
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 2,
+        "rate": 3200,
+        "amount": 6400,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Laparoscopic Inguinal Hernia Repair (Mesh)",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 5423,
+        "amount": 5423,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 8207,
+        "amount": 8207,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6970,
+        "amount": 6970,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 11043,
+        "amount": 11043,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 972,
+        "amount": 3888,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 1653,
+        "amount": 4959,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 1345,
+        "amount": 4035,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 1260,
+        "amount": 5040,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgical Mesh",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 9063,
+        "amount": 9063,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 2225,
+        "amount": 2225,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3816,
+        "amount": 3816,
+        "is_duplicate": false
+      },
+      {
+        "description": "USG Abdomen/Inguinal Region",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2414,
+        "amount": 2414,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2653,
+        "amount": 2653,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2018,
+        "amount": 2018,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2429,
+        "amount": 2429,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1300,
+        "amount": 1300,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2109,
+        "amount": 2109,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-21",
+      "summary_discharge_date": "2025-09-23",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Tenzin Dorje",
+      "phone": "9725109608",
+      "email": "tenzin8@example.com",
+      "address": "8, Test Nagar, Pune",
+      "uhid": "UH7251096"
+    }
+  },
+  {
+    "claim_id": "SCN-009",
+    "scenario": "partial",
+    "subtype": "specific_waiting:exactly_24_months",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2023/7251233",
+      "patient_name": "Meenakshi Nair",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-08",
+      "discharge_date": "2025-09-10",
+      "diagnosis_text": "Inguinal Hernia",
+      "icd10_code": "K40.90",
+      "bill_subtotal": 85993,
+      "taxes": 0,
+      "bill_total": 85993,
+      "claimed_amount": 85993,
+      "line_item_count": 17,
+      "length_of_stay_days": 2
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 2,
+        "rate": 3200,
+        "amount": 6400,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Laparoscopic Inguinal Hernia Repair (Mesh)",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6669,
+        "amount": 6669,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6891,
+        "amount": 6891,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6272,
+        "amount": 6272,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 11214,
+        "amount": 11214,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 5146,
+        "amount": 5146,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 9,
+        "rate": 587,
+        "amount": 5283,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 533,
+        "amount": 5330,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgical Mesh",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 10593,
+        "amount": 10593,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3262,
+        "amount": 3262,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3799,
+        "amount": 3799,
+        "is_duplicate": false
+      },
+      {
+        "description": "USG Abdomen/Inguinal Region",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3662,
+        "amount": 3662,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1870,
+        "amount": 1870,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1916,
+        "amount": 1916,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3072,
+        "amount": 3072,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1536,
+        "amount": 1536,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 3078,
+        "amount": 3078,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-08",
+      "summary_discharge_date": "2025-09-10",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Meenakshi Nair",
+      "phone": "9725123309",
+      "email": "meenakshi9@example.com",
+      "address": "9, Test Nagar, Bhopal",
+      "uhid": "UH7251233"
+    }
+  },
+  {
+    "claim_id": "SCN-010",
+    "scenario": "rejected",
+    "subtype": "joint_replacement:1_day_short_of_48_months",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7251370",
+      "patient_name": "Rohan Deshmukh",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-15",
+      "discharge_date": "2025-09-20",
+      "diagnosis_text": "Primary Osteoarthritis of Knee",
+      "icd10_code": "M17.11",
+      "bill_subtotal": 264983,
+      "taxes": 0,
+      "bill_total": 264983,
+      "claimed_amount": 264983,
+      "line_item_count": 18,
+      "length_of_stay_days": 5
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Private Room",
+        "category": "room_rent",
+        "qty": 5,
+        "rate": 4800,
+        "amount": 24000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Total Knee Replacement (Unilateral)",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 25917,
+        "amount": 25917,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 21854,
+        "amount": 21854,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 15822,
+        "amount": 15822,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 34727,
+        "amount": 34727,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 3010,
+        "amount": 15050,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 1343,
+        "amount": 13430,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 12068,
+        "amount": 12068,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 16668,
+        "amount": 16668,
+        "is_duplicate": false
+      },
+      {
+        "description": "Knee Prosthesis Implant",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 28695,
+        "amount": 28695,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 9268,
+        "amount": 9268,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 9862,
+        "amount": 9862,
+        "is_duplicate": false
+      },
+      {
+        "description": "X-Ray Knee AP/Lateral",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 7820,
+        "amount": 7820,
+        "is_duplicate": false
+      },
+      {
+        "description": "MRI Knee",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 8468,
+        "amount": 8468,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5951,
+        "amount": 5951,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5634,
+        "amount": 5634,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 5644,
+        "amount": 5644,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 4105,
+        "amount": 4105,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-15",
+      "summary_discharge_date": "2025-09-20",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Rohan Deshmukh",
+      "phone": "9725137010",
+      "email": "rohan10@example.com",
+      "address": "10, Test Nagar, Pune",
+      "uhid": "UH7251370"
+    }
+  },
+  {
+    "claim_id": "SCN-011",
+    "scenario": "partial",
+    "subtype": "joint_replacement:exactly_48_months",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7251507",
+      "patient_name": "Zoya Khan",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-22",
+      "discharge_date": "2025-09-27",
+      "diagnosis_text": "Primary Osteoarthritis of Knee",
+      "icd10_code": "M17.11",
+      "bill_subtotal": 269991,
+      "taxes": 0,
+      "bill_total": 269991,
+      "claimed_amount": 269991,
+      "line_item_count": 18,
+      "length_of_stay_days": 5
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Private Room",
+        "category": "room_rent",
+        "qty": 5,
+        "rate": 4800,
+        "amount": 24000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Total Knee Replacement (Unilateral)",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 11927,
+        "amount": 11927,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 23701,
+        "amount": 23701,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 18825,
+        "amount": 18825,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 34961,
+        "amount": 34961,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 1238,
+        "amount": 12380,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 3377,
+        "amount": 20262,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 11336,
+        "amount": 11336,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 6542,
+        "amount": 13084,
+        "is_duplicate": false
+      },
+      {
+        "description": "Knee Prosthesis Implant",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 33238,
+        "amount": 33238,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 11021,
+        "amount": 11021,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 11137,
+        "amount": 11137,
+        "is_duplicate": false
+      },
+      {
+        "description": "X-Ray Knee AP/Lateral",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 12606,
+        "amount": 12606,
+        "is_duplicate": false
+      },
+      {
+        "description": "MRI Knee",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6000,
+        "amount": 6000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6376,
+        "amount": 6376,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 7611,
+        "amount": 7611,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 5456,
+        "amount": 5456,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 6070,
+        "amount": 6070,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-22",
+      "summary_discharge_date": "2025-09-27",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Zoya Khan",
+      "phone": "9725150711",
+      "email": "zoya11@example.com",
+      "address": "11, Test Nagar, Bhopal",
+      "uhid": "UH7251507"
+    }
+  },
+  {
+    "claim_id": "SCN-012",
+    "scenario": "partial",
+    "subtype": "specific_waiting:accident_exempt",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2024/7251644",
+      "patient_name": "Suresh Yadav",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-09",
+      "discharge_date": "2025-09-11",
+      "diagnosis_text": "Traumatic Inguinal Hernia (road traffic accident)",
+      "icd10_code": "K40.90",
+      "bill_subtotal": 91983,
+      "taxes": 0,
+      "bill_total": 91983,
+      "claimed_amount": 91983,
+      "line_item_count": 17,
+      "length_of_stay_days": 2
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 2,
+        "rate": 3400,
+        "amount": 6800,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Laparoscopic Inguinal Hernia Repair (Mesh)",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6312,
+        "amount": 6312,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6234,
+        "amount": 6234,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 8519,
+        "amount": 8519,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 12160,
+        "amount": 12160,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 3348,
+        "amount": 6696,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 422,
+        "amount": 4220,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 9,
+        "rate": 828,
+        "amount": 7452,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgical Mesh",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 10934,
+        "amount": 10934,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3962,
+        "amount": 3962,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3327,
+        "amount": 3327,
+        "is_duplicate": false
+      },
+      {
+        "description": "USG Abdomen/Inguinal Region",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3264,
+        "amount": 3264,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3078,
+        "amount": 3078,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1924,
+        "amount": 1924,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2396,
+        "amount": 2396,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2110,
+        "amount": 2110,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2595,
+        "amount": 2595,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-09",
+      "summary_discharge_date": "2025-09-11",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Suresh Yadav",
+      "phone": "9725164412",
+      "email": "suresh12@example.com",
+      "address": "12, Test Nagar, Pune",
+      "uhid": "UH7251644"
+    }
+  },
+  {
+    "claim_id": "SCN-013",
+    "scenario": "partial",
+    "subtype": "room_rent:exactly_at_limit",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7251781",
+      "patient_name": "Priya Reddy",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-16",
+      "discharge_date": "2025-09-18",
+      "diagnosis_text": "Acute Appendicitis",
+      "icd10_code": "K35.80",
+      "bill_subtotal": 97993,
+      "taxes": 0,
+      "bill_total": 97993,
+      "claimed_amount": 97993,
+      "line_item_count": 17,
+      "length_of_stay_days": 2
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Private Room",
+        "category": "room_rent",
+        "qty": 2,
+        "rate": 5000,
+        "amount": 10000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Laparoscopic Appendectomy",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 7277,
+        "amount": 7277,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6497,
+        "amount": 6497,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 8108,
+        "amount": 8108,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 12490,
+        "amount": 12490,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 1248,
+        "amount": 4992,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 1082,
+        "amount": 4328,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 8,
+        "rate": 842,
+        "amount": 6736,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 8,
+        "rate": 628,
+        "amount": 5024,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 10743,
+        "amount": 10743,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 6975,
+        "amount": 6975,
+        "is_duplicate": false
+      },
+      {
+        "description": "USG Abdomen",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3455,
+        "amount": 3455,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2015,
+        "amount": 2015,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2787,
+        "amount": 2787,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2500,
+        "amount": 2500,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2207,
+        "amount": 2207,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1859,
+        "amount": 1859,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-16",
+      "summary_discharge_date": "2025-09-18",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Priya Reddy",
+      "phone": "9725178113",
+      "email": "priya13@example.com",
+      "address": "13, Test Nagar, Bhopal",
+      "uhid": "UH7251781"
+    }
+  },
+  {
+    "claim_id": "SCN-014",
+    "scenario": "partial",
+    "subtype": "room_rent:just_above_limit",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7251918",
+      "patient_name": "Bikash Oraon",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-23",
+      "discharge_date": "2025-09-25",
+      "diagnosis_text": "Acute Appendicitis",
+      "icd10_code": "K35.80",
+      "bill_subtotal": 98482,
+      "taxes": 510,
+      "bill_total": 98992,
+      "claimed_amount": 98992,
+      "line_item_count": 17,
+      "length_of_stay_days": 2
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Private Room",
+        "category": "room_rent",
+        "qty": 2,
+        "rate": 5100,
+        "amount": 10200,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Laparoscopic Appendectomy",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 9937,
+        "amount": 9937,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 4832,
+        "amount": 4832,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 8881,
+        "amount": 8881,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 12660,
+        "amount": 12660,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 5245,
+        "amount": 5245,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 363,
+        "amount": 3630,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 7,
+        "rate": 385,
+        "amount": 2695,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 952,
+        "amount": 4760,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 11146,
+        "amount": 11146,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 10405,
+        "amount": 10405,
+        "is_duplicate": false
+      },
+      {
+        "description": "USG Abdomen",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1461,
+        "amount": 1461,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2819,
+        "amount": 2819,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2325,
+        "amount": 2325,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2839,
+        "amount": 2839,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2117,
+        "amount": 2117,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2530,
+        "amount": 2530,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-23",
+      "summary_discharge_date": "2025-09-25",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Bikash Oraon",
+      "phone": "9725191814",
+      "email": "bikash14@example.com",
+      "address": "14, Test Nagar, Pune",
+      "uhid": "UH7251918"
+    }
+  },
+  {
+    "claim_id": "SCN-015",
+    "scenario": "partial",
+    "subtype": "room_rent:percent_of_si_binds",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7252055",
+      "patient_name": "Harleen Kaur",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-10",
+      "discharge_date": "2025-09-14",
+      "diagnosis_text": "Community Acquired Pneumonia",
+      "icd10_code": "J18.9",
+      "bill_subtotal": 87998,
+      "taxes": 0,
+      "bill_total": 87998,
+      "claimed_amount": 87998,
+      "line_item_count": 15,
+      "length_of_stay_days": 4
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 4,
+        "rate": 3000,
+        "amount": 12000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6284,
+        "amount": 6284,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 8405,
+        "amount": 8405,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 1754,
+        "amount": 7016,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 8855,
+        "amount": 8855,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 594,
+        "amount": 5940,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 7,
+        "rate": 1073,
+        "amount": 7511,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3993,
+        "amount": 3993,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4954,
+        "amount": 4954,
+        "is_duplicate": false
+      },
+      {
+        "description": "Chest X-Ray",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5565,
+        "amount": 5565,
+        "is_duplicate": false
+      },
+      {
+        "description": "Sputum Culture",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2953,
+        "amount": 2953,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5110,
+        "amount": 5110,
+        "is_duplicate": false
+      },
+      {
+        "description": "Arterial Blood Gas",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 4741,
+        "amount": 4741,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1980,
+        "amount": 1980,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2691,
+        "amount": 2691,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-10",
+      "summary_discharge_date": "2025-09-14",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Harleen Kaur",
+      "phone": "9725205515",
+      "email": "harleen15@example.com",
+      "address": "15, Test Nagar, Bhopal",
+      "uhid": "UH7252055"
+    }
+  },
+  {
+    "claim_id": "SCN-016",
+    "scenario": "partial",
+    "subtype": "icu:exactly_at_limit",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7252192",
+      "patient_name": "Aarav Sharma",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-17",
+      "discharge_date": "2025-09-21",
+      "diagnosis_text": "Community Acquired Pneumonia",
+      "icd10_code": "J18.9",
+      "bill_subtotal": 119994,
+      "taxes": 0,
+      "bill_total": 119994,
+      "claimed_amount": 119994,
+      "line_item_count": 15,
+      "length_of_stay_days": 4
+    },
+    "line_items": [
+      {
+        "description": "ICU Charges",
+        "category": "icu",
+        "qty": 4,
+        "rate": 10000,
+        "amount": 40000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 7130,
+        "amount": 7130,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 8190,
+        "amount": 8190,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 8,
+        "rate": 998,
+        "amount": 7984,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 1350,
+        "amount": 6750,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 801,
+        "amount": 8010,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 1399,
+        "amount": 6995,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4941,
+        "amount": 4941,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3334,
+        "amount": 3334,
+        "is_duplicate": false
+      },
+      {
+        "description": "Chest X-Ray",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3772,
+        "amount": 3772,
+        "is_duplicate": false
+      },
+      {
+        "description": "Sputum Culture",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 7214,
+        "amount": 7214,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 7142,
+        "amount": 7142,
+        "is_duplicate": false
+      },
+      {
+        "description": "Arterial Blood Gas",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 4348,
+        "amount": 4348,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1883,
+        "amount": 1883,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2301,
+        "amount": 2301,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-17",
+      "summary_discharge_date": "2025-09-21",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Aarav Sharma",
+      "phone": "9725219216",
+      "email": "aarav16@example.com",
+      "address": "16, Test Nagar, Pune",
+      "uhid": "UH7252192"
+    }
+  },
+  {
+    "claim_id": "SCN-017",
+    "scenario": "partial",
+    "subtype": "icu:above_limit",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7252329",
+      "patient_name": "Fatima Sheikh",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-24",
+      "discharge_date": "2025-09-28",
+      "diagnosis_text": "Community Acquired Pneumonia",
+      "icd10_code": "J18.9",
+      "bill_subtotal": 129994,
+      "taxes": 0,
+      "bill_total": 129994,
+      "claimed_amount": 129994,
+      "line_item_count": 15,
+      "length_of_stay_days": 4
+    },
+    "line_items": [
+      {
+        "description": "ICU Charges",
+        "category": "icu",
+        "qty": 4,
+        "rate": 12500,
+        "amount": 50000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 5969,
+        "amount": 5969,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 7719,
+        "amount": 7719,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 2269,
+        "amount": 9076,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 1124,
+        "amount": 4496,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 9314,
+        "amount": 9314,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 9,
+        "rate": 1120,
+        "amount": 10080,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3327,
+        "amount": 3327,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4511,
+        "amount": 4511,
+        "is_duplicate": false
+      },
+      {
+        "description": "Chest X-Ray",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6153,
+        "amount": 6153,
+        "is_duplicate": false
+      },
+      {
+        "description": "Sputum Culture",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5575,
+        "amount": 5575,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3456,
+        "amount": 3456,
+        "is_duplicate": false
+      },
+      {
+        "description": "Arterial Blood Gas",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6115,
+        "amount": 6115,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1696,
+        "amount": 1696,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2507,
+        "amount": 2507,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-24",
+      "summary_discharge_date": "2025-09-28",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Fatima Sheikh",
+      "phone": "9725232917",
+      "email": "fatima17@example.com",
+      "address": "17, Test Nagar, Bhopal",
+      "uhid": "UH7252329"
+    }
+  },
+  {
+    "claim_id": "SCN-018",
+    "scenario": "partial",
+    "subtype": "cataract:25_percent_of_si_binds",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7252466",
+      "patient_name": "Gurpreet Singh",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-11",
+      "discharge_date": "2025-09-12",
+      "diagnosis_text": "Senile Cataract",
+      "icd10_code": "H25.9",
+      "bill_subtotal": 45986,
+      "taxes": 0,
+      "bill_total": 45986,
+      "claimed_amount": 45986,
+      "line_item_count": 16,
+      "length_of_stay_days": 1
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - General Ward",
+        "category": "room_rent",
+        "qty": 1,
+        "rate": 1800,
+        "amount": 1800,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Phacoemulsification with IOL Implant",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 4991,
+        "amount": 4991,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 4826,
+        "amount": 4826,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 6126,
+        "amount": 6126,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 241,
+        "amount": 1446,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 472,
+        "amount": 944,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 9,
+        "rate": 106,
+        "amount": 954,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 287,
+        "amount": 1435,
+        "is_duplicate": false
+      },
+      {
+        "description": "Intraocular Lens (IOL)",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 10189,
+        "amount": 10189,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3612,
+        "amount": 3612,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3181,
+        "amount": 3181,
+        "is_duplicate": false
+      },
+      {
+        "description": "Biometry (A-Scan)",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1797,
+        "amount": 1797,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-operative Blood Work",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2073,
+        "amount": 2073,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1167,
+        "amount": 1167,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 761,
+        "amount": 761,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 684,
+        "amount": 684,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-11",
+      "summary_discharge_date": "2025-09-12",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Gurpreet Singh",
+      "phone": "9725246618",
+      "email": "gurpreet18@example.com",
+      "address": "18, Test Nagar, Pune",
+      "uhid": "UH7252466"
+    }
+  },
+  {
+    "claim_id": "SCN-019",
+    "scenario": "partial",
+    "subtype": "cataract:amount_binds",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7252603",
+      "patient_name": "Lakshmi Iyer",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-18",
+      "discharge_date": "2025-09-19",
+      "diagnosis_text": "Senile Cataract",
+      "icd10_code": "H25.9",
+      "bill_subtotal": 67987,
+      "taxes": 0,
+      "bill_total": 67987,
+      "claimed_amount": 67987,
+      "line_item_count": 16,
+      "length_of_stay_days": 1
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Private Room",
+        "category": "room_rent",
+        "qty": 1,
+        "rate": 4500,
+        "amount": 4500,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Phacoemulsification with IOL Implant",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 5912,
+        "amount": 5912,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 9440,
+        "amount": 9440,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 9663,
+        "amount": 9663,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 192,
+        "amount": 1920,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 870,
+        "amount": 1740,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 446,
+        "amount": 1338,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 1945,
+        "amount": 1945,
+        "is_duplicate": false
+      },
+      {
+        "description": "Intraocular Lens (IOL)",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 12877,
+        "amount": 12877,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4724,
+        "amount": 4724,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3860,
+        "amount": 3860,
+        "is_duplicate": false
+      },
+      {
+        "description": "Biometry (A-Scan)",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2953,
+        "amount": 2953,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-operative Blood Work",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2065,
+        "amount": 2065,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2450,
+        "amount": 2450,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1109,
+        "amount": 1109,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1491,
+        "amount": 1491,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-18",
+      "summary_discharge_date": "2025-09-19",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Lakshmi Iyer",
+      "phone": "9725260319",
+      "email": "lakshmi19@example.com",
+      "address": "19, Test Nagar, Bhopal",
+      "uhid": "UH7252603"
+    }
+  },
+  {
+    "claim_id": "SCN-020",
+    "scenario": "partial",
+    "subtype": "cataract:both_eyes",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7252740",
+      "patient_name": "Joseph D'Souza",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-05",
+      "discharge_date": "2025-09-06",
+      "diagnosis_text": "Senile Cataract",
+      "icd10_code": "H25.9",
+      "bill_subtotal": 70989,
+      "taxes": 0,
+      "bill_total": 70989,
+      "claimed_amount": 70989,
+      "line_item_count": 16,
+      "length_of_stay_days": 1
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - General Ward",
+        "category": "room_rent",
+        "qty": 1,
+        "rate": 1800,
+        "amount": 1800,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Bilateral Phacoemulsification with IOL Implant (both eyes)",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 9542,
+        "amount": 9542,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 7943,
+        "amount": 7943,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 8788,
+        "amount": 8788,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 8,
+        "rate": 231,
+        "amount": 1848,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 860,
+        "amount": 2580,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 282,
+        "amount": 1692,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 8,
+        "rate": 310,
+        "amount": 2480,
+        "is_duplicate": false
+      },
+      {
+        "description": "Intraocular Lens (IOL)",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 14273,
+        "amount": 14273,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 5720,
+        "amount": 5720,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3795,
+        "amount": 3795,
+        "is_duplicate": false
+      },
+      {
+        "description": "Biometry (A-Scan)",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3461,
+        "amount": 3461,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-operative Blood Work",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1766,
+        "amount": 1766,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3052,
+        "amount": 3052,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1385,
+        "amount": 1385,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 864,
+        "amount": 864,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-05",
+      "summary_discharge_date": "2025-09-06",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Joseph D'Souza",
+      "phone": "9725274020",
+      "email": "joseph20@example.com",
+      "address": "20, Test Nagar, Pune",
+      "uhid": "UH7252740"
+    }
+  },
+  {
+    "claim_id": "SCN-021",
+    "scenario": "partial",
+    "subtype": "ambulance:above_limit",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7252877",
+      "patient_name": "Ananya Banerjee",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-12",
+      "discharge_date": "2025-09-15",
+      "diagnosis_text": "Fracture Shaft of Tibia (road traffic accident)",
+      "icd10_code": "S82.201A",
+      "bill_subtotal": 128492,
+      "taxes": 0,
+      "bill_total": 128492,
+      "claimed_amount": 128492,
+      "line_item_count": 19,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Private Room",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 4500,
+        "amount": 13500,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Open Reduction and Internal Fixation (ORIF)",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 9951,
+        "amount": 9951,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 9736,
+        "amount": 9736,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 10834,
+        "amount": 10834,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 17086,
+        "amount": 17086,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 636,
+        "amount": 6360,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 5284,
+        "amount": 5284,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 8,
+        "rate": 800,
+        "amount": 6400,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 7,
+        "rate": 668,
+        "amount": 4676,
+        "is_duplicate": false
+      },
+      {
+        "description": "Orthopaedic Plate and Screws",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 14005,
+        "amount": 14005,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 5041,
+        "amount": 5041,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4295,
+        "amount": 4295,
+        "is_duplicate": false
+      },
+      {
+        "description": "X-Ray Tibia/Fibula AP/Lateral",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2441,
+        "amount": 2441,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2243,
+        "amount": 2243,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3247,
+        "amount": 3247,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3738,
+        "amount": 3738,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2757,
+        "amount": 2757,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 3398,
+        "amount": 3398,
+        "is_duplicate": false
+      },
+      {
+        "description": "Road Ambulance Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 3500,
+        "amount": 3500,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-12",
+      "summary_discharge_date": "2025-09-15",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Ananya Banerjee",
+      "phone": "9725287721",
+      "email": "ananya21@example.com",
+      "address": "21, Test Nagar, Bhopal",
+      "uhid": "UH7252877"
+    }
+  },
+  {
+    "claim_id": "SCN-022",
+    "scenario": "partial",
+    "subtype": "dental:due_to_disease",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7253014",
+      "patient_name": "Mohammed Irfan",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-19",
+      "discharge_date": "2025-09-20",
+      "diagnosis_text": "Dental Abscess with Facial Space Infection",
+      "icd10_code": "K04.7",
+      "bill_subtotal": 47998,
+      "taxes": 0,
+      "bill_total": 47998,
+      "claimed_amount": 47998,
+      "line_item_count": 15,
+      "length_of_stay_days": 1
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 1,
+        "rate": 2800,
+        "amount": 2800,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Tooth Extraction with Incision and Drainage",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6152,
+        "amount": 6152,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 5664,
+        "amount": 5664,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 6756,
+        "amount": 6756,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 184,
+        "amount": 1104,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 7,
+        "rate": 179,
+        "amount": 1253,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 161,
+        "amount": 966,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 288,
+        "amount": 1152,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 6412,
+        "amount": 6412,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 8543,
+        "amount": 8543,
+        "is_duplicate": false
+      },
+      {
+        "description": "OPG X-Ray",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2085,
+        "amount": 2085,
+        "is_duplicate": false
+      },
+      {
+        "description": "CBCT Scan",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2402,
+        "amount": 2402,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1348,
+        "amount": 1348,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 647,
+        "amount": 647,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 714,
+        "amount": 714,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-19",
+      "summary_discharge_date": "2025-09-20",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Mohammed Irfan",
+      "phone": "9725301422",
+      "email": "mohammed22@example.com",
+      "address": "22, Test Nagar, Pune",
+      "uhid": "UH7253014"
+    }
+  },
+  {
+    "claim_id": "SCN-023",
+    "scenario": "partial",
+    "subtype": "plastic_surgery:after_accident",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7253151",
+      "patient_name": "Kavita Patil",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-06",
+      "discharge_date": "2025-09-08",
+      "diagnosis_text": "Nasal Bone Fracture with Deformity (road traffic accident)",
+      "icd10_code": "S02.2XXA",
+      "bill_subtotal": 117986,
+      "taxes": 0,
+      "bill_total": 117986,
+      "claimed_amount": 117986,
+      "line_item_count": 15,
+      "length_of_stay_days": 2
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Private Room",
+        "category": "room_rent",
+        "qty": 2,
+        "rate": 4200,
+        "amount": 8400,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Reconstructive Rhinoplasty after Facial Trauma",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 8974,
+        "amount": 8974,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 12315,
+        "amount": 12315,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6411,
+        "amount": 6411,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 16378,
+        "amount": 16378,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 1669,
+        "amount": 8345,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 1206,
+        "amount": 7236,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 9,
+        "rate": 785,
+        "amount": 7065,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 12386,
+        "amount": 12386,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 10709,
+        "amount": 10709,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3860,
+        "amount": 3860,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3288,
+        "amount": 3288,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6616,
+        "amount": 6616,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2209,
+        "amount": 2209,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 3794,
+        "amount": 3794,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-06",
+      "summary_discharge_date": "2025-09-08",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Kavita Patil",
+      "phone": "9725315123",
+      "email": "kavita23@example.com",
+      "address": "23, Test Nagar, Bhopal",
+      "uhid": "UH7253151"
+    }
+  },
+  {
+    "claim_id": "SCN-024",
+    "scenario": "rejected",
+    "subtype": "exclusion:maternity",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7253288",
+      "patient_name": "Sunita Joshi",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-13",
+      "discharge_date": "2025-09-15",
+      "diagnosis_text": "Normal Vaginal Delivery",
+      "icd10_code": "O80",
+      "bill_subtotal": 61994,
+      "taxes": 0,
+      "bill_total": 61994,
+      "claimed_amount": 61994,
+      "line_item_count": 16,
+      "length_of_stay_days": 2
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 2,
+        "rate": 3500,
+        "amount": 7000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Normal Vaginal Delivery",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6247,
+        "amount": 6247,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 3726,
+        "amount": 3726,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 4248,
+        "amount": 4248,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 7439,
+        "amount": 7439,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 9,
+        "rate": 448,
+        "amount": 4032,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 1362,
+        "amount": 4086,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 1275,
+        "amount": 3825,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 5730,
+        "amount": 5730,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 6859,
+        "amount": 6859,
+        "is_duplicate": false
+      },
+      {
+        "description": "Obstetric USG",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1729,
+        "amount": 1729,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1442,
+        "amount": 1442,
+        "is_duplicate": false
+      },
+      {
+        "description": "Blood Grouping",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1489,
+        "amount": 1489,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1476,
+        "amount": 1476,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1580,
+        "amount": 1580,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1086,
+        "amount": 1086,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-13",
+      "summary_discharge_date": "2025-09-15",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Sunita Joshi",
+      "phone": "9725328824",
+      "email": "sunita24@example.com",
+      "address": "24, Test Nagar, Pune",
+      "uhid": "UH7253288"
+    }
+  },
+  {
+    "claim_id": "SCN-025",
+    "scenario": "partial",
+    "subtype": "sum_insured:exceeded",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7253425",
+      "patient_name": "Meenakshi Nair",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-20",
+      "discharge_date": "2025-09-23",
+      "diagnosis_text": "Fracture Shaft of Tibia (road traffic accident)",
+      "icd10_code": "S82.201A",
+      "bill_subtotal": 167988,
+      "taxes": 0,
+      "bill_total": 167988,
+      "claimed_amount": 167988,
+      "line_item_count": 18,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - General Ward",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 1900,
+        "amount": 5700,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Open Reduction and Internal Fixation (ORIF)",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 15261,
+        "amount": 15261,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 7558,
+        "amount": 7558,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 11627,
+        "amount": 11627,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 23158,
+        "amount": 23158,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 7,
+        "rate": 1512,
+        "amount": 10584,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 7917,
+        "amount": 7917,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 11078,
+        "amount": 11078,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 8811,
+        "amount": 8811,
+        "is_duplicate": false
+      },
+      {
+        "description": "Orthopaedic Plate and Screws",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 23370,
+        "amount": 23370,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 5772,
+        "amount": 5772,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 9808,
+        "amount": 9808,
+        "is_duplicate": false
+      },
+      {
+        "description": "X-Ray Tibia/Fibula AP/Lateral",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 4311,
+        "amount": 4311,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5333,
+        "amount": 5333,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5114,
+        "amount": 5114,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5473,
+        "amount": 5473,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 3768,
+        "amount": 3768,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 3345,
+        "amount": 3345,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-20",
+      "summary_discharge_date": "2025-09-23",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Meenakshi Nair",
+      "phone": "9725342525",
+      "email": "meenakshi25@example.com",
+      "address": "25, Test Nagar, Bhopal",
+      "uhid": "UH7253425"
+    }
+  },
+  {
+    "claim_id": "SCN-026",
+    "scenario": "incomplete",
+    "subtype": "missing_discharge_summary",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [
+      "discharge_summary"
+    ],
+    "expected_consistency_issues": [
+      "missing_document:discharge_summary"
+    ],
+    "fields": {
+      "policy_number": "POL-AS/2021/7253562",
+      "patient_name": "Rohan Deshmukh",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-07",
+      "discharge_date": "2025-09-11",
+      "diagnosis_text": "Community Acquired Pneumonia",
+      "icd10_code": "J18.9",
+      "bill_subtotal": 86986,
+      "taxes": 0,
+      "bill_total": 86986,
+      "claimed_amount": 86986,
+      "line_item_count": 15,
+      "length_of_stay_days": 4
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 4,
+        "rate": 3300,
+        "amount": 13200,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6352,
+        "amount": 6352,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6835,
+        "amount": 6835,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 599,
+        "amount": 5990,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 885,
+        "amount": 8850,
+        "is_duplicate": false
+      },
+      {
+        "description": "Oral Rehydration & Supplements",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 1458,
+        "amount": 4374,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 4354,
+        "amount": 8708,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4176,
+        "amount": 4176,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 3384,
+        "amount": 3384,
+        "is_duplicate": false
+      },
+      {
+        "description": "Chest X-Ray",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3985,
+        "amount": 3985,
+        "is_duplicate": false
+      },
+      {
+        "description": "Sputum Culture",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 7431,
+        "amount": 7431,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 4981,
+        "amount": 4981,
+        "is_duplicate": false
+      },
+      {
+        "description": "Arterial Blood Gas",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 4412,
+        "amount": 4412,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2402,
+        "amount": 2402,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1906,
+        "amount": 1906,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": false,
+      "summary_admission_date": null,
+      "summary_discharge_date": null,
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Rohan Deshmukh",
+      "phone": "9725356226",
+      "email": "rohan26@example.com",
+      "address": "26, Test Nagar, Pune",
+      "uhid": "UH7253562"
+    }
+  },
+  {
+    "claim_id": "SCN-027",
+    "scenario": "risk",
+    "subtype": "dates_differ_between_documents",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [
+      "date_mismatch"
+    ],
+    "fields": {
+      "policy_number": "POL-AS/2021/7253699",
+      "patient_name": "Zoya Khan",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-14",
+      "discharge_date": "2025-09-17",
+      "diagnosis_text": "Enteric Fever (Typhoid)",
+      "icd10_code": "A01.0",
+      "bill_subtotal": 56987,
+      "taxes": 0,
+      "bill_total": 56987,
+      "claimed_amount": 56987,
+      "line_item_count": 15,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 3100,
+        "amount": 9300,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 3559,
+        "amount": 3559,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 3996,
+        "amount": 3996,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Tramadol 50 mg",
+        "category": "medicines",
+        "qty": 3,
+        "rate": 1603,
+        "amount": 4809,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 5350,
+        "amount": 5350,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 2739,
+        "amount": 5478,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 1303,
+        "amount": 5212,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 2623,
+        "amount": 2623,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 2237,
+        "amount": 2237,
+        "is_duplicate": false
+      },
+      {
+        "description": "Widal Test",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 4213,
+        "amount": 4213,
+        "is_duplicate": false
+      },
+      {
+        "description": "Blood Culture",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2658,
+        "amount": 2658,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2490,
+        "amount": 2490,
+        "is_duplicate": false
+      },
+      {
+        "description": "Liver Function Test",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2656,
+        "amount": 2656,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1107,
+        "amount": 1107,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1299,
+        "amount": 1299,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-17",
+      "summary_discharge_date": "2025-09-20",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Zoya Khan",
+      "phone": "9725369927",
+      "email": "zoya27@example.com",
+      "address": "27, Test Nagar, Bhopal",
+      "uhid": "UH7253699"
+    }
+  },
+  {
+    "claim_id": "SCN-028",
+    "scenario": "partial",
+    "subtype": "pre_existing:exactly_36_months",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2022/7253836",
+      "patient_name": "Aarav Sharma",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-07",
+      "discharge_date": "2025-09-10",
+      "diagnosis_text": "Diabetic Ketoacidosis",
+      "icd10_code": "E11.10",
+      "bill_subtotal": 98995,
+      "taxes": 0,
+      "bill_total": 98995,
+      "claimed_amount": 98995,
+      "line_item_count": 15,
+      "length_of_stay_days": 3
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 3,
+        "rate": 4000,
+        "amount": 12000,
+        "is_duplicate": false
+      },
+      {
+        "description": "Consultant Physician Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 5741,
+        "amount": 5741,
+        "is_duplicate": false
+      },
+      {
+        "description": "Resident Medical Officer Charges",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 10073,
+        "amount": 10073,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Pantoprazole 40 mg",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 1300,
+        "amount": 6500,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 1898,
+        "amount": 9490,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 1879,
+        "amount": 11274,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 2,
+        "rate": 4018,
+        "amount": 8036,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4460,
+        "amount": 4460,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 4849,
+        "amount": 4849,
+        "is_duplicate": false
+      },
+      {
+        "description": "Blood Ketones",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 5925,
+        "amount": 5925,
+        "is_duplicate": false
+      },
+      {
+        "description": "HbA1c",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6590,
+        "amount": 6590,
+        "is_duplicate": false
+      },
+      {
+        "description": "Arterial Blood Gas",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 3975,
+        "amount": 3975,
+        "is_duplicate": false
+      },
+      {
+        "description": "Serum Electrolytes",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 6042,
+        "amount": 6042,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2310,
+        "amount": 2310,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 1730,
+        "amount": 1730,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-07",
+      "summary_discharge_date": "2025-09-10",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Aarav Sharma",
+      "phone": "9725383628",
+      "email": "aarav28@example.com",
+      "address": "28, Test Nagar, Pune",
+      "uhid": "UH7253836"
+    }
+  },
+  {
+    "claim_id": "SCN-029",
+    "scenario": "partial",
+    "subtype": "room_rent:just_above_limit",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7253973",
+      "patient_name": "Fatima Sheikh",
+      "hospital_name": "Shanti Medical Centre",
+      "admission_date": "2025-09-23",
+      "discharge_date": "2025-09-25",
+      "diagnosis_text": "Acute Appendicitis",
+      "icd10_code": "K35.80",
+      "bill_subtotal": 98482,
+      "taxes": 510,
+      "bill_total": 98992,
+      "claimed_amount": 98992,
+      "line_item_count": 17,
+      "length_of_stay_days": 2
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Private Room",
+        "category": "room_rent",
+        "qty": 2,
+        "rate": 5100,
+        "amount": 10200,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Laparoscopic Appendectomy",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 9937,
+        "amount": 9937,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 4832,
+        "amount": 4832,
+        "is_duplicate": false
+      },
+      {
+        "description": "Assistant Surgeon Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 8881,
+        "amount": 8881,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 12660,
+        "amount": 12660,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 1,
+        "rate": 5245,
+        "amount": 5245,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 10,
+        "rate": 363,
+        "amount": 3630,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 7,
+        "rate": 385,
+        "amount": 2695,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 5,
+        "rate": 952,
+        "amount": 4760,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Cannula, Syringes & Infusion Sets",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 11146,
+        "amount": 11146,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 10405,
+        "amount": 10405,
+        "is_duplicate": false
+      },
+      {
+        "description": "USG Abdomen",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1461,
+        "amount": 1461,
+        "is_duplicate": false
+      },
+      {
+        "description": "Complete Blood Count",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2819,
+        "amount": 2819,
+        "is_duplicate": false
+      },
+      {
+        "description": "Pre-anaesthetic Check-up",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2325,
+        "amount": 2325,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2839,
+        "amount": 2839,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2117,
+        "amount": 2117,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 2530,
+        "amount": 2530,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-23",
+      "summary_discharge_date": "2025-09-25",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Fatima Sheikh",
+      "phone": "9725397329",
+      "email": "fatima29@example.com",
+      "address": "29, Test Nagar, Bhopal",
+      "uhid": "UH7253973"
+    }
+  },
+  {
+    "claim_id": "SCN-030",
+    "scenario": "partial",
+    "subtype": "dental:due_to_disease",
+    "has_scanned_copy": false,
+    "expected_missing_documents": [],
+    "expected_consistency_issues": [],
+    "fields": {
+      "policy_number": "POL-AS/2021/7254110",
+      "patient_name": "Gurpreet Singh",
+      "hospital_name": "Riverside Multispeciality Hospital",
+      "admission_date": "2025-09-19",
+      "discharge_date": "2025-09-20",
+      "diagnosis_text": "Dental Abscess with Facial Space Infection",
+      "icd10_code": "K04.7",
+      "bill_subtotal": 47998,
+      "taxes": 0,
+      "bill_total": 47998,
+      "claimed_amount": 47998,
+      "line_item_count": 15,
+      "length_of_stay_days": 1
+    },
+    "line_items": [
+      {
+        "description": "Room Rent - Semi-Private Room",
+        "category": "room_rent",
+        "qty": 1,
+        "rate": 2800,
+        "amount": 2800,
+        "is_duplicate": false
+      },
+      {
+        "description": "Surgeon Fee - Tooth Extraction with Incision and Drainage",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 6152,
+        "amount": 6152,
+        "is_duplicate": false
+      },
+      {
+        "description": "Anaesthetist Fee",
+        "category": "professional_fees",
+        "qty": 1,
+        "rate": 5664,
+        "amount": 5664,
+        "is_duplicate": false
+      },
+      {
+        "description": "Operation Theatre Charges",
+        "category": "ot_charges",
+        "qty": 1,
+        "rate": 6756,
+        "amount": 6756,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Ondansetron 4 mg",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 184,
+        "amount": 1104,
+        "is_duplicate": false
+      },
+      {
+        "description": "Injection Ceftriaxone 1 g",
+        "category": "medicines",
+        "qty": 7,
+        "rate": 179,
+        "amount": 1253,
+        "is_duplicate": false
+      },
+      {
+        "description": "Tablet Paracetamol 650 mg",
+        "category": "medicines",
+        "qty": 6,
+        "rate": 161,
+        "amount": 966,
+        "is_duplicate": false
+      },
+      {
+        "description": "IV Fluids (NS / RL) 500 ml",
+        "category": "medicines",
+        "qty": 4,
+        "rate": 288,
+        "amount": 1152,
+        "is_duplicate": false
+      },
+      {
+        "description": "Disposables & Consumables",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 6412,
+        "amount": 6412,
+        "is_duplicate": false
+      },
+      {
+        "description": "Dressing Material",
+        "category": "consumables",
+        "qty": 1,
+        "rate": 8543,
+        "amount": 8543,
+        "is_duplicate": false
+      },
+      {
+        "description": "OPG X-Ray",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2085,
+        "amount": 2085,
+        "is_duplicate": false
+      },
+      {
+        "description": "CBCT Scan",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 2402,
+        "amount": 2402,
+        "is_duplicate": false
+      },
+      {
+        "description": "Radiology / Imaging",
+        "category": "diagnostics",
+        "qty": 1,
+        "rate": 1348,
+        "amount": 1348,
+        "is_duplicate": false
+      },
+      {
+        "description": "Nursing & Service Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 647,
+        "amount": 647,
+        "is_duplicate": false
+      },
+      {
+        "description": "Registration & Admission Charges",
+        "category": "other",
+        "qty": 1,
+        "rate": 714,
+        "amount": 714,
+        "is_duplicate": false
+      }
+    ],
+    "documents": {
+      "discharge_summary_present": true,
+      "summary_admission_date": "2025-09-19",
+      "summary_discharge_date": "2025-09-20",
+      "bill_total_blank": false
+    },
+    "pii": {
+      "name": "Gurpreet Singh",
+      "phone": "9725411030",
+      "email": "gurpreet30@example.com",
+      "address": "30, Test Nagar, Pune",
+      "uhid": "UH7254110"
+    }
+  }
+]

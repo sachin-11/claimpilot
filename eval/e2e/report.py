@@ -84,6 +84,10 @@ def headline_rows(metrics: dict[str, Any]) -> list[tuple[str, str]]:
             "Amount within Rs 1",
             with_ci(metrics.get("amount_within_tolerance"), metrics.get("amount_ci")),
         ),
+        (
+            "Silent errors (wrong, no human asked)",
+            with_ci(metrics.get("silent_error_rate"), metrics.get("silent_error_ci")),
+        ),
         ("Amount within 5%", pct(metrics.get("amount_within_5pct"))),
         ("Amount MAE (Rs)", num(metrics.get("amount_mae"), 0)),
         ("Deductions match", pct(metrics.get("deductions_match"))),
@@ -228,6 +232,19 @@ def render_report(result: dict[str, Any]) -> str:
     ]
     for scenario, v in (m_all.get("decision_accuracy_by_scenario") or {}).items():
         out.append(f"| {scenario} | {v['n']} | {slice_rate(v)} |")
+    if by_kind := m_all.get("by_scan_kind"):
+        out += [
+            "",
+            "## By document quality",
+            "",
+            "| image | claims | decision correct | amount correct | sent to a human | silent errors |",
+            "|---|---|---|---|---|---|",
+        ]
+        out += [
+            f"| {k} | {v['n']} | {v['decision_correct']} | {v['amount_ok']}/{v['amount_n']} "
+            f"| {v['to_human']} | {v['silent_errors']} |"
+            for k, v in by_kind.items()
+        ]
     if by_policy := m_all.get("decision_accuracy_by_policy"):
         out += ["", "## By policy", "", "| policy | claims | decision accuracy |", "|---|---|---|"]
         out += [f"| {p} | {v['n']} | {slice_rate(v)} |" for p, v in by_policy.items()]

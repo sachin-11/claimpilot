@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 from app.agents.calculator import PolicyRules, check_eligibility, compute_payout
 from app.agents.decision_rules import Verdict, decide
 from app.agents.deps import AgentDeps
-from app.agents.facts import build_facts
+from app.agents.facts import bill_problem, build_facts
 from app.agents.llm import ask_structured
 from app.agents.prompts import load_prompt
 from app.agents.state import ClaimState, CoverageCheck, DecisionDraft, RiskAssessment
@@ -70,6 +70,7 @@ def build_verdict(state: ClaimState, deps: AgentDeps) -> Verdict:
         payout=payout,
         risk=risk,
         review_threshold=deps.settings.risk_review_threshold,
+        bill_problem=bill_problem(extraction) if extraction else None,
     )
 
 

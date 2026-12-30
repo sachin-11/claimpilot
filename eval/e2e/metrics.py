@@ -57,6 +57,12 @@ def score_claim(
     score.update(_rule_scores(case, decision, run, rule_map))
     score.update(_risk_scores(case, run))
     score.update(_missing_scores(case, run))
+    # Wrong AND settled without asking for a review or documents: the expensive kind of mistake.
+    score["silent_error"] = predicted in ("approve", "partial_approve", "reject") and not (
+        score["decision_correct"] and score["amount_ok"] is not False
+    )
+    if case.get("scan_kind"):
+        score["scan_kind"] = case["scan_kind"]
     applicable = [c for c in run.get("coverage") or [] if c.get("applies")]
     score["checks_applicable"] = len(applicable)
     score["checks_unclear"] = sum(c["result"] == "unclear" for c in applicable)
@@ -252,6 +258,25 @@ def aggregate(
         per_policy[s["policy_id"]].append(s["decision_correct"])
     metrics["decision_accuracy_by_policy"] = {
         k: {"n": len(v), "accuracy": sum(v) / len(v)} for k, v in sorted(per_policy.items())
+    }
+    silent = sum(bool(s.get("silent_error")) for s in scores)
+    metrics["silent_error_rate"], metrics["silent_error_ci"] = _rate(silent, n), wilson(silent, n)
+    kinds: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for s in scores:
+        if s.get("scan_kind"):
+            kinds[s["scan_kind"]].append(s)
+    metrics["by_scan_kind"] = {
+        kind: {
+            "n": len(rows),
+            "decision_correct": sum(s["decision_correct"] for s in rows),
+            "amount_ok": sum(bool(s["amount_ok"]) for s in rows),
+            "amount_n": sum(s["amount_ok"] is not None for s in rows),
+            "to_human": sum(
+                s["predicted_decision"] in ("flag_for_review", "request_documents") for s in rows
+            ),
+            "silent_errors": sum(bool(s["silent_error"]) for s in rows),
+        }
+        for kind, rows in sorted(kinds.items())
     }
     metrics["confusion"] = {e: dict(c) for e, c in confusion.items() if c}
 

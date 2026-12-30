@@ -1,0 +1,24 @@
+{
+  "claim_id": "SCN-018",
+  "claimant": {
+    "name": "Gurpreet Singh",
+    "age": 61,
+    "gender": "Male",
+    "phone": "9725246618",
+    "email": "gurpreet18@example.com",
+    "address": "18, Test Nagar, Pune",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7252466",
+  "policy_start_date": "2021-02-08",
+  "sum_insured": 100000,
+  "hospital_name": "Riverside Multispeciality Hospital",
+  "hospital_city": "Pune",
+  "diagnosis": "Senile Cataract",
+  "admission_date": "2025-09-11",
+  "discharge_date": "2025-09-12",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 45986
+}

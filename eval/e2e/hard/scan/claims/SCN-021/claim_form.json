@@ -1,0 +1,24 @@
+{
+  "claim_id": "SCN-021",
+  "claimant": {
+    "name": "Ananya Banerjee",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9725287721",
+    "email": "ananya21@example.com",
+    "address": "21, Test Nagar, Bhopal",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7252877",
+  "policy_start_date": "2021-04-09",
+  "sum_insured": 500000,
+  "hospital_name": "Shanti Medical Centre",
+  "hospital_city": "Bhopal",
+  "diagnosis": "Fracture Shaft of Tibia (road traffic accident)",
+  "admission_date": "2025-09-12",
+  "discharge_date": "2025-09-15",
+  "pre_existing_conditions": [],
+  "is_accident_case": true,
+  "claimed_amount": 128492
+}

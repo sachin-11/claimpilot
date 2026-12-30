@@ -57,7 +57,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--suite",
         choices=["golden", *SUITE_DIRS],
         default="golden",
-        help="hard = POL-AS boundary cases to fix against; heldout = its untouched twin (logged)",
+        help="hard = POL-AS boundary cases to fix against; hard_scan = the same as bad images; "
+        "heldout = its untouched twin (logged)",
     )
     p.add_argument("--repeat", type=int, default=1, help="runs per claim (decision stability)")
     p.add_argument("--claims", nargs="+", help="only these claim ids")

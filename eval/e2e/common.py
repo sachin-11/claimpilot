@@ -21,7 +21,12 @@ ADVERSARIAL_DIR = EVAL_DIR / "adversarial"
 # Written by data_gen.hard_cases. `hard` is for finding and fixing failures; `heldout` has the same
 # situations with other numbers and is never tuned on.
 HARD_DIR = EVAL_DIR / "hard"
-SUITE_DIRS = {"hard": HARD_DIR / "dev", "heldout": HARD_DIR / "heldout"}
+# `hard_scan` = the dev claims with the bill and summary only as a bad scan, fax or phone photo.
+SUITE_DIRS = {
+    "hard": HARD_DIR / "dev",
+    "hard_scan": HARD_DIR / "scan",
+    "heldout": HARD_DIR / "heldout",
+}
 HELDOUT_LOG = HARD_DIR / "heldout_runs.jsonl"  # one line per held-out run: peeking stays visible
 WORK_DIR = EVAL_DIR / "work"  # gitignored: the data root the eval database is seeded from
 THRESHOLDS_PATH = EVAL_DIR / "thresholds.yaml"

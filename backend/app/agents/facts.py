@@ -103,6 +103,25 @@ def screen_exclusion(extraction: dict[str, Any]) -> str | None:
     return next((tag for tag, words in _EXCLUSION_WORDS.items() if words.search(text)), None)
 
 
+def bill_problem(extraction: dict[str, Any]) -> str | None:
+    """Why the bill cannot be trusted to have been read completely, or None. Every deduction comes
+    from the line items, so an unread line silently becomes a higher payment."""
+    total = _dec(extraction.get("bill_total"))
+    if total is None:  # reported as a missing field
+        return None
+    items = extraction.get("line_items") or []
+    if not items:
+        return "No line item of the bill could be read."
+    read = sum((Decimal(str(i["amount"])) for i in items), Decimal(0))
+    read += _dec(extraction.get("taxes")) or Decimal(0)
+    if abs(read - total) > max(Decimal(10), total / 1000):
+        return (
+            f"The bill's line items add up to Rs {read:,.2f} but its total is Rs {total:,.2f}: "
+            "a line may be misread or missing."
+        )
+    return None
+
+
 def build_facts(
     extraction: dict[str, Any],
     claim_facts: dict[str, Any],

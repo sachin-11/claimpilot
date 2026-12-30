@@ -1,0 +1,26 @@
+{
+  "claim_id": "SCN-005",
+  "claimant": {
+    "name": "Ananya Banerjee",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9725068505",
+    "email": "ananya5@example.com",
+    "address": "5, Test Nagar, Bhopal",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2022/7250685",
+  "policy_start_date": "2022-09-21",
+  "sum_insured": 500000,
+  "hospital_name": "Shanti Medical Centre",
+  "hospital_city": "Bhopal",
+  "diagnosis": "Diabetic Ketoacidosis",
+  "admission_date": "2025-09-20",
+  "discharge_date": "2025-09-23",
+  "pre_existing_conditions": [
+    "Type 2 Diabetes Mellitus (since 2020)"
+  ],
+  "is_accident_case": false,
+  "claimed_amount": 97990
+}

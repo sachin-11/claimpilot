@@ -16,12 +16,15 @@ from intake_fakes import (
 
 from app.intake.ocr import (
     TesseractOCR,
+    clean_bilevel,
     estimate_skew,
     get_ocr_provider,
+    is_bilevel,
     preprocess,
     to_gray,
     usable_languages,
 )
+from app.intake.schemas import LLMLineItem
 from app.intake.storage import (
     FileTooLargeError,
     LocalStorage,
@@ -287,3 +290,19 @@ def test_a_wrapped_label_stays_next_to_its_value_in_the_text_layer() -> None:
     assert (
         "Admission" not in sorted_rows.splitlines()[0]
     )  # what row sorting did: the label got left behind
+
+
+def test_fax_streaks_and_speckles_are_removed_but_not_the_print() -> None:
+    page = np.full((1400, 1000), 255, np.uint8)
+    cv2.putText(page, "TOTAL 59,985", (200, 700), cv2.FONT_HERSHEY_SIMPLEX, 2, 0, 5)
+    page = np.where(page < 128, 0, 255).astype(np.uint8)  # putText draws grey edges
+    clean = page.copy()
+    page[:, 330] = 0
+    page[100:600:25, 100:900:25] = 0
+    assert is_bilevel(page) and not is_bilevel(noisy_text_image())
+    assert np.count_nonzero(clean_bilevel(page) != clean) < 50
+
+
+def test_one_unreadable_amount_does_not_fail_the_extraction() -> None:
+    row = {"description": "Dressing", "category": "consumables", "amount": None}
+    assert LLMLineItem.model_validate(row).amount is None

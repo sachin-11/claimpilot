@@ -1,0 +1,26 @@
+{
+  "claim_id": "SCN-007",
+  "claimant": {
+    "name": "Kavita Patil",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9725095907",
+    "email": "kavita7@example.com",
+    "address": "7, Test Nagar, Bhopal",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2024/7250959",
+  "policy_start_date": "2024-10-08",
+  "sum_insured": 300000,
+  "hospital_name": "Shanti Medical Centre",
+  "hospital_city": "Bhopal",
+  "diagnosis": "Diabetic Ketoacidosis",
+  "admission_date": "2025-09-14",
+  "discharge_date": "2025-09-17",
+  "pre_existing_conditions": [
+    "Type 2 Diabetes Mellitus (since 2022)"
+  ],
+  "is_accident_case": false,
+  "claimed_amount": 104984
+}

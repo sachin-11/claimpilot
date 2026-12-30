@@ -738,3 +738,30 @@ def test_an_exact_rule_entry_wins_over_its_family() -> None:
     assert M.rule_entry("maternity.covered", rule_map)["check"] == "exclusion"
     assert M.rule_entry("maternity.waiting_months", rule_map)["check"] == "x"
     assert M.rule_entry("unknown", rule_map) == {}
+
+
+def test_silent_errors_are_wrong_answers_nobody_was_asked_about() -> None:
+    def score(decision: str, payable: float, kind: str = "fax") -> dict:
+        case = {
+            "claim_id": "SCN-1",
+            "policy_id": "POL-AS",
+            "scenario_type": "partial",
+            "subtype": "x",
+            "expected_decision": "partial_approve",
+            "expected_payable_amount": 100,
+            "expected_policy_rule": "co_pay_percent",
+            "scan_kind": kind,
+        }
+        result = run(claim_id="SCN-1", kind="golden")
+        result["decision"] = {"decision": decision, "payable_amount": payable, "deductions": []}
+        return M.score_claim(case, result, RULE_MAP)
+
+    right, wrong_amount = score("partial_approve", 100), score("partial_approve", 900)
+    rejected, reviewed = score("reject", 0), score("flag_for_review", 900, "photo")
+    assert [s["silent_error"] for s in (right, wrong_amount, rejected, reviewed)] == [
+        False, True, True, False,
+    ]  # fmt: skip
+    metrics = M.aggregate([right, wrong_amount, rejected, reviewed], [], [])
+    assert metrics["silent_error_rate"] == 0.5
+    assert metrics["by_scan_kind"]["fax"]["silent_errors"] == 2
+    assert metrics["by_scan_kind"]["photo"]["to_human"] == 1

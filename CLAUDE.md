@@ -563,3 +563,12 @@ agent state, are typed by hand in `src/api/types.ts`). Details and layout: `fron
   twins 3/3, $0.0095 per claim** (`20261230-083228_heldout_default`). Quote it with its limits: same 30 situations as dev (3 are twins), clean synthetic
   documents, one policy, one run. It shows the fixes carry over to new numbers, not to new kinds of claims. Next: scanned / messy documents,
   situations the app has not been built for, and a second real policy wording.
+- **Bad-image suite (`--suite hard_scan`, `eval/e2e/hard/scan`):** the dev claims with bill and discharge summary ONLY as an image, 10 each: flatbed scan,
+  fax, phone photo (`data_gen/scan_simulator.py`). The golden claims never tested OCR end to end: their scans sit next to a digital PDF and the PDF wins.
+  New headline metric **silent errors** = wrong decision or amount without asking a human.
+- Baseline (`20261230-084521_hard_scan_default`): photo 10/10 and scan 10/10 decisions, fax 3/10 with 4 claims failing outright, 1 silent error (Rs 2).
+  Fixed: `ocr.clean_bilevel` removes fax streaks and speckles (bill amounts found by OCR 27 -> 136 of 158); an unreadable line amount is null instead of
+  failing the claim; `facts.bill_problem` sends a bill whose line items do not add up to its total to review (it used to pay with NO line read,
+  because the total alone gave a payable amount). The guard gave 0 false alarms on 192 earlier digital runs.
+- After (`20261230-085357_hard_scan_default`, only the 10 fax claims + SCN-002 / 014 re-run): fax 7/10, the other 3 went to a human, 0 failed runs,
+  0 silent errors. Not re-run after this change: scan / photo in full, golden, held-out. The images are simulated, and the fax cleanup was tuned on them.

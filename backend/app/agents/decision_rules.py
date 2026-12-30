@@ -5,7 +5,8 @@ Priority:
   2. blocking rule (waiting period, exclusion):
        policy rules AND the cited wording agree  -> reject
        they disagree (or wording is unclear)     -> flag_for_review
-  3. risk score >= threshold, or any applicable coverage check unclear -> flag_for_review
+  3. bill not read completely, risk score >= threshold, or any applicable coverage check
+     unclear -> flag_for_review
   4. deductions > 0                         -> partial_approve
   5. otherwise                              -> approve
 """
@@ -54,6 +55,7 @@ def decide(
     payout: PayoutResult | None,
     risk: RiskAssessment | None,
     review_threshold: int,
+    bill_problem: str | None = None,
 ) -> Verdict:
     claimed = payout.claimed_amount if payout else None
     cited = _cited(coverage)
@@ -106,7 +108,7 @@ def decide(
         )
 
     # 3. unclear / risk
-    facts: list[str] = []
+    facts: list[str] = [bill_problem] if bill_problem else []
     unclear = [c.check for c in applicable if c.result == "unclear"]
     if unclear:
         facts.append("Coverage could not be confirmed for: " + ", ".join(unclear) + ".")

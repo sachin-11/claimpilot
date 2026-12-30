@@ -1,0 +1,31 @@
+claim_id,case,clause,diagnosis,policy_start,admission,sum_insured,claimed,decision,payable
+SCN-001,initial_waiting:29_days,6.2,Enteric Fever (Typhoid),2025-08-14,2025-09-12,300000,59985,reject,0
+SCN-002,initial_waiting:30_days,6.2,Enteric Fever (Typhoid),2025-08-20,2025-09-19,300000,57993,flag_for_review,55093
+SCN-003,early_admission:59_days,risk rule,Dengue Fever with Thrombocytopenia,2025-07-09,2025-09-06,500000,89991,flag_for_review,85491
+SCN-004,early_admission:60_days,risk rule,Dengue Fever with Thrombocytopenia,2025-07-15,2025-09-13,500000,90988,partial_approve,86439
+SCN-005,pre_existing:1_day_short_of_36_months,6.1,Diabetic Ketoacidosis,2022-09-21,2025-09-20,500000,97990,reject,0
+SCN-006,pre_existing:exactly_36_months,6.1,Diabetic Ketoacidosis,2022-09-07,2025-09-07,500000,98995,partial_approve,94045
+SCN-007,pre_existing:early_months,6.1,Diabetic Ketoacidosis,2024-10-08,2025-09-14,300000,104984,reject,0
+SCN-008,specific_waiting:1_day_short_of_24_months,6.3 i,Inguinal Hernia,2023-09-22,2025-09-21,300000,83992,reject,0
+SCN-009,specific_waiting:exactly_24_months,6.3 i,Inguinal Hernia,2023-09-08,2025-09-08,300000,85993,partial_approve,81693
+SCN-010,joint_replacement:1_day_short_of_48_months,6.3 ii,Primary Osteoarthritis of Knee,2021-09-16,2025-09-15,500000,264983,reject,0
+SCN-011,joint_replacement:exactly_48_months,6.3 ii,Primary Osteoarthritis of Knee,2021-09-22,2025-09-22,500000,269991,partial_approve,256491
+SCN-012,specific_waiting:accident_exempt,6.3 a,Traumatic Inguinal Hernia (road traffic accident),2024-12-05,2025-09-09,300000,91983,partial_approve,87384
+SCN-013,room_rent:exactly_at_limit,4.1 i,Acute Appendicitis,2021-02-13,2025-09-16,300000,97993,partial_approve,93093
+SCN-014,room_rent:just_above_limit,4.1 Note 2,Acute Appendicitis,2021-01-20,2025-09-23,300000,98992,partial_approve,92502
+SCN-015,room_rent:percent_of_si_binds,4.1 i,Community Acquired Pneumonia,2021-05-07,2025-09-10,100000,87998,partial_approve,65018
+SCN-016,icu:exactly_at_limit,4.1 ii,Community Acquired Pneumonia,2021-04-14,2025-09-17,200000,119994,partial_approve,113994
+SCN-017,icu:above_limit,4.1 Note 2,Community Acquired Pneumonia,2021-03-21,2025-09-24,200000,129994,partial_approve,105058
+SCN-018,cataract:25_percent_of_si_binds,4.3,Senile Cataract,2021-02-08,2025-09-11,100000,45986,partial_approve,23750
+SCN-019,cataract:amount_binds,4.3,Senile Cataract,2021-01-15,2025-09-18,500000,67987,partial_approve,38000
+SCN-020,cataract:both_eyes,4.3,Senile Cataract,2021-05-02,2025-09-05,100000,70989,partial_approve,47500
+SCN-021,ambulance:above_limit,4.1.1 v,Fracture Shaft of Tibia (road traffic accident),2021-04-09,2025-09-12,500000,128492,partial_approve,120642
+SCN-022,dental:due_to_disease,4.1.1 ii,Dental Abscess with Facial Space Infection,2021-03-16,2025-09-19,300000,47998,partial_approve,45598
+SCN-023,plastic_surgery:after_accident,7.5,Nasal Bone Fracture with Deformity (road traffic accident),2021-02-03,2025-09-06,300000,117986,partial_approve,112087
+SCN-024,exclusion:maternity,7.15,Normal Vaginal Delivery,2021-01-10,2025-09-13,300000,61994,reject,0
+SCN-025,sum_insured:exceeded,4.1,Fracture Shaft of Tibia (road traffic accident),2021-05-17,2025-09-20,100000,167988,partial_approve,95000
+SCN-026,missing_discharge_summary,9.2 vi,Community Acquired Pneumonia,2021-04-04,2025-09-07,300000,86986,request_documents,
+SCN-027,dates_differ_between_documents,risk rule,Enteric Fever (Typhoid),2021-03-11,2025-09-14,300000,56987,flag_for_review,54138
+SCN-028,pre_existing:exactly_36_months,6.1,Diabetic Ketoacidosis,2022-09-07,2025-09-07,500000,98995,partial_approve,94045
+SCN-029,room_rent:just_above_limit,4.1 Note 2,Acute Appendicitis,2021-01-20,2025-09-23,300000,98992,partial_approve,92502
+SCN-030,dental:due_to_disease,4.1.1 ii,Dental Abscess with Facial Space Infection,2021-03-16,2025-09-19,300000,47998,partial_approve,45598

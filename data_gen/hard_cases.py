@@ -1,10 +1,12 @@
 """Hard POL-AS claims: one per rule boundary or exception of the real wording.
 
-    python -m data_gen.hard_cases            # writes eval/e2e/hard/{dev,heldout}
+    python -m data_gen.hard_cases            # writes eval/e2e/hard/{dev,heldout,scan}
 
 Two suites with the same 30 situations but different patients, diagnoses, dates and amounts:
   dev      look at the failures, fix the app, run again
   heldout  run rarely and never tune on it: it is the number to report
+A third suite, scan, has the dev claims again but the bill and the discharge summary exist only as a
+bad image (flatbed scan, fax or phone photo): what it loses against dev is lost to reading.
 Every case names the outcome its author expects from the clause; the golden calculator must agree,
 so a wrong golden rule and a wrong case cannot hide each other.
 """
@@ -24,10 +26,14 @@ from data_gen.config import Diagnosis, load_policy_rules, load_typical_costs
 from data_gen.export_truth import truth_record
 from data_gen.models import BillLine, ClaimSpec, Hospital, Patient, PlannedClaim, ScenarioType
 from data_gen.planner import _charges, _golden, build_bill, shift_months
+from data_gen.scan_simulator import MESSY, messy_copy
 from data_gen.writer import write_claim
 
 OUT = Path("eval/e2e/hard")
-PREFIX = {"dev": "HRD", "heldout": "HLD"}
+PREFIX = {"dev": "HRD", "heldout": "HLD", "scan": "SCN"}
+# Same numbers as dev, other policy numbers: the suites share one database, and two claims on one
+# policy would look like a repeat customer.
+ID_OFFSET = {"dev": 0, "scan": 250000, "heldout": 500000}
 POLICY = "POL-AS"
 EARLY = "admission_soon_after_policy_start"
 MISMATCH = "date_mismatch_between_documents"
@@ -200,6 +206,7 @@ def _start(admission: date, since: tuple) -> date:
 
 def build_case(suite: str, number: int, case: tuple, person: int) -> PlannedClaim:
     subtype, _, expected, common, dev, heldout = case
+    ids, suite = suite, "dev" if suite == "scan" else suite
     base_no = next(i for i, c in enumerate(CASES, 1) if c[0] == subtype)
     cfg: dict[str, Any] = {
         "since": ("months", 52 + base_no % 5, 3), **common, **(dev if suite == "dev" else heldout)
@@ -232,7 +239,7 @@ def build_case(suite: str, number: int, case: tuple, person: int) -> PlannedClai
         name, gender = "Sunita Joshi", "Female"
     age = min(max(diag.age_range[0] + 6, 31), diag.age_range[1])
     hospital, city = HOSPITALS[suite][number % 2]
-    claim_id = f"{PREFIX[suite]}-{number:03d}"
+    claim_id = f"{PREFIX[ids]}-{number:03d}"
     shift = timedelta(days=cfg.get("shift", 0))
     discharge = admission + timedelta(days=stay)
     risk = [cfg["flag"]] if cfg.get("flag") else []
@@ -253,7 +260,7 @@ def build_case(suite: str, number: int, case: tuple, person: int) -> PlannedClai
         else ScenarioType.REJECTED if result.outcome == "reject"
         else ScenarioType.PARTIAL
     )  # fmt: skip
-    digits = 7000000 + (0 if suite == "dev" else 500000) + number * 137
+    digits = 7000000 + ID_OFFSET[ids] + number * 137
     spec = ClaimSpec(
         claim_id=claim_id, scenario=scenario, subtype=subtype, policy_id=POLICY,
         policy_number=f"{POLICY}/{start.year}/{digits}", policy_start_date=start,
@@ -300,6 +307,17 @@ def build_suite(suite: str) -> tuple[list[PlannedClaim], list[dict[str, str]]]:
     return planned, pairs
 
 
+def scan_kind(number: int) -> str:
+    return list(MESSY)[number % len(MESSY)]
+
+
+def _replace_with_images(claim_dir: Path, kind: str) -> None:
+    rng = random.Random(f"messy:{claim_dir.name}")
+    for pdf in sorted(claim_dir.glob("*.pdf")):
+        messy_copy(pdf, claim_dir, kind, rng)
+        pdf.unlink()
+
+
 def write_suite(suite: str, out: Path = OUT) -> list[PlannedClaim]:
     planned, pairs = build_suite(suite)
     folder = out / suite
@@ -307,10 +325,17 @@ def write_suite(suite: str, out: Path = OUT) -> list[PlannedClaim]:
         shutil.rmtree(folder / "claims")
     for p in planned:
         write_claim(p, folder, use_llm=False, model="", seed=42, scan=False)
+    if suite == "scan":
+        pairs = []  # a twin photographed differently is not the same document
+        for number, p in enumerate(planned, 1):
+            _replace_with_images(folder / "claims" / p.spec.claim_id, scan_kind(number))
     clause = {c[0]: c[1] for c in CASES}
     expected = [
         {**p.golden.model_dump(mode="json"), "clause": clause[p.spec.subtype]} for p in planned
     ]
+    if suite == "scan":
+        for number, record in enumerate(expected, 1):
+            record["scan_kind"] = scan_kind(number)
     for name, data in (
         ("expected.json", expected),
         ("extraction_truth.json", [truth_record(p) for p in planned]),

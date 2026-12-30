@@ -1,0 +1,24 @@
+{
+  "claim_id": "SCN-004",
+  "claimant": {
+    "name": "Joseph D'Souza",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9725054804",
+    "email": "joseph4@example.com",
+    "address": "4, Test Nagar, Pune",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2025/7250548",
+  "policy_start_date": "2025-07-15",
+  "sum_insured": 500000,
+  "hospital_name": "Riverside Multispeciality Hospital",
+  "hospital_city": "Pune",
+  "diagnosis": "Dengue Fever with Thrombocytopenia",
+  "admission_date": "2025-09-13",
+  "discharge_date": "2025-09-16",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 90988
+}

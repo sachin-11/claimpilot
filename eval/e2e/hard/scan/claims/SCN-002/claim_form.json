@@ -1,0 +1,24 @@
+{
+  "claim_id": "SCN-002",
+  "claimant": {
+    "name": "Gurpreet Singh",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9725027402",
+    "email": "gurpreet2@example.com",
+    "address": "2, Test Nagar, Pune",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2025/7250274",
+  "policy_start_date": "2025-08-20",
+  "sum_insured": 300000,
+  "hospital_name": "Riverside Multispeciality Hospital",
+  "hospital_city": "Pune",
+  "diagnosis": "Enteric Fever (Typhoid)",
+  "admission_date": "2025-09-19",
+  "discharge_date": "2025-09-22",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 57993
+}

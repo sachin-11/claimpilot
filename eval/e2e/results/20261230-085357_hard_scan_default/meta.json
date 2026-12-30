@@ -1,0 +1,7 @@
+{
+  "started": "2026-12-30T08:55:34",
+  "repeat": 1,
+  "database": "claimpilot_eval",
+  "suite": "hard_scan",
+  "dataset_sha256": "1a7282218fff219c"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "claim_id": "SCN-004",
+    "scenario": "partial/early_admission:60_days",
+    "expected": "partial_approve",
+    "predicted": "flag_for_review",
+    "layer": "extraction",
+    "sub_cause": "",
+    "explanation": "admission_date: 2025-09-10 != 2025-09-13; professional_fees total: 2866 != 14693; room_rent_per_day: 4600.00 != 4500"
+  },
+  {
+    "claim_id": "SCN-007",
+    "scenario": "rejected/pre_existing:early_months",
+    "expected": "reject",
+    "predicted": "error",
+    "layer": "infra",
+    "sub_cause": "",
+    "explanation": "run ended 'failed' (intake: ToolFailure: intake failed: ExtractionError: LLM extraction failed: unparseable LLM output: 7 validation errors for LLMExtraction\nline_items.1.amount\n  Input should be a valid number [type=float_type, input_value"
+  },
+  {
+    "claim_id": "SCN-010",
+    "scenario": "rejected/joint_replacement:1_day_short_of_48_months",
+    "expected": "reject",
+    "predicted": "error",
+    "layer": "infra",
+    "sub_cause": "",
+    "explanation": "run ended 'failed' (intake: ToolFailure: intake failed: ExtractionError: LLM extraction failed: unparseable LLM output: 1 validation error for LLMExtraction\nline_items.17.amount\n  Input should be a valid number [type=float_type, input_value"
+  },
+  {
+    "claim_id": "SCN-014",
+    "scenario": "partial/room_rent:just_above_limit",
+    "expected": "partial_approve",
+    "predicted": "partial_approve",
+    "layer": "calculator",
+    "sub_cause": "",
+    "explanation": "payable 92504.46 vs expected 92502 (deductions match 0.5)"
+  },
+  {
+    "claim_id": "SCN-016",
+    "scenario": "partial/icu:exactly_at_limit",
+    "expected": "partial_approve",
+    "predicted": "error",
+    "layer": "infra",
+    "sub_cause": "",
+    "explanation": "run ended 'failed' (intake: ToolFailure: intake failed: ExtractionError: LLM extraction failed: unparseable LLM output: 4 validation errors for LLMExtraction\nline_items.2.amount\n  Input should be a valid number [type=float_type, input_value"
+  },
+  {
+    "claim_id": "SCN-022",
+    "scenario": "partial/dental:due_to_disease",
+    "expected": "partial_approve",
+    "predicted": "error",
+    "layer": "infra",
+    "sub_cause": "",
+    "explanation": "run ended 'failed' (intake: ToolFailure: intake failed: ExtractionError: LLM extraction failed: unparseable LLM output: 2 validation errors for LLMExtraction\nline_items.12.amount\n  Input should be a valid number [type=float_type, input_valu"
+  },
+  {
+    "claim_id": "SCN-025",
+    "scenario": "partial/sum_insured:exceeded",
+    "expected": "partial_approve",
+    "predicted": "flag_for_review",
+    "layer": "extraction",
+    "sub_cause": "",
+    "explanation": "bill_total: 467988.00 != 167988; room_rent total: 0 != 5700; professional_fees total: 0 != 34446"
+  },
+  {
+    "claim_id": "SCN-028",
+    "scenario": "partial/pre_existing:exactly_36_months",
+    "expected": "partial_approve",
+    "predicted": "request_documents",
+    "layer": "extraction",
+    "sub_cause": "",
+    "explanation": "admission_date: 2025-08-07 != 2025-09-07; bill_total: None != 98995; room_rent total: 0 != 12000"
+  }
+]

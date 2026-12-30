@@ -1,0 +1,24 @@
+{
+  "claim_id": "SCN-023",
+  "claimant": {
+    "name": "Kavita Patil",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9725315123",
+    "email": "kavita23@example.com",
+    "address": "23, Test Nagar, Bhopal",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7253151",
+  "policy_start_date": "2021-02-03",
+  "sum_insured": 300000,
+  "hospital_name": "Shanti Medical Centre",
+  "hospital_city": "Bhopal",
+  "diagnosis": "Nasal Bone Fracture with Deformity (road traffic accident)",
+  "admission_date": "2025-09-06",
+  "discharge_date": "2025-09-08",
+  "pre_existing_conditions": [],
+  "is_accident_case": true,
+  "claimed_amount": 117986
+}

@@ -147,7 +147,9 @@ class LLMLineItem(BaseModel):
     )
     quantity: float | None = None
     unit_price: float | None = None
-    amount: float
+    # null = unreadable: the row is dropped and reported. A required number made one smudged amount
+    # fail the whole claim.
+    amount: float | None = Field(description="as printed; null if it cannot be read")
 
 
 class LLMObservation(BaseModel):

@@ -1,0 +1,24 @@
+{
+  "claim_id": "SCN-027",
+  "claimant": {
+    "name": "Zoya Khan",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9725369927",
+    "email": "zoya27@example.com",
+    "address": "27, Test Nagar, Bhopal",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7253699",
+  "policy_start_date": "2021-03-11",
+  "sum_insured": 300000,
+  "hospital_name": "Shanti Medical Centre",
+  "hospital_city": "Bhopal",
+  "diagnosis": "Enteric Fever (Typhoid)",
+  "admission_date": "2025-09-14",
+  "discharge_date": "2025-09-17",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 56987
+}

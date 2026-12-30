@@ -1002,3 +1002,16 @@ def test_an_icu_rate_reported_as_room_rent_is_ignored_without_a_room_charge() ->
     extraction["line_items"].append(room)
     built, _ = build_facts(extraction, {}, {"sum_insured": 200000}, WAIVES)
     assert built.room_rate_per_day == 12500
+
+
+def test_a_bill_that_was_not_read_completely_goes_to_a_reviewer() -> None:
+    from app.agents.facts import bill_problem
+
+    row = {"description": "Room Rent", "category": "room", "amount": "9000.00"}
+    assert bill_problem({"bill_total": "9450.00", "taxes": "450", "line_items": [row]}) is None
+    assert "No line item" in bill_problem({"bill_total": "9000", "line_items": []})
+    assert "9,000.00" in bill_problem({"bill_total": "12000", "line_items": [row]})
+    assert bill_problem({"bill_total": None, "line_items": []}) is None  # a missing field already
+
+    v = verdict(bill_problem="No line item of the bill could be read.")
+    assert v.decision == "flag_for_review" and v.facts[0].startswith("No line item")

@@ -86,9 +86,33 @@ def rotate(gray: np.ndarray, angle: float) -> np.ndarray:
     )
 
 
+def is_bilevel(gray: np.ndarray) -> bool:
+    """A fax or a black-and-white copy: practically no grey pixels."""
+    return float(np.mean((gray > 10) & (gray < 245))) < 0.02
+
+
+def clean_bilevel(gray: np.ndarray) -> np.ndarray:
+    """Remove what a fax adds: streaks down the page and speckles smaller than a printed dot. The
+    denoiser below is made for camera noise and leaves both in place."""
+    ink = np.where(gray < 128, 255, 0).astype(np.uint8)
+    height, width = ink.shape
+    streaks = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((max(height // 3, 1), 1), np.uint8))
+    ink[streaks > 0] = 0
+    _, labels, stats, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    speck = max(2, round(2 * (width / 1000) ** 2))  # pixels; a decimal point is larger
+    keep = stats[:, cv2.CC_STAT_AREA] > speck
+    keep[0] = False  # the background
+    return np.where(keep[labels], 0, 255).astype(np.uint8)
+
+
 def preprocess(image: np.ndarray, settings: IntakeSettings) -> np.ndarray:
-    """grayscale -> upscale small images -> denoise -> deskew -> adaptive threshold."""
+    """grayscale -> upscale small images -> denoise -> deskew -> adaptive threshold. Bilevel images
+    are cleaned of streaks and speckles instead; they need no threshold."""
     gray = to_gray(image)
+    if is_bilevel(gray):
+        gray = upscale_if_small(clean_bilevel(gray), settings.ocr_min_width)
+        angle = estimate_skew(gray)
+        return rotate(gray, angle) if abs(angle) >= 0.3 else gray
     gray = upscale_if_small(gray, settings.ocr_min_width)
     gray = cv2.fastNlMeansDenoising(gray, None, h=8, templateWindowSize=7, searchWindowSize=15)
     angle = estimate_skew(gray)
