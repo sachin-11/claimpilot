@@ -1,0 +1,21 @@
+I built ClaimPilot, an AI copilot that reviews health-insurance claims, and deployed it live on AWS. 🚀
+
+Agents read the bill and discharge summary, check the real policy wording and cite the clause. A calculator works out the payable amount, and a human officer makes the final call.
+
+Swipe through the carousel:
+1️⃣ The problem and how the agent workflow works
+2️⃣ Screens from the live app: the decision, every agent step, the policy citations and the policy chat
+3️⃣ Why it is hard to trust blindly (citations, code for the maths, human approval)
+4️⃣ The AWS architecture and the 5 deployment steps (about ₹7.5 per hour, stopped when idle)
+5️⃣ How I evaluated it: 45 test claims, including 5 prompt-injection traps
+
+Honest limits: one real policy wording, synthetic claims, mocked notifications. The 87.5% is measured with generated wordings for every policy, and 27.5% with the single real one. Both numbers are on slide 11.
+
+What building and shipping it taught me:
+• RAG gave a wrong "not covered" answer until I added a reranker
+• A placeholder API key reached production and the app's startup checks refused to boot
+• Say what the system cannot do, up front
+
+Stack: Python, FastAPI, LangGraph, MCP, Postgres + pgvector, Redis, React, Docker, AWS EC2.
+
+#AI #LangGraph #RAG #AWS #Docker #MCP #FastAPI #React #BuildInPublic

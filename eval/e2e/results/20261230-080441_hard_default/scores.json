@@ -1,0 +1,37 @@
+[
+  {
+    "claim_id": "HRD-017",
+    "policy_id": "POL-AS",
+    "scenario_type": "partial",
+    "subtype": "icu:above_limit",
+    "expected_decision": "partial_approve",
+    "predicted_decision": "partial_approve",
+    "decision_correct": true,
+    "ok_run": true,
+    "payable_expected": 105058,
+    "payable_pred": 105058.98,
+    "amount_ok": true,
+    "abs_error": 0.9799999999959255,
+    "within_5pct": true,
+    "deduction_match": 0.5,
+    "deductions_ok": false,
+    "rule_expected": "icu_limit",
+    "rule_match": true,
+    "check_resolved": true,
+    "citation": {
+      "status": "ok",
+      "judged": false
+    },
+    "risk_tp": 0,
+    "risk_fp": 0,
+    "risk_fn": 0,
+    "risk_expected": [],
+    "risk_predicted": [],
+    "missing_expected": [],
+    "missing_predicted": [],
+    "missing_detected_ok": true,
+    "missing_docs_exact": true,
+    "checks_applicable": 3,
+    "checks_unclear": 0
+  }
+]

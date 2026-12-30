@@ -1,0 +1,11 @@
+[
+  {
+    "claim_id": "HRD-017",
+    "scenario": "partial/icu:above_limit",
+    "expected": "partial_approve",
+    "predicted": "partial_approve",
+    "layer": "calculator",
+    "sub_cause": "",
+    "explanation": "payable 74678.89 vs expected 105058 (deductions match 0.0)"
+  }
+]
