@@ -1,0 +1,26 @@
+{
+  "claim_id": "HRD-006",
+  "claimant": {
+    "name": "Mohammed Irfan",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9700082206",
+    "email": "mohammed6@example.com",
+    "address": "6, Test Nagar, Pune",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2022/7000822",
+  "policy_start_date": "2022-09-07",
+  "sum_insured": 500000,
+  "hospital_name": "Riverside Multispeciality Hospital",
+  "hospital_city": "Pune",
+  "diagnosis": "Diabetic Ketoacidosis",
+  "admission_date": "2025-09-07",
+  "discharge_date": "2025-09-10",
+  "pre_existing_conditions": [
+    "Type 2 Diabetes Mellitus (since 2020)"
+  ],
+  "is_accident_case": false,
+  "claimed_amount": 98995
+}

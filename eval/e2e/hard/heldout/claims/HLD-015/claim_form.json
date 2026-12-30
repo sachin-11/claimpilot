@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-015",
+  "claimant": {
+    "name": "Mohammed Irfan",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9750205515",
+    "email": "mohammed15@example.com",
+    "address": "15, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7502055",
+  "policy_start_date": "2021-07-07",
+  "sum_insured": 100000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Dengue Fever with Thrombocytopenia",
+  "admission_date": "2025-11-10",
+  "discharge_date": "2025-11-13",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 96989
+}

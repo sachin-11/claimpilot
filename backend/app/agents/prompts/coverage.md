@@ -11,6 +11,8 @@ and a suggested search query. Evaluate exactly those checks, using their names, 
 - A check that passes because nothing in the policy restricts the claim still needs the clause
   that sets the rule you compared against (e.g. the waiting-period clause for initial_waiting).
 - Accident cases are exempt from the initial waiting period and from "unless accident" exclusions.
+  If the clause of a specific waiting period says it does not apply to accidents and is_accident is
+  true, that check passes (still give wording_value and cite the clause).
 
 How to decide:
 - initial_waiting: compare days_from_policy_start_to_admission with the initial waiting period of the

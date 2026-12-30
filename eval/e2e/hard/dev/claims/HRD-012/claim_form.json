@@ -1,0 +1,24 @@
+{
+  "claim_id": "HRD-012",
+  "claimant": {
+    "name": "Suresh Yadav",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9700164412",
+    "email": "suresh12@example.com",
+    "address": "12, Test Nagar, Pune",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2024/7001644",
+  "policy_start_date": "2024-12-05",
+  "sum_insured": 300000,
+  "hospital_name": "Riverside Multispeciality Hospital",
+  "hospital_city": "Pune",
+  "diagnosis": "Traumatic Inguinal Hernia (road traffic accident)",
+  "admission_date": "2025-09-09",
+  "discharge_date": "2025-09-11",
+  "pre_existing_conditions": [],
+  "is_accident_case": true,
+  "claimed_amount": 91983
+}

@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-003",
+  "claimant": {
+    "name": "Rohan Deshmukh",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9750041103",
+    "email": "rohan3@example.com",
+    "address": "3, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2025/7500411",
+  "policy_start_date": "2025-09-08",
+  "sum_insured": 300000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Acute Appendicitis",
+  "admission_date": "2025-11-06",
+  "discharge_date": "2025-11-08",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 87986
+}

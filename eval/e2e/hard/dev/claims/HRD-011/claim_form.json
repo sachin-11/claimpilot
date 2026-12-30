@@ -1,0 +1,24 @@
+{
+  "claim_id": "HRD-011",
+  "claimant": {
+    "name": "Zoya Khan",
+    "age": 61,
+    "gender": "Female",
+    "phone": "9700150711",
+    "email": "zoya11@example.com",
+    "address": "11, Test Nagar, Bhopal",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7001507",
+  "policy_start_date": "2021-09-22",
+  "sum_insured": 500000,
+  "hospital_name": "Shanti Medical Centre",
+  "hospital_city": "Bhopal",
+  "diagnosis": "Primary Osteoarthritis of Knee",
+  "admission_date": "2025-09-22",
+  "discharge_date": "2025-09-27",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 269991
+}

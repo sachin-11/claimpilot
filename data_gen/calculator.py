@@ -40,6 +40,7 @@ class ClaimFacts(BaseModel):
     # billed amount per category, e.g. {"room_rent": 9000, "medicines": 12000}
     charges: dict[str, int] = Field(default_factory=dict)
     room_gst: int = 0
+    ambulance_billed: int = 0  # part of charges["other"]
 
 
 class PayoutResult(BaseModel):
@@ -75,7 +76,8 @@ def _reject(claimed: int, rule: str, reason: str) -> PayoutResult:
 def _check_eligibility(policy: Policy, facts: ClaimFacts, claimed: int) -> PayoutResult | None:
     tag = facts.exclusion_tag
     if tag and tag in policy.exclusions:
-        if not (tag.endswith("_unless_accident") and facts.is_accident):
+        exception = tag.endswith("_unless_accident") or tag in policy.exclusions_waived_by_accident
+        if not (exception and facts.is_accident):
             return _reject(claimed, f"exclusions.{tag}", f"Treatment excluded by policy: {tag}")
 
     elapsed_months = months_between(facts.policy_start_date, facts.admission_date)
@@ -101,7 +103,8 @@ def _check_eligibility(policy: Policy, facts: ClaimFacts, claimed: int) -> Payou
         )
 
     wait_key = facts.specific_wait_key
-    if wait_key and wait_key in policy.specific_disease_waiting:
+    waived = facts.is_accident and policy.accident_waives_specific_waiting
+    if wait_key and wait_key in policy.specific_disease_waiting and not waived:
         required = policy.specific_disease_waiting[wait_key]
         if elapsed_months < required:
             return _reject(
@@ -159,6 +162,14 @@ def compute_payout(policy: Policy, facts: ClaimFacts) -> PayoutResult:
         excess = min(
             (facts.icu_rate_per_day - icu_limit) * facts.icu_days, facts.charges.get("icu", 0)
         )
+        if policy.icu_excess_reduces_other_charges:
+            if facts.charges.get("room_rent"):
+                # the wording does not say which stay the other charges belong to: no golden answer
+                raise ValueError("ICU above the limit plus a room stay is ambiguous in the wording")
+            factor = icu_limit / facts.icu_rate_per_day
+            for category in policy.proportionate_categories:
+                base = facts.charges.get(category, 0)
+                excess += base - round(base * factor)
         deductions.append(
             Deduction(
                 rule="icu_limit",
@@ -167,6 +178,17 @@ def compute_payout(policy: Policy, facts: ClaimFacts) -> PayoutResult:
                     f"for {facts.icu_days} day(s)"
                 ),
                 amount=excess,
+            )
+        )
+
+    if policy.ambulance_limit is not None and facts.ambulance_billed > policy.ambulance_limit:
+        if deductions:
+            raise ValueError("ambulance cap plus a proportionate deduction is not modelled")
+        deductions.append(
+            Deduction(
+                rule="ambulance_limit",
+                description=f"Road ambulance is payable up to Rs {policy.ambulance_limit}",
+                amount=facts.ambulance_billed - policy.ambulance_limit,
             )
         )
 

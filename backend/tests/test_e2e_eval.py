@@ -10,9 +10,19 @@ from eval.e2e.common import (
     UnsafeDatabaseError,
     assert_eval_database,
     default_eval_url,
+    load_cases,
+    log_heldout_run,
     price_usd,
+    suite_hash,
 )
-from eval.e2e.report import findings, render_compare, render_report, write_report
+from eval.e2e.report import (
+    findings,
+    load_result,
+    render_compare,
+    render_report,
+    write_report,
+)
+from eval.e2e.run_eval import parse_args
 
 RULE_MAP = {
     "wording_policies": ["POL-AS"],
@@ -656,3 +666,75 @@ def test_workspace_header_is_sent_only_when_configured() -> None:
     assert not scoped.default_headers
     model = build_anthropic_chat_model(Settings(anthropic_api_key=key, anthropic_workspace_id="w1"))
     assert model.default_headers == {"anthropic-workspace-id": "w1"}
+
+
+# ------------------------------------------------------------------------------ hard suites
+
+
+def test_suites_load_their_own_claims_and_answers() -> None:
+    dev, heldout = load_cases(suite="hard"), load_cases(suite="heldout")
+    assert len(dev) == len(heldout) == 30
+    assert not {c.claim_id for c in dev} & {c.claim_id for c in heldout}
+    assert all(c.truth and c.kind == "golden" for c in dev + heldout)  # no adversarial claims
+    assert not {c.claim_id for c in load_cases()} & {c.claim_id for c in dev + heldout}
+    assert suite_hash("hard") != suite_hash("heldout")
+    assert suite_hash("golden") is None
+
+
+def test_twins_must_get_the_same_decision_and_amount() -> None:
+    def s(claim: str, decision: str, payable: float | None, ok: bool = True) -> dict:
+        return {
+            "claim_id": claim,
+            "predicted_decision": decision,
+            "payable_pred": payable,
+            "ok_run": ok,
+        }
+
+    pairs = [{"base": f"A{i}", "variant": f"B{i}"} for i in range(5)]
+    rows = M.pair_consistency(
+        pairs,
+        [
+            s("A0", "reject", 0.0), s("B0", "reject", 0.4),
+            s("A1", "reject", 0.0), s("B1", "flag_for_review", 0.0),
+            s("A2", "partial_approve", 100.0), s("B2", "partial_approve", 150.0),
+            s("A3", "error", None, ok=False), s("B3", "error", None, ok=False),
+            s("A4", "reject", 0.0),  # the twin was not run
+        ],
+    )  # fmt: skip
+    assert [r["consistent"] for r in rows] == [True, False, False, False]
+
+
+def test_every_heldout_run_is_logged(tmp_path) -> None:
+    log = tmp_path / "log.jsonl"
+    assert log_heldout_run({"run": "a"}, log) == 1
+    assert log_heldout_run({"run": "b"}, log) == 2
+
+
+def test_the_gate_is_for_the_golden_suite_only() -> None:
+    assert parse_args(["--suite", "hard"]).suite == "hard"
+    with pytest.raises(SystemExit):
+        parse_args(["--suite", "hard", "--gate"])
+
+
+def test_report_shows_the_suite_and_the_twins(tmp_path) -> None:
+    folder = fake_results(tmp_path)
+    meta = {"started": "now", "suite": "heldout", "dataset_sha256": "abc", "heldout_run": 3}
+    pair = {
+        "base": "HLD-1",
+        "variant": "HLD-2",
+        "base_result": ["reject", 0.0],
+        "variant_result": ["flag_for_review", 0.0],
+        "consistent": False,
+    }
+    (folder / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    (folder / "pairs.json").write_text(json.dumps([pair]), encoding="utf-8")
+    text = render_report(load_result(folder))
+    assert "Suite: **heldout** (dataset `abc`)" in text and "held-out run number 3" in text
+    assert "0 of 1 pairs" in text and "| NO |" in text
+
+
+def test_an_exact_rule_entry_wins_over_its_family() -> None:
+    rule_map = {"rules": {"maternity.covered": {"check": "exclusion"}, "maternity": {"check": "x"}}}
+    assert M.rule_entry("maternity.covered", rule_map)["check"] == "exclusion"
+    assert M.rule_entry("maternity.waiting_months", rule_map)["check"] == "x"
+    assert M.rule_entry("unknown", rule_map) == {}

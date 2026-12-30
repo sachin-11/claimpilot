@@ -1,0 +1,24 @@
+{
+  "claim_id": "HRD-024",
+  "claimant": {
+    "name": "Sunita Joshi",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9700328824",
+    "email": "sunita24@example.com",
+    "address": "24, Test Nagar, Pune",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7003288",
+  "policy_start_date": "2021-01-10",
+  "sum_insured": 300000,
+  "hospital_name": "Riverside Multispeciality Hospital",
+  "hospital_city": "Pune",
+  "diagnosis": "Normal Vaginal Delivery",
+  "admission_date": "2025-09-13",
+  "discharge_date": "2025-09-15",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 61994
+}

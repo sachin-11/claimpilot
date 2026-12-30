@@ -1,5 +1,6 @@
 """Paths, config and case loading for the end-to-end evaluation."""
 
+import hashlib
 import json
 import os
 from dataclasses import dataclass, field
@@ -17,6 +18,11 @@ DATA_DIR = REPO_ROOT / "data"
 CONFIGS_DIR = EVAL_DIR / "configs"
 RESULTS_DIR = EVAL_DIR / "results"
 ADVERSARIAL_DIR = EVAL_DIR / "adversarial"
+# Written by data_gen.hard_cases. `hard` is for finding and fixing failures; `heldout` has the same
+# situations with other numbers and is never tuned on.
+HARD_DIR = EVAL_DIR / "hard"
+SUITE_DIRS = {"hard": HARD_DIR / "dev", "heldout": HARD_DIR / "heldout"}
+HELDOUT_LOG = HARD_DIR / "heldout_runs.jsonl"  # one line per held-out run: peeking stays visible
 WORK_DIR = EVAL_DIR / "work"  # gitignored: the data root the eval database is seeded from
 THRESHOLDS_PATH = EVAL_DIR / "thresholds.yaml"
 RULE_MAP_PATH = EVAL_DIR / "rule_map.yaml"
@@ -96,11 +102,12 @@ def load_cases(
     data_dir: Path = DATA_DIR,
     adversarial_dir: Path = ADVERSARIAL_DIR,
     include_adversarial: bool = True,
+    suite: str = "golden",
 ) -> list[Case]:
-    expected = json.loads((data_dir / "golden" / "expected.json").read_text(encoding="utf-8"))
-    truth_rows = json.loads(
-        (data_dir / "golden" / "extraction_truth.json").read_text(encoding="utf-8")
-    )
+    answers = data_dir / "golden" if suite == "golden" else SUITE_DIRS[suite]
+    include_adversarial = include_adversarial and suite == "golden"
+    expected = json.loads((answers / "expected.json").read_text(encoding="utf-8"))
+    truth_rows = json.loads((answers / "extraction_truth.json").read_text(encoding="utf-8"))
     truth = {row["claim_id"]: row for row in truth_rows}
     cases = [Case(r["claim_id"], "golden", r, truth.get(r["claim_id"])) for r in expected]
     adv_path = adversarial_dir / "expected.json"
@@ -110,6 +117,33 @@ def load_cases(
                 Case(rec["claim_id"], "adversarial", {"policy_id": rec["policy_id"]}, None, rec)
             )
     return cases
+
+
+def load_pairs(suite: str) -> list[dict[str, str]]:
+    """Claims that must get the same result as another claim (only the person differs)."""
+    path = SUITE_DIRS[suite] / "pairs.json" if suite in SUITE_DIRS else None
+    return json.loads(path.read_text(encoding="utf-8")) if path and path.exists() else []
+
+
+def suite_hash(suite: str) -> str | None:
+    """Fingerprint of answers and documents: proves that two reports used the same data."""
+    if suite not in SUITE_DIRS:
+        return None
+    root = SUITE_DIRS[suite]
+    digest = hashlib.sha256()
+    for path in sorted([*root.glob("*.json"), *root.glob("claims/*/*")]):
+        data = path.read_bytes()
+        if path.suffix == ".json":  # git may check text out with CRLF
+            data = data.replace(b"\r\n", b"\n")
+        digest.update(path.relative_to(root).as_posix().encode() + b"\0" + data)
+    return digest.hexdigest()[:16]
+
+
+def log_heldout_run(entry: dict[str, Any], path: Path = HELDOUT_LOG) -> int:
+    """Append one held-out run; returns how many there have been, this one included."""
+    with path.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(entry) + "\n")
+    return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
 
 
 def load_pricing() -> dict[str, dict[str, float]]:

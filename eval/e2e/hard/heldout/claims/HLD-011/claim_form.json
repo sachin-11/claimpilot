@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-011",
+  "claimant": {
+    "name": "Gurpreet Singh",
+    "age": 61,
+    "gender": "Male",
+    "phone": "9750150711",
+    "email": "gurpreet11@example.com",
+    "address": "11, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7501507",
+  "policy_start_date": "2021-11-22",
+  "sum_insured": 300000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Primary Osteoarthritis of Knee",
+  "admission_date": "2025-11-22",
+  "discharge_date": "2025-11-27",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 242987
+}

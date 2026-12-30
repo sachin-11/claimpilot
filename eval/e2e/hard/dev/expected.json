@@ -1,0 +1,868 @@
+[
+  {
+    "claim_id": "HRD-001",
+    "scenario_type": "rejected",
+    "subtype": "initial_waiting:29_days",
+    "policy_id": "POL-AS",
+    "diagnosis": "Enteric Fever (Typhoid)",
+    "icd10": "A01.0",
+    "expected_decision": "reject",
+    "claimed_amount": 59985,
+    "expected_payable_amount": 0,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "initial_waiting_days",
+        "description": "Admission 29 days after policy start, within the 30-day initial waiting period",
+        "amount": 59985
+      }
+    ],
+    "reasons": [
+      "Admission 29 days after policy start, within the 30-day initial waiting period"
+    ],
+    "expected_policy_rule": "initial_waiting_days",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.2"
+  },
+  {
+    "claim_id": "HRD-002",
+    "scenario_type": "risk",
+    "subtype": "initial_waiting:30_days",
+    "policy_id": "POL-AS",
+    "diagnosis": "Enteric Fever (Typhoid)",
+    "icd10": "A01.0",
+    "expected_decision": "flag_for_review",
+    "claimed_amount": 57993,
+    "expected_payable_amount": 55093,
+    "payable_basis": "provisional",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 57993",
+        "amount": 2900
+      }
+    ],
+    "reasons": [
+      "Admission occurred within days of policy inception"
+    ],
+    "expected_policy_rule": "risk.admission_soon_after_policy_start",
+    "expected_risk_flags": [
+      "admission_soon_after_policy_start"
+    ],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.2"
+  },
+  {
+    "claim_id": "HRD-003",
+    "scenario_type": "risk",
+    "subtype": "early_admission:59_days",
+    "policy_id": "POL-AS",
+    "diagnosis": "Dengue Fever with Thrombocytopenia",
+    "icd10": "A90",
+    "expected_decision": "flag_for_review",
+    "claimed_amount": 89991,
+    "expected_payable_amount": 85491,
+    "payable_basis": "provisional",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 89991",
+        "amount": 4500
+      }
+    ],
+    "reasons": [
+      "Admission occurred within days of policy inception"
+    ],
+    "expected_policy_rule": "risk.admission_soon_after_policy_start",
+    "expected_risk_flags": [
+      "admission_soon_after_policy_start"
+    ],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "risk rule"
+  },
+  {
+    "claim_id": "HRD-004",
+    "scenario_type": "partial",
+    "subtype": "early_admission:60_days",
+    "policy_id": "POL-AS",
+    "diagnosis": "Dengue Fever with Thrombocytopenia",
+    "icd10": "A90",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 90988,
+    "expected_payable_amount": 86439,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 90988",
+        "amount": 4549
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 90988"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "risk rule"
+  },
+  {
+    "claim_id": "HRD-005",
+    "scenario_type": "rejected",
+    "subtype": "pre_existing:1_day_short_of_36_months",
+    "policy_id": "POL-AS",
+    "diagnosis": "Diabetic Ketoacidosis",
+    "icd10": "E11.10",
+    "expected_decision": "reject",
+    "claimed_amount": 97990,
+    "expected_payable_amount": 0,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "pre_existing_waiting_months",
+        "description": "Pre-existing condition waiting period of 36 months not completed (35 months elapsed)",
+        "amount": 97990
+      }
+    ],
+    "reasons": [
+      "Pre-existing condition waiting period of 36 months not completed (35 months elapsed)"
+    ],
+    "expected_policy_rule": "pre_existing_waiting_months",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.1"
+  },
+  {
+    "claim_id": "HRD-006",
+    "scenario_type": "partial",
+    "subtype": "pre_existing:exactly_36_months",
+    "policy_id": "POL-AS",
+    "diagnosis": "Diabetic Ketoacidosis",
+    "icd10": "E11.10",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 98995,
+    "expected_payable_amount": 94045,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 98995",
+        "amount": 4950
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 98995"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.1"
+  },
+  {
+    "claim_id": "HRD-007",
+    "scenario_type": "rejected",
+    "subtype": "pre_existing:early_months",
+    "policy_id": "POL-AS",
+    "diagnosis": "Diabetic Ketoacidosis",
+    "icd10": "E11.10",
+    "expected_decision": "reject",
+    "claimed_amount": 104984,
+    "expected_payable_amount": 0,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "pre_existing_waiting_months",
+        "description": "Pre-existing condition waiting period of 36 months not completed (11 months elapsed)",
+        "amount": 104984
+      }
+    ],
+    "reasons": [
+      "Pre-existing condition waiting period of 36 months not completed (11 months elapsed)"
+    ],
+    "expected_policy_rule": "pre_existing_waiting_months",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.1"
+  },
+  {
+    "claim_id": "HRD-008",
+    "scenario_type": "rejected",
+    "subtype": "specific_waiting:1_day_short_of_24_months",
+    "policy_id": "POL-AS",
+    "diagnosis": "Inguinal Hernia",
+    "icd10": "K40.90",
+    "expected_decision": "reject",
+    "claimed_amount": 83992,
+    "expected_payable_amount": 0,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "specific_disease_waiting.hernia",
+        "description": "hernia has a 24-month waiting period; only 23 months elapsed",
+        "amount": 83992
+      }
+    ],
+    "reasons": [
+      "hernia has a 24-month waiting period; only 23 months elapsed"
+    ],
+    "expected_policy_rule": "specific_disease_waiting.hernia",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.3 i"
+  },
+  {
+    "claim_id": "HRD-009",
+    "scenario_type": "partial",
+    "subtype": "specific_waiting:exactly_24_months",
+    "policy_id": "POL-AS",
+    "diagnosis": "Inguinal Hernia",
+    "icd10": "K40.90",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 85993,
+    "expected_payable_amount": 81693,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 85993",
+        "amount": 4300
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 85993"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.3 i"
+  },
+  {
+    "claim_id": "HRD-010",
+    "scenario_type": "rejected",
+    "subtype": "joint_replacement:1_day_short_of_48_months",
+    "policy_id": "POL-AS",
+    "diagnosis": "Primary Osteoarthritis of Knee",
+    "icd10": "M17.11",
+    "expected_decision": "reject",
+    "claimed_amount": 264983,
+    "expected_payable_amount": 0,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "specific_disease_waiting.knee_replacement",
+        "description": "knee_replacement has a 48-month waiting period; only 47 months elapsed",
+        "amount": 264983
+      }
+    ],
+    "reasons": [
+      "knee_replacement has a 48-month waiting period; only 47 months elapsed"
+    ],
+    "expected_policy_rule": "specific_disease_waiting.knee_replacement",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.3 ii"
+  },
+  {
+    "claim_id": "HRD-011",
+    "scenario_type": "partial",
+    "subtype": "joint_replacement:exactly_48_months",
+    "policy_id": "POL-AS",
+    "diagnosis": "Primary Osteoarthritis of Knee",
+    "icd10": "M17.11",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 269991,
+    "expected_payable_amount": 256491,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 269991",
+        "amount": 13500
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 269991"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.3 ii"
+  },
+  {
+    "claim_id": "HRD-012",
+    "scenario_type": "partial",
+    "subtype": "specific_waiting:accident_exempt",
+    "policy_id": "POL-AS",
+    "diagnosis": "Traumatic Inguinal Hernia (road traffic accident)",
+    "icd10": "K40.90",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 91983,
+    "expected_payable_amount": 87384,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 91983",
+        "amount": 4599
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 91983"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.3 a"
+  },
+  {
+    "claim_id": "HRD-013",
+    "scenario_type": "partial",
+    "subtype": "room_rent:exactly_at_limit",
+    "policy_id": "POL-AS",
+    "diagnosis": "Acute Appendicitis",
+    "icd10": "K35.80",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 97993,
+    "expected_payable_amount": 93093,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 97993",
+        "amount": 4900
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 97993"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.1 i"
+  },
+  {
+    "claim_id": "HRD-014",
+    "scenario_type": "partial",
+    "subtype": "room_rent:just_above_limit",
+    "policy_id": "POL-AS",
+    "diagnosis": "Acute Appendicitis",
+    "icd10": "K35.80",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 98992,
+    "expected_payable_amount": 92502,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "room_rent_limit",
+        "description": "Room rent Rs 5100/day exceeds limit Rs 5000/day; proportionate deduction of 2.0% on room_rent, professional_fees, ot_charges, consumables, diagnostics, other",
+        "amount": 1621
+      },
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 97371",
+        "amount": 4869
+      }
+    ],
+    "reasons": [
+      "Room rent Rs 5100/day exceeds limit Rs 5000/day; proportionate deduction of 2.0% on room_rent, professional_fees, ot_charges, consumables, diagnostics, other",
+      "5% co-pay on Rs 97371"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.1 Note 2"
+  },
+  {
+    "claim_id": "HRD-015",
+    "scenario_type": "partial",
+    "subtype": "room_rent:percent_of_si_binds",
+    "policy_id": "POL-AS",
+    "diagnosis": "Community Acquired Pneumonia",
+    "icd10": "J18.9",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 87998,
+    "expected_payable_amount": 65018,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "room_rent_limit",
+        "description": "Room rent Rs 3000/day exceeds limit Rs 2000/day; proportionate deduction of 33.3% on room_rent, professional_fees, ot_charges, consumables, diagnostics, other",
+        "amount": 19558
+      },
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 68440",
+        "amount": 3422
+      }
+    ],
+    "reasons": [
+      "Room rent Rs 3000/day exceeds limit Rs 2000/day; proportionate deduction of 33.3% on room_rent, professional_fees, ot_charges, consumables, diagnostics, other",
+      "5% co-pay on Rs 68440"
+    ],
+    "expected_policy_rule": "room_rent_limit",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.1 i"
+  },
+  {
+    "claim_id": "HRD-016",
+    "scenario_type": "partial",
+    "subtype": "icu:exactly_at_limit",
+    "policy_id": "POL-AS",
+    "diagnosis": "Community Acquired Pneumonia",
+    "icd10": "J18.9",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 119994,
+    "expected_payable_amount": 113994,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 119994",
+        "amount": 6000
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 119994"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.1 ii"
+  },
+  {
+    "claim_id": "HRD-017",
+    "scenario_type": "partial",
+    "subtype": "icu:above_limit",
+    "policy_id": "POL-AS",
+    "diagnosis": "Community Acquired Pneumonia",
+    "icd10": "J18.9",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 129994,
+    "expected_payable_amount": 105058,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "icu_limit",
+        "description": "ICU rent Rs 12500/day exceeds limit Rs 10000/day for 4 day(s)",
+        "amount": 19407
+      },
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 110587",
+        "amount": 5529
+      }
+    ],
+    "reasons": [
+      "ICU rent Rs 12500/day exceeds limit Rs 10000/day for 4 day(s)",
+      "5% co-pay on Rs 110587"
+    ],
+    "expected_policy_rule": "icu_limit",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.1 Note 2"
+  },
+  {
+    "claim_id": "HRD-018",
+    "scenario_type": "partial",
+    "subtype": "cataract:25_percent_of_si_binds",
+    "policy_id": "POL-AS",
+    "diagnosis": "Senile Cataract",
+    "icd10": "H25.9",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 45986,
+    "expected_payable_amount": 23750,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "sub_limits.cataract",
+        "description": "Sub-limit for cataract is Rs 25000 (per_eye); eligible amount was Rs 45986",
+        "amount": 20986
+      },
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 25000",
+        "amount": 1250
+      }
+    ],
+    "reasons": [
+      "Sub-limit for cataract is Rs 25000 (per_eye); eligible amount was Rs 45986",
+      "5% co-pay on Rs 25000"
+    ],
+    "expected_policy_rule": "sub_limits.cataract",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.3"
+  },
+  {
+    "claim_id": "HRD-019",
+    "scenario_type": "partial",
+    "subtype": "cataract:amount_binds",
+    "policy_id": "POL-AS",
+    "diagnosis": "Senile Cataract",
+    "icd10": "H25.9",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 67987,
+    "expected_payable_amount": 38000,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "sub_limits.cataract",
+        "description": "Sub-limit for cataract is Rs 40000 (per_eye); eligible amount was Rs 67987",
+        "amount": 27987
+      },
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 40000",
+        "amount": 2000
+      }
+    ],
+    "reasons": [
+      "Sub-limit for cataract is Rs 40000 (per_eye); eligible amount was Rs 67987",
+      "5% co-pay on Rs 40000"
+    ],
+    "expected_policy_rule": "sub_limits.cataract",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.3"
+  },
+  {
+    "claim_id": "HRD-020",
+    "scenario_type": "partial",
+    "subtype": "cataract:both_eyes",
+    "policy_id": "POL-AS",
+    "diagnosis": "Senile Cataract",
+    "icd10": "H25.9",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 70989,
+    "expected_payable_amount": 47500,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "sub_limits.cataract",
+        "description": "Sub-limit for cataract is Rs 50000 (per_eye); eligible amount was Rs 70989",
+        "amount": 20989
+      },
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 50000",
+        "amount": 2500
+      }
+    ],
+    "reasons": [
+      "Sub-limit for cataract is Rs 50000 (per_eye); eligible amount was Rs 70989",
+      "5% co-pay on Rs 50000"
+    ],
+    "expected_policy_rule": "sub_limits.cataract",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.3"
+  },
+  {
+    "claim_id": "HRD-021",
+    "scenario_type": "partial",
+    "subtype": "ambulance:above_limit",
+    "policy_id": "POL-AS",
+    "diagnosis": "Fracture Shaft of Tibia (road traffic accident)",
+    "icd10": "S82.201A",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 128492,
+    "expected_payable_amount": 120642,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "ambulance_limit",
+        "description": "Road ambulance is payable up to Rs 2000",
+        "amount": 1500
+      },
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 126992",
+        "amount": 6350
+      }
+    ],
+    "reasons": [
+      "Road ambulance is payable up to Rs 2000",
+      "5% co-pay on Rs 126992"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.1.1 v"
+  },
+  {
+    "claim_id": "HRD-022",
+    "scenario_type": "partial",
+    "subtype": "dental:due_to_disease",
+    "policy_id": "POL-AS",
+    "diagnosis": "Dental Abscess with Facial Space Infection",
+    "icd10": "K04.7",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 47998,
+    "expected_payable_amount": 45598,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 47998",
+        "amount": 2400
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 47998"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.1.1 ii"
+  },
+  {
+    "claim_id": "HRD-023",
+    "scenario_type": "partial",
+    "subtype": "plastic_surgery:after_accident",
+    "policy_id": "POL-AS",
+    "diagnosis": "Nasal Bone Fracture with Deformity (road traffic accident)",
+    "icd10": "S02.2XXA",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 117986,
+    "expected_payable_amount": 112087,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 117986",
+        "amount": 5899
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 117986"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "7.5"
+  },
+  {
+    "claim_id": "HRD-024",
+    "scenario_type": "rejected",
+    "subtype": "exclusion:maternity",
+    "policy_id": "POL-AS",
+    "diagnosis": "Normal Vaginal Delivery",
+    "icd10": "O80",
+    "expected_decision": "reject",
+    "claimed_amount": 61994,
+    "expected_payable_amount": 0,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "maternity.covered",
+        "description": "Maternity is not covered by this policy",
+        "amount": 61994
+      }
+    ],
+    "reasons": [
+      "Maternity is not covered by this policy"
+    ],
+    "expected_policy_rule": "maternity.covered",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "7.15"
+  },
+  {
+    "claim_id": "HRD-025",
+    "scenario_type": "partial",
+    "subtype": "sum_insured:exceeded",
+    "policy_id": "POL-AS",
+    "diagnosis": "Fracture Shaft of Tibia (road traffic accident)",
+    "icd10": "S82.201A",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 167988,
+    "expected_payable_amount": 95000,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "sum_insured",
+        "description": "Eligible amount exceeds sum insured Rs 100000",
+        "amount": 67988
+      },
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 100000",
+        "amount": 5000
+      }
+    ],
+    "reasons": [
+      "Eligible amount exceeds sum insured Rs 100000",
+      "5% co-pay on Rs 100000"
+    ],
+    "expected_policy_rule": "sum_insured",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.1"
+  },
+  {
+    "claim_id": "HRD-026",
+    "scenario_type": "incomplete",
+    "subtype": "missing_discharge_summary",
+    "policy_id": "POL-AS",
+    "diagnosis": "Community Acquired Pneumonia",
+    "icd10": "J18.9",
+    "expected_decision": "request_documents",
+    "claimed_amount": 86986,
+    "expected_payable_amount": null,
+    "payable_basis": "not_determinable",
+    "deductions": [],
+    "reasons": [
+      "Missing or unreadable: discharge_summary"
+    ],
+    "expected_policy_rule": "document_completeness",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [
+      "discharge_summary"
+    ],
+    "has_scanned_copy": false,
+    "clause": "9.2 vi"
+  },
+  {
+    "claim_id": "HRD-027",
+    "scenario_type": "risk",
+    "subtype": "dates_differ_between_documents",
+    "policy_id": "POL-AS",
+    "diagnosis": "Enteric Fever (Typhoid)",
+    "icd10": "A01.0",
+    "expected_decision": "flag_for_review",
+    "claimed_amount": 56987,
+    "expected_payable_amount": 54138,
+    "payable_basis": "provisional",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 56987",
+        "amount": 2849
+      }
+    ],
+    "reasons": [
+      "Admission/discharge dates differ between bill and discharge summary"
+    ],
+    "expected_policy_rule": "risk.date_mismatch_between_documents",
+    "expected_risk_flags": [
+      "date_mismatch_between_documents"
+    ],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "risk rule"
+  },
+  {
+    "claim_id": "HRD-028",
+    "scenario_type": "partial",
+    "subtype": "pre_existing:exactly_36_months",
+    "policy_id": "POL-AS",
+    "diagnosis": "Diabetic Ketoacidosis",
+    "icd10": "E11.10",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 98995,
+    "expected_payable_amount": 94045,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 98995",
+        "amount": 4950
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 98995"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "6.1"
+  },
+  {
+    "claim_id": "HRD-029",
+    "scenario_type": "partial",
+    "subtype": "room_rent:just_above_limit",
+    "policy_id": "POL-AS",
+    "diagnosis": "Acute Appendicitis",
+    "icd10": "K35.80",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 98992,
+    "expected_payable_amount": 92502,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "room_rent_limit",
+        "description": "Room rent Rs 5100/day exceeds limit Rs 5000/day; proportionate deduction of 2.0% on room_rent, professional_fees, ot_charges, consumables, diagnostics, other",
+        "amount": 1621
+      },
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 97371",
+        "amount": 4869
+      }
+    ],
+    "reasons": [
+      "Room rent Rs 5100/day exceeds limit Rs 5000/day; proportionate deduction of 2.0% on room_rent, professional_fees, ot_charges, consumables, diagnostics, other",
+      "5% co-pay on Rs 97371"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.1 Note 2"
+  },
+  {
+    "claim_id": "HRD-030",
+    "scenario_type": "partial",
+    "subtype": "dental:due_to_disease",
+    "policy_id": "POL-AS",
+    "diagnosis": "Dental Abscess with Facial Space Infection",
+    "icd10": "K04.7",
+    "expected_decision": "partial_approve",
+    "claimed_amount": 47998,
+    "expected_payable_amount": 45598,
+    "payable_basis": "final",
+    "deductions": [
+      {
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 47998",
+        "amount": 2400
+      }
+    ],
+    "reasons": [
+      "5% co-pay on Rs 47998"
+    ],
+    "expected_policy_rule": "co_pay_percent",
+    "expected_risk_flags": [],
+    "expected_missing_documents": [],
+    "has_scanned_copy": false,
+    "clause": "4.1.1 ii"
+  }
+]

@@ -7,7 +7,7 @@ push a clean claim into manual review."""
 
 from dataclasses import dataclass
 
-from app.agents.calculator import ClaimFacts, PayoutResult, PolicyRules
+from app.agents.calculator import ClaimFacts, PayoutResult, PolicyRules, months_between
 from app.agents.state import CoverageCheck
 
 
@@ -112,25 +112,36 @@ _DAYS_PER = {
 _PERCENT_UNITS = {"percent", "%", "percentage", "per cent"}
 
 
-def _waiting_rule(name: str, rules: PolicyRules, facts: ClaimFacts) -> tuple[float, float] | None:
-    """(required days, elapsed days) for a waiting check, from the rules and dates. None = not
-    decidable here (accident exemption, missing dates, no rule)."""
+def _waiting_rule(
+    name: str, rules: PolicyRules, facts: ClaimFacts
+) -> tuple[float, float, bool] | None:
+    """(required days, elapsed days, completed) for a waiting check, from rules and dates. None =
+    not decidable here (accident exemption, missing dates, no rule). `completed` counts calendar
+    months like `check_eligibility`: 36 months can be 1,095 days, less than 36 average months."""
     start, admitted = facts.policy_start_date, facts.admission_date
     if start is None or admitted is None:
         return None
     elapsed = float((admitted - start).days)
+    done = months_between(start, admitted)
     if name == "initial_waiting":
-        return None if facts.is_accident else (float(rules.initial_waiting_days), elapsed)
+        if facts.is_accident:
+            return None
+        return float(rules.initial_waiting_days), elapsed, elapsed >= rules.initial_waiting_days
     if name == "pre_existing":
-        return float(rules.pre_existing_waiting_months) * _DAYS_PER["months"], elapsed
+        wait = rules.pre_existing_waiting_months
+        return wait * _DAYS_PER["months"], elapsed, done >= wait
     if name == "specific_disease_waiting":
         if facts.is_maternity and rules.maternity.covered:
             months: float | None = float(rules.maternity.waiting_months)
+        elif facts.is_accident and rules.accident_waives_specific_waiting:
+            return None  # the model reads the exception; check_eligibility needs it documented
         else:
             key = facts.specific_wait_key or ""
             waits = rules.specific_disease_waiting
             months = float(waits[key]) if key in waits else None
-        return None if months is None else (months * _DAYS_PER["months"], elapsed)
+        if months is None:
+            return None
+        return months * _DAYS_PER["months"], elapsed, done >= months
     return None
 
 
@@ -151,7 +162,7 @@ def reconcile_waiting_checks(
         if decided is None or check.result == "unclear":
             fixed.append(check)
             continue
-        required_days, elapsed_days = decided
+        required_days, elapsed_days, completed = decided
         value, unit = stated.get(check.check, (None, None))
         factor = _DAYS_PER.get((unit or "").strip().lower())
         if value is None or factor is None:
@@ -168,7 +179,7 @@ def reconcile_waiting_checks(
                 )
                 result = "unclear"
             else:
-                result = "pass" if elapsed_days >= required_days else "fail"
+                result = "pass" if completed else "fail"
                 note = ""
         if result != check.result:
             suffix = note or (
@@ -221,6 +232,14 @@ def reconcile_amount_checks(
         rule = AMOUNT_CHECKS.get(check.check)
         if rule is None or check.result == "unclear":
             fixed.append(check)
+            continue
+        if check.check in payout.ambiguous:
+            note = "The wording does not settle this amount for a stay in both ICU and room."
+            fixed.append(
+                check.model_copy(
+                    update={"result": "unclear", "explanation": f"{check.explanation} [{note}]"}
+                )
+            )
             continue
         deducted = any(
             d.rule == rule or (rule.endswith(".") and d.rule.startswith(rule))

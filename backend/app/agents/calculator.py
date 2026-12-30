@@ -70,6 +70,11 @@ class PolicyRules(BaseModel):
     proportionate_categories: list[str] = Field(
         default_factory=lambda: ["room_rent", "professional_fees", "ot_charges"]
     )
+    # Exceptions a wording can make; all off unless policies.rules says so.
+    exclusions_waived_by_accident: list[str] = Field(default_factory=list)
+    accident_waives_specific_waiting: bool = False
+    icu_excess_reduces_other_charges: bool = False
+    ambulance_limit: float | None = None  # per hospitalisation
 
 
 class ClaimFacts(BaseModel):
@@ -77,7 +82,10 @@ class ClaimFacts(BaseModel):
     remaining_sum_insured: Decimal | None = None  # None = nothing used yet
     policy_start_date: date | None = None
     admission_date: date | None = None
-    is_accident: bool = False
+    is_accident: bool = False  # claimed on the form or named by the diagnosis
+    # Named in the hospital's documents. The claimant's own tick box is not enough to waive an
+    # exclusion or a specific waiting period.
+    accident_documented: bool = False
     is_maternity: bool = False
     ped_related: bool = False
     exclusion_tag: str | None = None
@@ -112,6 +120,8 @@ class PayoutResult(BaseModel):
     claimed_amount: Decimal
     payable_amount: Decimal
     deductions: list[Deduction]
+    # rules whose amount the wording does not settle for this claim: a reviewer decides
+    ambiguous: list[str] = Field(default_factory=list)
 
 
 class Blocker(BaseModel):
@@ -127,6 +137,10 @@ def months_between(start: date, end: date) -> int:
     return max(months, 0)
 
 
+def specific_waiting_waived(rules: PolicyRules, facts: ClaimFacts) -> bool:
+    return rules.accident_waives_specific_waiting and facts.accident_documented
+
+
 def check_eligibility(rules: PolicyRules, facts: ClaimFacts) -> list[Blocker]:
     """Blocking rules this claim violates according to the policy rules (empty = none)."""
     found: list[Blocker] = []
@@ -135,6 +149,7 @@ def check_eligibility(rules: PolicyRules, facts: ClaimFacts) -> list[Blocker]:
         tag
         and tag in rules.exclusions
         and not (tag.endswith("_unless_accident") and facts.is_accident)
+        and not (tag in rules.exclusions_waived_by_accident and facts.accident_documented)
     ):
         found.append(
             Blocker(kind="exclusion", rule=f"exclusions.{tag}", reason=f"{tag} is excluded")
@@ -168,7 +183,7 @@ def check_eligibility(rules: PolicyRules, facts: ClaimFacts) -> list[Blocker]:
             )
         )
     key = facts.specific_wait_key
-    if key and key in rules.specific_disease_waiting:
+    if key and key in rules.specific_disease_waiting and not specific_waiting_waived(rules, facts):
         required = rules.specific_disease_waiting[key]
         if months < required:
             found.append(
@@ -193,6 +208,7 @@ def check_eligibility(rules: PolicyRules, facts: ClaimFacts) -> list[Blocker]:
 def compute_payout(rules: PolicyRules, facts: ClaimFacts) -> PayoutResult:
     claimed = facts.total_billed
     deductions: list[Deduction] = []
+    ambiguous: list[str] = []
 
     if facts.duplicate_amount > 0:
         deductions.append(
@@ -232,6 +248,15 @@ def compute_payout(rules: PolicyRules, facts: ClaimFacts) -> PayoutResult:
             (facts.icu_rate_per_day - icu_limit) * facts.icu_days,
             facts.charges.get("icu", Decimal(0)),
         )
+        if rules.icu_excess_reduces_other_charges:
+            if facts.charges.get("room_rent"):
+                # The wording does not say which stay (room or ICU) the other charges belong to.
+                ambiguous.append("icu_limit")
+            else:
+                factor = icu_limit / facts.icu_rate_per_day
+                for category in rules.proportionate_categories:
+                    base = facts.charges.get(category, Decimal(0))
+                    excess += base - money(base * factor)
         if excess > 0:
             deductions.append(
                 Deduction(
@@ -243,6 +268,17 @@ def compute_payout(rules: PolicyRules, facts: ClaimFacts) -> PayoutResult:
                     amount=money(excess),
                 )
             )
+
+    ambulance = facts.charges.get("ambulance", Decimal(0))
+    if rules.ambulance_limit is not None and ambulance > Decimal(str(rules.ambulance_limit)):
+        deductions.append(
+            Deduction(
+                rule="ambulance_limit",
+                description=f"Road ambulance Rs {ambulance:,.0f} is payable up to "
+                f"Rs {rules.ambulance_limit:,.0f}",
+                amount=money(ambulance - Decimal(str(rules.ambulance_limit))),
+            )
+        )
 
     running = claimed - sum((d.amount for d in deductions), Decimal(0))
 
@@ -287,5 +323,8 @@ def compute_payout(rules: PolicyRules, facts: ClaimFacts) -> PayoutResult:
             running -= co_pay
 
     return PayoutResult(
-        claimed_amount=claimed, payable_amount=money(running), deductions=deductions
+        claimed_amount=claimed,
+        payable_amount=money(running),
+        deductions=deductions,
+        ambiguous=ambiguous,
     )

@@ -1,0 +1,26 @@
+{
+  "claim_id": "HLD-007",
+  "claimant": {
+    "name": "Bikash Oraon",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9750095907",
+    "email": "bikash7@example.com",
+    "address": "7, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2023/7500959",
+  "policy_start_date": "2023-09-01",
+  "sum_insured": 500000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Diabetic Ketoacidosis",
+  "admission_date": "2025-11-14",
+  "discharge_date": "2025-11-17",
+  "pre_existing_conditions": [
+    "Type 2 Diabetes Mellitus (since 2021)"
+  ],
+  "is_accident_case": false,
+  "claimed_amount": 133988
+}

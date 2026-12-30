@@ -1,0 +1,24 @@
+{
+  "claim_id": "HRD-026",
+  "claimant": {
+    "name": "Rohan Deshmukh",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9700356226",
+    "email": "rohan26@example.com",
+    "address": "26, Test Nagar, Pune",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7003562",
+  "policy_start_date": "2021-04-04",
+  "sum_insured": 300000,
+  "hospital_name": "Riverside Multispeciality Hospital",
+  "hospital_city": "Pune",
+  "diagnosis": "Community Acquired Pneumonia",
+  "admission_date": "2025-09-07",
+  "discharge_date": "2025-09-11",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 86986
+}

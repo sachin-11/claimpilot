@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-023",
+  "claimant": {
+    "name": "Bikash Oraon",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9750315123",
+    "email": "bikash23@example.com",
+    "address": "23, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7503151",
+  "policy_start_date": "2021-04-03",
+  "sum_insured": 500000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Nasal Bone Fracture with Deformity (road traffic accident)",
+  "admission_date": "2025-11-06",
+  "discharge_date": "2025-11-08",
+  "pre_existing_conditions": [],
+  "is_accident_case": true,
+  "claimed_amount": 141987
+}

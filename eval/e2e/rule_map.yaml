@@ -38,6 +38,15 @@ rules:
     check: exclusion
     sections: ["EXCLUSIONS", "Excl"]
     describes: an excluded treatment category
+  icu_limit:
+    check: icu_limit
+    sections: ["COVERAGE", "ICU", "Intensive"]
+    describes: the daily limit on ICU charges
+  maternity.covered:
+    check: exclusion
+    sections: ["EXCLUSIONS", "Excl"]
+    describes: the exclusion of maternity expenses
+  sum_insured: {}
   base_coverage: {}
   document_completeness: {}
   risk: {}

@@ -45,6 +45,11 @@ _MEDICAL_OFFICER = re.compile(r"\b(medical officer|rmo)\b", re.IGNORECASE)
 _MEDICINE = re.compile(
     r"\b(injection|tablets?|capsules?|syrup|iv fluids?|intravenous fluids?)\b", re.IGNORECASE
 )
+_AMBULANCE = re.compile(r"\bambulance\b", re.IGNORECASE)
+# "cerebrovascular accident" is a stroke; "non-traumatic" is the opposite of an accident.
+_ACCIDENT = re.compile(
+    r"(?<!vascular )\baccident(al)?\b|(?<!non[ -])\b(post[ -]?)?trauma(tic)?\b", re.IGNORECASE
+)
 _BILATERAL = re.compile(r"bilateral|both eyes|\bBE\b", re.IGNORECASE)
 
 
@@ -76,6 +81,8 @@ def rule_category(item: dict[str, Any]) -> str:
     a drug labelled `consumables` or `other` is a medicine."""
     category = CATEGORY_MAP.get(str(item.get("category")), "other")
     description = str(item.get("description") or "")
+    if _AMBULANCE.search(description):
+        return "ambulance"  # own limit, and no part of the proportionate deduction
     if category == "professional_fees" and not _PROFESSIONAL.search(description):
         return "other"
     if category == "other" and _MEDICAL_OFFICER.search(description):
@@ -122,14 +129,23 @@ def build_facts(
 
     free_text = f"{extraction.get('procedure') or ''} {extraction.get('diagnosis_text') or ''}"
     uses_eyes = diagnosis is not None and diagnosis.sub_limit_key == "cataract"
+    documented = bool(diagnosis and diagnosis.accident) or bool(_ACCIDENT.search(free_text))
     claimed = _dec(extraction.get("claimed_amount")) or _dec(extraction.get("bill_total"))
+
+    icu_days = int(extraction.get("icu_days") or 0)
+    room_rate = _dec(extraction.get("room_rent_per_day")) or Decimal(0)
+    if icu_days and not charges.get("room_rent"):
+        # The whole stay was in the ICU: the extraction sometimes reports the ICU rate as room rent,
+        # which would apply the room limit on top of the ICU limit.
+        room_rate = Decimal(0)
 
     facts = ClaimFacts(
         sum_insured=sum_insured,
         remaining_sum_insured=_dec(history.get("remaining_sum_insured")),
         policy_start_date=_date(history.get("policy_start_date")),
         admission_date=_date(extraction.get("admission_date")),
-        is_accident=bool(claim_facts.get("is_accident")) or bool(diagnosis and diagnosis.accident),
+        is_accident=bool(claim_facts.get("is_accident")) or documented,
+        accident_documented=documented,
         is_maternity=bool(diagnosis and diagnosis.is_maternity),
         ped_related=is_ped_related(claim_facts.get("pre_existing_conditions") or [], diagnosis),
         exclusion_tag=(diagnosis.exclusion_tag if diagnosis else None)
@@ -137,9 +153,9 @@ def build_facts(
         specific_wait_key=diagnosis.specific_wait_key if diagnosis else None,
         sub_limit_key=diagnosis.sub_limit_key if diagnosis else None,
         units=2 if uses_eyes and _BILATERAL.search(free_text) else 1,
-        room_rate_per_day=_dec(extraction.get("room_rent_per_day")) or Decimal(0),
+        room_rate_per_day=room_rate,
         icu_rate_per_day=_icu_rate(extraction, charges),
-        icu_days=int(extraction.get("icu_days") or 0),
+        icu_days=icu_days,
         charges=charges,
         room_tax=_dec(extraction.get("taxes")) or Decimal(0),
         duplicate_amount=duplicates,

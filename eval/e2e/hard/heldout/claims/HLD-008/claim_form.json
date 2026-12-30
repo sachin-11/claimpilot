@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-008",
+  "claimant": {
+    "name": "Harleen Kaur",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9750109608",
+    "email": "harleen8@example.com",
+    "address": "8, Test Nagar, Kochi",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2023/7501096",
+  "policy_start_date": "2023-11-22",
+  "sum_insured": 500000,
+  "hospital_name": "Coastal Care Hospital",
+  "hospital_city": "Kochi",
+  "diagnosis": "Cholelithiasis (Gallstones) with Cholecystitis",
+  "admission_date": "2025-11-21",
+  "discharge_date": "2025-11-23",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 111995
+}

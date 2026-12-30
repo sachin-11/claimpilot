@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-021",
+  "claimant": {
+    "name": "Suresh Yadav",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9750287721",
+    "email": "suresh21@example.com",
+    "address": "21, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7502877",
+  "policy_start_date": "2021-06-09",
+  "sum_insured": 200000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Acute Appendicitis",
+  "admission_date": "2025-11-12",
+  "discharge_date": "2025-11-14",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 98187
+}

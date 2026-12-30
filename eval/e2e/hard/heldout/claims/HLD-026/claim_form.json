@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-026",
+  "claimant": {
+    "name": "Fatima Sheikh",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9750356226",
+    "email": "fatima26@example.com",
+    "address": "26, Test Nagar, Kochi",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7503562",
+  "policy_start_date": "2021-06-04",
+  "sum_insured": 500000,
+  "hospital_name": "Coastal Care Hospital",
+  "hospital_city": "Kochi",
+  "diagnosis": "Enteric Fever (Typhoid)",
+  "admission_date": "2025-11-07",
+  "discharge_date": "2025-11-10",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 70988
+}

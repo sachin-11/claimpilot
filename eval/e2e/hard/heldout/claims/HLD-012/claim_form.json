@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-012",
+  "claimant": {
+    "name": "Lakshmi Iyer",
+    "age": 61,
+    "gender": "Female",
+    "phone": "9750164412",
+    "email": "lakshmi12@example.com",
+    "address": "12, Test Nagar, Kochi",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2024/7501644",
+  "policy_start_date": "2024-05-31",
+  "sum_insured": 500000,
+  "hospital_name": "Coastal Care Hospital",
+  "hospital_city": "Kochi",
+  "diagnosis": "Post-traumatic Osteoarthritis of Knee (road traffic accident)",
+  "admission_date": "2025-11-09",
+  "discharge_date": "2025-11-14",
+  "pre_existing_conditions": [],
+  "is_accident_case": true,
+  "claimed_amount": 253988
+}

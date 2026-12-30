@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from data_gen.calculator import ClaimFacts, compute_payout, months_between
-from data_gen.config import PerDayLimit, Policy, SubLimit
+from data_gen.config import PerDayLimit, Policy, SubLimit, load_policy_rules
 
 
 @pytest.fixture
@@ -151,3 +151,33 @@ def test_sum_insured_cap(policy: Policy) -> None:
 def test_months_between() -> None:
     assert months_between(date(2024, 1, 15), date(2025, 1, 14)) == 11
     assert months_between(date(2024, 1, 15), date(2025, 1, 15)) == 12
+
+
+def _arogya(**facts):
+    base = dict(
+        sum_insured=200000, diagnosis_key="x", policy_start_date=date(2020, 1, 1),
+        admission_date=date(2025, 1, 1), charges={},
+    )  # fmt: skip
+    return compute_payout(load_policy_rules().get("POL-AS"), ClaimFacts(**{**base, **facts}))
+
+
+def test_icu_above_the_limit_reduces_the_other_expenses_but_not_medicines() -> None:
+    r = _arogya(
+        icu_rate_per_day=20000, icu_days=2,
+        charges={"icu": 40000, "professional_fees": 10000, "medicines": 6000},
+    )  # fmt: skip
+    # limit 10,000/day: ICU loses 20,000, fees lose half, medicines nothing; then 5% co-pay
+    assert r.payable_amount == round((56000 - 20000 - 5000) * 0.95)
+
+
+def test_ambulance_is_capped_per_hospitalisation() -> None:
+    r = _arogya(ambulance_billed=5000, charges={"medicines": 10000, "other": 5000})
+    assert r.payable_amount == round((15000 - 3000) * 0.95)
+
+
+def test_an_accident_waives_the_specific_waiting_only() -> None:
+    late = dict(policy_start_date=date(2024, 1, 1), specific_wait_key="hernia")
+    assert _arogya(**late, charges={"medicines": 1000}).outcome == "reject"
+    waived = _arogya(**late, is_accident=True, charges={"medicines": 1000})
+    assert waived.outcome != "reject"
+    assert _arogya(**late, is_accident=True, ped_related=True).outcome == "reject"

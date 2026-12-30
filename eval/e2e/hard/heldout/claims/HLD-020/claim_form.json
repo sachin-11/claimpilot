@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-020",
+  "claimant": {
+    "name": "Zoya Khan",
+    "age": 61,
+    "gender": "Female",
+    "phone": "9750274020",
+    "email": "zoya20@example.com",
+    "address": "20, Test Nagar, Kochi",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7502740",
+  "policy_start_date": "2021-07-02",
+  "sum_insured": 300000,
+  "hospital_name": "Coastal Care Hospital",
+  "hospital_city": "Kochi",
+  "diagnosis": "Senile Cataract",
+  "admission_date": "2025-11-05",
+  "discharge_date": "2025-11-06",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 78997
+}

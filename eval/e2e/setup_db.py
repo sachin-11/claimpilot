@@ -22,6 +22,7 @@ from eval.e2e.common import (
     ADVERSARIAL_DIR,
     DATA_DIR,
     RULE_MAP_PATH,
+    SUITE_DIRS,
     WORK_DIR,
     assert_eval_database,
     load_yaml,
@@ -61,13 +62,20 @@ def migrate(eval_url: str) -> None:
 
 
 def build_work_dir(
-    data_dir: Path = DATA_DIR, adversarial_dir: Path = ADVERSARIAL_DIR, work: Path = WORK_DIR
+    data_dir: Path = DATA_DIR,
+    adversarial_dir: Path = ADVERSARIAL_DIR,
+    work: Path = WORK_DIR,
+    suite_dirs: tuple[Path, ...] = tuple(SUITE_DIRS.values()),
 ) -> Path:
-    """One data root with the golden claims, the adversarial claims and the policy PDFs, so the
+    """One data root with the golden, adversarial and hard claims and the policy PDFs, so the
     seed script, the intake service and the claim-form reader resolve the same relative paths."""
     root = work / "data"
     (root / "claims").mkdir(parents=True, exist_ok=True)
-    for source in (data_dir / "claims", adversarial_dir / "claims"):
+    for source in (
+        data_dir / "claims",
+        adversarial_dir / "claims",
+        *(d / "claims" for d in suite_dirs),
+    ):
         if source.exists():
             for claim in source.iterdir():
                 if claim.is_dir():

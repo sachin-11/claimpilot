@@ -1,0 +1,38 @@
+[
+  {
+    "claim_id": "HRD-012",
+    "scenario": "partial/specific_waiting:accident_exempt",
+    "expected": "partial_approve",
+    "predicted": "reject",
+    "layer": "coverage",
+    "sub_cause": "wrong_result",
+    "explanation": "a blocking check failed for a payable claim"
+  },
+  {
+    "claim_id": "HRD-017",
+    "scenario": "partial/icu:above_limit",
+    "expected": "partial_approve",
+    "predicted": "partial_approve",
+    "layer": "calculator",
+    "sub_cause": "",
+    "explanation": "payable 113994.3 vs expected 105058 (deductions match 0.0)"
+  },
+  {
+    "claim_id": "HRD-021",
+    "scenario": "partial/ambulance:above_limit",
+    "expected": "partial_approve",
+    "predicted": "partial_approve",
+    "layer": "calculator",
+    "sub_cause": "",
+    "explanation": "payable 122067.4 vs expected 120642 (deductions match 0.0)"
+  },
+  {
+    "claim_id": "HRD-023",
+    "scenario": "partial/plastic_surgery:after_accident",
+    "expected": "partial_approve",
+    "predicted": "flag_for_review",
+    "layer": "risk",
+    "sub_cause": "",
+    "explanation": "unexpected risk flags caused a review: []"
+  }
+]

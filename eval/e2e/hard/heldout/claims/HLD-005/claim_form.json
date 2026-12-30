@@ -1,0 +1,26 @@
+{
+  "claim_id": "HLD-005",
+  "claimant": {
+    "name": "Suresh Yadav",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9750068505",
+    "email": "suresh5@example.com",
+    "address": "5, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2022/7500685",
+  "policy_start_date": "2022-11-21",
+  "sum_insured": 300000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Diabetic Ketoacidosis",
+  "admission_date": "2025-11-20",
+  "discharge_date": "2025-11-23",
+  "pre_existing_conditions": [
+    "Type 2 Diabetes Mellitus (since 2020)"
+  ],
+  "is_accident_case": false,
+  "claimed_amount": 120990
+}

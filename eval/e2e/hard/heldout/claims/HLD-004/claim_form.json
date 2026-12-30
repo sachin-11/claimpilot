@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-004",
+  "claimant": {
+    "name": "Zoya Khan",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9750054804",
+    "email": "zoya4@example.com",
+    "address": "4, Test Nagar, Kochi",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2025/7500548",
+  "policy_start_date": "2025-09-14",
+  "sum_insured": 200000,
+  "hospital_name": "Coastal Care Hospital",
+  "hospital_city": "Kochi",
+  "diagnosis": "Enteric Fever (Typhoid)",
+  "admission_date": "2025-11-13",
+  "discharge_date": "2025-11-16",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 51978
+}

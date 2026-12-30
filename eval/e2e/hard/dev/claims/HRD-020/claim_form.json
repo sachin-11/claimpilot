@@ -1,0 +1,24 @@
+{
+  "claim_id": "HRD-020",
+  "claimant": {
+    "name": "Joseph D'Souza",
+    "age": 61,
+    "gender": "Male",
+    "phone": "9700274020",
+    "email": "joseph20@example.com",
+    "address": "20, Test Nagar, Pune",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7002740",
+  "policy_start_date": "2021-05-02",
+  "sum_insured": 100000,
+  "hospital_name": "Riverside Multispeciality Hospital",
+  "hospital_city": "Pune",
+  "diagnosis": "Senile Cataract",
+  "admission_date": "2025-09-05",
+  "discharge_date": "2025-09-06",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 70989
+}

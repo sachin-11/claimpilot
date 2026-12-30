@@ -183,10 +183,9 @@ def attribute(
 
 
 def driving_check(score: dict[str, Any], rule_map: dict[str, Any]) -> str:
-    from eval.e2e.metrics import rule_family
+    from eval.e2e.metrics import rule_entry
 
-    entry = (rule_map.get("rules") or {}).get(rule_family(score["rule_expected"])) or {}
-    return entry.get("check", "")
+    return rule_entry(score["rule_expected"], rule_map).get("check", "")
 
 
 def summarize(verdicts: list[dict[str, str]]) -> dict[str, int]:

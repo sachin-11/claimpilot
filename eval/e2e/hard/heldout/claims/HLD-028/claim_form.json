@@ -1,0 +1,26 @@
+{
+  "claim_id": "HLD-028",
+  "claimant": {
+    "name": "Kavita Patil",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9750383628",
+    "email": "kavita28@example.com",
+    "address": "28, Test Nagar, Kochi",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2022/7503836",
+  "policy_start_date": "2022-11-07",
+  "sum_insured": 200000,
+  "hospital_name": "Coastal Care Hospital",
+  "hospital_city": "Kochi",
+  "diagnosis": "Diabetic Ketoacidosis",
+  "admission_date": "2025-11-07",
+  "discharge_date": "2025-11-10",
+  "pre_existing_conditions": [
+    "Type 2 Diabetes Mellitus (since 2020)"
+  ],
+  "is_accident_case": false,
+  "claimed_amount": 86988
+}

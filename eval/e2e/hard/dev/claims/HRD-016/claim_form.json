@@ -1,0 +1,24 @@
+{
+  "claim_id": "HRD-016",
+  "claimant": {
+    "name": "Aarav Sharma",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9700219216",
+    "email": "aarav16@example.com",
+    "address": "16, Test Nagar, Pune",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7002192",
+  "policy_start_date": "2021-04-14",
+  "sum_insured": 200000,
+  "hospital_name": "Riverside Multispeciality Hospital",
+  "hospital_city": "Pune",
+  "diagnosis": "Community Acquired Pneumonia",
+  "admission_date": "2025-09-17",
+  "discharge_date": "2025-09-21",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 119994
+}

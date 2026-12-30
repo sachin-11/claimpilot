@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-029",
+  "claimant": {
+    "name": "Tenzin Dorje",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9750397329",
+    "email": "tenzin29@example.com",
+    "address": "29, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7503973",
+  "policy_start_date": "2021-03-20",
+  "sum_insured": 200000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Fracture Shaft of Tibia (road traffic accident)",
+  "admission_date": "2025-11-23",
+  "discharge_date": "2025-11-26",
+  "pre_existing_conditions": [],
+  "is_accident_case": true,
+  "claimed_amount": 136993
+}

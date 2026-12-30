@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-013",
+  "claimant": {
+    "name": "Joseph D'Souza",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9750178113",
+    "email": "joseph13@example.com",
+    "address": "13, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7501781",
+  "policy_start_date": "2021-04-13",
+  "sum_insured": 100000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Fracture Shaft of Tibia (road traffic accident)",
+  "admission_date": "2025-11-16",
+  "discharge_date": "2025-11-19",
+  "pre_existing_conditions": [],
+  "is_accident_case": true,
+  "claimed_amount": 90992
+}

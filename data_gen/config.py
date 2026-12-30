@@ -60,6 +60,10 @@ class Policy(BaseModel):
     pre_existing_waiting_months: int = 0
     sub_limits: dict[str, SubLimit] = Field(default_factory=dict)
     exclusions: list[str] = Field(default_factory=list)
+    exclusions_waived_by_accident: list[str] = Field(default_factory=list)
+    accident_waives_specific_waiting: bool = False
+    icu_excess_reduces_other_charges: bool = False
+    ambulance_limit: int | None = None  # per hospitalisation
     maternity: MaternityRule = Field(default_factory=MaternityRule)
     proportionate_categories: list[str] = Field(
         default_factory=lambda: ["room_rent", "professional_fees", "ot_charges"]

@@ -880,3 +880,125 @@ def test_a_drug_labelled_consumable_counts_as_medicine() -> None:
     assert category("other", "Injection Ceftriaxone 1 g") == "medicines"
     assert category("consumables", "IV Cannula, Syringes & Infusion Sets") == "consumables"
     assert category("diagnostics", "Tablet count test") == "diagnostics"
+
+
+# ------------------------------------------------------------------- exceptions in the wording
+
+WAIVES = AS.model_copy(
+    update={
+        "accident_waives_specific_waiting": True,
+        "exclusions_waived_by_accident": ["cosmetic_surgery"],
+        "icu_excess_reduces_other_charges": True,
+        "ambulance_limit": 2000,
+        "proportionate_categories": ["room_rent", "professional_fees", "other"],
+        "co_pay_percent": 0,
+    }
+)
+
+
+def test_a_documented_accident_waives_specific_waiting_and_the_cosmetic_exclusion() -> None:
+    dates = {"policy_start_date": date(2024, 1, 1), "admission_date": date(2024, 9, 1)}
+    hernia = facts(**dates, specific_wait_key="hernia", is_accident=True, accident_documented=True)
+    nose = facts(exclusion_tag="cosmetic_surgery", is_accident=True, accident_documented=True)
+    assert check_eligibility(WAIVES, hernia) == check_eligibility(WAIVES, nose) == []
+    # other policies do not make these exceptions
+    assert check_eligibility(AS, hernia) and check_eligibility(AS, nose)
+    # the claimant's tick box alone waives nothing
+    for claim in (hernia, nose):
+        claimed_only = claim.model_copy(update={"accident_documented": False})
+        assert check_eligibility(WAIVES, claimed_only)
+
+
+@pytest.mark.parametrize(
+    ("diagnosis", "documented"),
+    [
+        ("Inguinal Hernia after a road traffic accident", True),
+        ("Post-traumatic Osteoarthritis of Knee", True),
+        ("Inguinal Hernia", False),
+        ("Cerebrovascular Accident (stroke)", False),
+        ("Non-traumatic Subarachnoid Haemorrhage", False),
+    ],
+)
+def test_accident_must_be_named_by_the_hospital(diagnosis: str, documented: bool) -> None:
+    built, _ = build_facts(
+        {"diagnosis_text": diagnosis, "line_items": []},
+        {"is_accident": True},
+        {"sum_insured": 300000},
+        WAIVES,
+    )
+    assert built is not None and built.is_accident
+    assert built.accident_documented is documented
+
+
+def test_waiting_checks_count_calendar_months() -> None:
+    from app.agents.relevance import reconcile_waiting_checks
+
+    check_ = CoverageCheck(
+        check="specific_disease_waiting", applies=True, result="fail", explanation=""
+    )
+    stated = {"specific_disease_waiting": (24, "months")}
+    # 730 days: exactly 24 calendar months, but less than 24 average months (730.5 days)
+    f = facts(
+        policy_start_date=date(2021, 5, 5),
+        admission_date=date(2023, 5, 5),
+        specific_wait_key="hernia",
+    )
+    assert reconcile_waiting_checks([check_], stated, AS, f)[0].result == "pass"
+    early = f.model_copy(update={"admission_date": date(2023, 5, 4)})
+    assert reconcile_waiting_checks([check_], stated, AS, early)[0].result == "fail"
+    accident = early.model_copy(update={"is_accident": True})
+    passed = check_.model_copy(update={"result": "pass"})
+    assert reconcile_waiting_checks([passed], stated, WAIVES, accident)[0].result == "pass"
+
+
+def test_icu_above_the_limit_reduces_the_other_charges() -> None:
+    from app.agents.relevance import reconcile_amount_checks
+
+    stay = facts(
+        room_rate_per_day=D(0),
+        icu_rate_per_day=D(20000),
+        icu_days=2,
+        charges={"icu": D(40000), "professional_fees": D(10000), "medicines": D(6000)},
+    )
+    result = compute_payout(WAIVES, stay)
+    assert result.payable_amount == D("31000.00")  # 20,000 + 5,000 + 6,000
+    assert result.ambiguous == []
+    assert compute_payout(NO_COPAY, stay).payable_amount == D("36000.00")
+    # days in a room as well: which stay do the other charges belong to? A reviewer decides.
+    mixed = stay.model_copy(update={"charges": {**stay.charges, "room_rent": D(4000)}})
+    payout_ = compute_payout(WAIVES, mixed)
+    icu = CoverageCheck(check="icu_limit", applies=True, result="partial", explanation="")
+    assert reconcile_amount_checks([icu], payout_)[0].result == "unclear"
+
+
+def test_ambulance_has_its_own_cap_and_is_never_prorated() -> None:
+    built, _ = build_facts(
+        {
+            "room_rent_per_day": 20000,
+            "line_items": [
+                {"description": "Room Rent", "category": "room", "amount": 20000},
+                {"description": "Road Ambulance Charges", "category": "other", "amount": 3500},
+            ],
+        },
+        {},
+        {"sum_insured": 500000},
+        WAIVES,
+    )
+    result = compute_payout(WAIVES, built)
+    assert {d.rule: d.amount for d in result.deductions} == {
+        "room_rent_limit": D("15000.00"),
+        "ambulance_limit": D("1500.00"),
+    }
+    assert "ambulance_limit" not in {d.rule for d in compute_payout(AS, built).deductions}
+
+
+def test_an_icu_rate_reported_as_room_rent_is_ignored_without_a_room_charge() -> None:
+    icu = {"description": "ICU Charges", "category": "icu", "amount": 50000, "unit_price": 12500}
+    extraction = {"room_rent_per_day": 12500, "icu_days": 4, "line_items": [icu]}
+    built, _ = build_facts(extraction, {}, {"sum_insured": 200000}, WAIVES)
+    assert built.room_rate_per_day == 0
+    assert [d.rule for d in compute_payout(WAIVES, built).deductions] == ["icu_limit"]
+    room = {"description": "Room Rent", "category": "room", "amount": 25000}
+    extraction["line_items"].append(room)
+    built, _ = build_facts(extraction, {}, {"sum_insured": 200000}, WAIVES)
+    assert built.room_rate_per_day == 12500

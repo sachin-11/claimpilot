@@ -1,0 +1,24 @@
+{
+  "claim_id": "HRD-025",
+  "claimant": {
+    "name": "Meenakshi Nair",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9700342525",
+    "email": "meenakshi25@example.com",
+    "address": "25, Test Nagar, Bhopal",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7003425",
+  "policy_start_date": "2021-05-17",
+  "sum_insured": 100000,
+  "hospital_name": "Shanti Medical Centre",
+  "hospital_city": "Bhopal",
+  "diagnosis": "Fracture Shaft of Tibia (road traffic accident)",
+  "admission_date": "2025-09-20",
+  "discharge_date": "2025-09-23",
+  "pre_existing_conditions": [],
+  "is_accident_case": true,
+  "claimed_amount": 167988
+}

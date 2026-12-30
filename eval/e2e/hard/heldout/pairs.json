@@ -1,0 +1,20 @@
+[
+  {
+    "base": "HLD-006",
+    "variant": "HLD-028",
+    "relation": "same_result",
+    "changed": "patient and hospital"
+  },
+  {
+    "base": "HLD-014",
+    "variant": "HLD-029",
+    "relation": "same_result",
+    "changed": "patient and hospital"
+  },
+  {
+    "base": "HLD-022",
+    "variant": "HLD-030",
+    "relation": "same_result",
+    "changed": "patient and hospital"
+  }
+]

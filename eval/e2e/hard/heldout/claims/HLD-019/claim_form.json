@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-019",
+  "claimant": {
+    "name": "Rohan Deshmukh",
+    "age": 61,
+    "gender": "Male",
+    "phone": "9750260319",
+    "email": "rohan19@example.com",
+    "address": "19, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7502603",
+  "policy_start_date": "2021-03-15",
+  "sum_insured": 300000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Senile Cataract",
+  "admission_date": "2025-11-18",
+  "discharge_date": "2025-11-19",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 56991
+}

@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-014",
+  "claimant": {
+    "name": "Ananya Banerjee",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9750191814",
+    "email": "ananya14@example.com",
+    "address": "14, Test Nagar, Kochi",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7501918",
+  "policy_start_date": "2021-03-20",
+  "sum_insured": 200000,
+  "hospital_name": "Coastal Care Hospital",
+  "hospital_city": "Kochi",
+  "diagnosis": "Fracture Shaft of Tibia (road traffic accident)",
+  "admission_date": "2025-11-23",
+  "discharge_date": "2025-11-26",
+  "pre_existing_conditions": [],
+  "is_accident_case": true,
+  "claimed_amount": 136993
+}

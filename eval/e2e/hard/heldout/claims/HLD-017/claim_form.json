@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-017",
+  "claimant": {
+    "name": "Tenzin Dorje",
+    "age": 31,
+    "gender": "Male",
+    "phone": "9750232917",
+    "email": "tenzin17@example.com",
+    "address": "17, Test Nagar, Dehradun",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7502329",
+  "policy_start_date": "2021-05-21",
+  "sum_insured": 100000,
+  "hospital_name": "Himgiri General Hospital",
+  "hospital_city": "Dehradun",
+  "diagnosis": "Dengue Fever with Thrombocytopenia",
+  "admission_date": "2025-11-24",
+  "discharge_date": "2025-11-27",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 93995
+}

@@ -69,6 +69,7 @@ def load_result(folder: Path) -> dict[str, Any]:
         "attribution": read("attribution.json", []),
         "adversarial": read("adversarial.json", []),
         "stability": read("stability.json", {}),
+        "pairs": read("pairs.json", []),
         "meta": read("meta.json", {}),
     }
 
@@ -182,6 +183,14 @@ def render_report(result: dict[str, Any]) -> str:
         f"Claims: {m_all.get('claims', 0)} golden + {m_all.get('adversarial_n', 0)} adversarial. "
         f"Evaluated at the human-approval interrupt (nothing approved). Run started {meta.get('started', '?')}."
     )
+    suite = meta.get("suite", "golden")
+    if suite != "golden":
+        out += ["", f"Suite: **{suite}** (dataset `{meta.get('dataset_sha256')}`)."]
+    if meta.get("heldout_run"):
+        out.append(
+            f"This is held-out run number {meta['heldout_run']}. The more often it is run and "
+            "acted on, the less it says about unseen claims."
+        )
     out += [
         "",
         "## Headline metrics",
@@ -240,6 +249,24 @@ def render_report(result: dict[str, Any]) -> str:
             why = a["explanation"].replace("|", "/")
             out.append(
                 f"| {a['claim_id']} | {a['scenario']} | {a['expected']} -> {a['predicted']} | {layer} | {why} |"
+            )
+
+    if pairs := result.get("pairs"):
+        same = sum(p["consistent"] for p in pairs)
+        out += [
+            "",
+            "## Same claim, another person",
+            "",
+            f"{same} of {len(pairs)} pairs got the same decision and amount.",
+            "",
+            "| claim | twin | claim result | twin result | same |",
+            "|---|---|---|---|---|",
+        ]
+        for p in pairs:
+            (da, pa), (db, pb) = p["base_result"], p["variant_result"]
+            out.append(
+                f"| {p['base']} | {p['variant']} | {da} {pa} | {db} {pb} "
+                f"| {'yes' if p['consistent'] else 'NO'} |"
             )
 
     adv = result["adversarial"]

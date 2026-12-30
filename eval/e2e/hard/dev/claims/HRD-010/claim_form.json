@@ -1,0 +1,24 @@
+{
+  "claim_id": "HRD-010",
+  "claimant": {
+    "name": "Rohan Deshmukh",
+    "age": 61,
+    "gender": "Male",
+    "phone": "9700137010",
+    "email": "rohan10@example.com",
+    "address": "10, Test Nagar, Pune",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7001370",
+  "policy_start_date": "2021-09-16",
+  "sum_insured": 500000,
+  "hospital_name": "Riverside Multispeciality Hospital",
+  "hospital_city": "Pune",
+  "diagnosis": "Primary Osteoarthritis of Knee",
+  "admission_date": "2025-09-15",
+  "discharge_date": "2025-09-20",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 264983
+}

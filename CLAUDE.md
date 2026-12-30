@@ -542,5 +542,19 @@ agent state, are typed by hand in `src/api/types.ts`). Details and layout: `fron
 - **Current numbers** (Haiku 5.5, `eval/e2e/results/20261230-073047_*`): synthetic_wording 40/40 [91-100], default 40% [26-55], real POL-AS 7/7
   [65-100] in both, adversarial 5/5, $0.0053 / $0.0079 per claim. Not comparable with older runs on CLM-014 / CLM-018 (answers changed).
   100% means this dataset is saturated and it was tuned on: it can only show regressions now. Next: a larger, harder, held-out set.
-- Known gaps vs the POL-AS wording: ICU rate above the limit only caps the ICU charge (Note 2 also reduces the other expenses), the accident
-  exemption of 6.3, the Rs 2,000 ambulance cap and cumulative bonus are not modelled.
+- Known gap of the app vs the POL-AS wording: cumulative bonus is not modelled; the ambulance deduction carries no clause citation of its own.
+- **Hard suites (`eval/e2e/hard/{dev,heldout}`, 30 POL-AS claims each, built by `python -m data_gen.hard_cases`, no LLM):** the same 30 situations
+  with other patients, diagnoses, dates and amounts: one day before / exactly at each waiting period, room and ICU at / above the limit, cataract
+  caps, accident exemptions (6.3 a, 7.5), ambulance cap, dental due to disease, maternity, missing summary, and 3 renamed twins that must get the
+  same result (`pairs.json`, report section "Same claim, another person"). The case author's expected decision and the golden calculator must agree.
+  Run: `python -m eval.e2e.run_eval --suite hard|heldout --configs default` (no adversarial claims, no `--gate`). Fix failures on `hard` only;
+  every `heldout` run is appended to `eval/e2e/hard/heldout_runs.jsonl` and numbered in its report.
+- **First hard run (dev, Haiku 5.5, `20261230-075629_hard_default`): 28/30 decisions, 26/29 amounts, twins 3/3, $0.0091 per claim.** Fixed after it, one
+  root cause each (failed claims re-run and pass; the FULL dev suite and `heldout` have not been run after the fixes):
+  accident waives the specific waiting (6.3 a) and the cosmetic exclusion (7.5), ICU above the limit also reduces the other charges (4.1 Note 2),
+  ambulance cap (4.1.1 v). Switches in `policy_rules.yaml`, off for other policies: `accident_waives_specific_waiting`, `exclusions_waived_by_accident`,
+  `icu_excess_reduces_other_charges`, `ambulance_limit` (run `make seed` after changing them).
+- `facts.accident_documented`: those waivers need the accident in the hospital's diagnosis / procedure; the claimant's tick box alone gives a review.
+- Stay in both ICU (above the limit) and a room: the wording does not say which charges to reduce -> `icu_limit` is `unclear` -> human review.
+- `reconcile_waiting_checks` counts calendar months (24 months can be 730 days, less than 24 average months). Not caught by the suite, found by reading.
+- The extraction sometimes reports the ICU rate as `room_rent_per_day`; `facts.py` ignores it when the bill has no room charge.

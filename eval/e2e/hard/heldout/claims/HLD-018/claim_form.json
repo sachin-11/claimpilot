@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-018",
+  "claimant": {
+    "name": "Meenakshi Nair",
+    "age": 61,
+    "gender": "Female",
+    "phone": "9750246618",
+    "email": "meenakshi18@example.com",
+    "address": "18, Test Nagar, Kochi",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7502466",
+  "policy_start_date": "2021-04-08",
+  "sum_insured": 100000,
+  "hospital_name": "Coastal Care Hospital",
+  "hospital_city": "Kochi",
+  "diagnosis": "Senile Cataract",
+  "admission_date": "2025-11-11",
+  "discharge_date": "2025-11-12",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 60988
+}

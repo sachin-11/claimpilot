@@ -1,0 +1,24 @@
+{
+  "claim_id": "HLD-024",
+  "claimant": {
+    "name": "Harleen Kaur",
+    "age": 31,
+    "gender": "Female",
+    "phone": "9750328824",
+    "email": "harleen24@example.com",
+    "address": "24, Test Nagar, Kochi",
+    "relationship_to_insured": "self"
+  },
+  "policy_id": "POL-AS",
+  "policy_number": "POL-AS/2021/7503288",
+  "policy_start_date": "2021-03-10",
+  "sum_insured": 500000,
+  "hospital_name": "Coastal Care Hospital",
+  "hospital_city": "Kochi",
+  "diagnosis": "Delivery by Caesarean Section",
+  "admission_date": "2025-11-13",
+  "discharge_date": "2025-11-16",
+  "pre_existing_conditions": [],
+  "is_accident_case": false,
+  "claimed_amount": 127987
+}

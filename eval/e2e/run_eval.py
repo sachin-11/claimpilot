@@ -29,6 +29,7 @@ from eval.e2e.attribution import attribute, is_failed
 from eval.e2e.common import (
     RESULTS_DIR,
     RULE_MAP_PATH,
+    SUITE_DIRS,
     THRESHOLDS_PATH,
     WORK_DIR,
     Case,
@@ -37,7 +38,10 @@ from eval.e2e.common import (
     eval_database_url,
     load_cases,
     load_config,
+    load_pairs,
     load_yaml,
+    log_heldout_run,
+    suite_hash,
 )
 from eval.e2e.harness import EvalEnv, judge_supported
 from eval.e2e.report import render_compare, write_report
@@ -49,6 +53,12 @@ logger = logging.getLogger("eval.e2e")
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="python -m eval.e2e.run_eval", description=__doc__)
     p.add_argument("--configs", nargs="+", default=["default"])
+    p.add_argument(
+        "--suite",
+        choices=["golden", *SUITE_DIRS],
+        default="golden",
+        help="hard = POL-AS boundary cases to fix against; heldout = its untouched twin (logged)",
+    )
     p.add_argument("--repeat", type=int, default=1, help="runs per claim (decision stability)")
     p.add_argument("--claims", nargs="+", help="only these claim ids")
     p.add_argument("--limit", type=int, help="only the first N golden claims")
@@ -74,7 +84,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument(
         "--gate", action="store_true", help="exit 1 if the first config misses thresholds.yaml"
     )
-    return p.parse_args(argv)
+    args = p.parse_args(argv)
+    if args.gate and args.suite != "golden":
+        p.error("--gate: thresholds.yaml is for the golden suite only")
+    return args
 
 
 def effective_rule_map(rule_map: dict[str, Any], cfg: EvalConfig) -> dict[str, Any]:
@@ -94,6 +107,7 @@ def push_to_langfuse(
     scores: list[dict[str, Any]],
     adversarial: list[dict[str, Any]],
     runs: list[dict[str, Any]],
+    suite: str = "golden",
 ) -> None:
     """Golden dataset + one dataset run + scores on the trace of every case."""
     if not lf.ready():
@@ -113,7 +127,8 @@ def push_to_langfuse(
         }
         for c in cases
     ]
-    lf.ensure_dataset(lf.E2E_DATASET, "Golden + adversarial claims (ClaimPilot e2e eval)", items)
+    dataset = lf.E2E_DATASET if suite == "golden" else f"claimpilot-{suite}-e2e"
+    lf.ensure_dataset(dataset, "Claims with known answers (ClaimPilot e2e eval)", items)
     run_name = f"{config}-{stamp}"
     by_claim = {s["claim_id"]: s for s in scores}
     adv = {a["claim_id"]: a for a in adversarial}
@@ -264,6 +279,8 @@ def write_results(
     (folder / "attribution.json").write_text(json.dumps(attribution, indent=2), encoding="utf-8")
     (folder / "adversarial.json").write_text(json.dumps(adversarial, indent=2), encoding="utf-8")
     (folder / "stability.json").write_text(json.dumps(stability, indent=2), encoding="utf-8")
+    pairs = M.pair_consistency(load_pairs(meta.get("suite", "golden")), scores)
+    (folder / "pairs.json").write_text(json.dumps(pairs, indent=2), encoding="utf-8")
     (folder / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     with (folder / "runs.jsonl").open("w", encoding="utf-8") as f:
         for run in runs:
@@ -305,7 +322,9 @@ def rescore(folder: Path, no_adversarial: bool = False) -> None:
     first = [r for r in all_runs if r.get("repeat", 0) == 0]
     cases = [
         c
-        for c in load_cases(include_adversarial=not no_adversarial)
+        for c in load_cases(
+            include_adversarial=not no_adversarial, suite=meta.get("suite", "golden")
+        )
         if c.claim_id in {r["claim_id"] for r in first}
     ]
     by_id = {r["claim_id"]: r for r in first}
@@ -364,7 +383,10 @@ async def amain(args: argparse.Namespace) -> int:
         await asyncio.to_thread(migrate, eval_url)
 
     rule_map = load_yaml(RULE_MAP_PATH)
-    cases = select_cases(load_cases(include_adversarial=not args.no_adversarial), args)
+    cases = select_cases(
+        load_cases(include_adversarial=not args.no_adversarial, suite=args.suite), args
+    )
+    dataset = suite_hash(args.suite)
     env = await EvalEnv.open(eval_url, data_root)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     results: list[dict[str, Any]] = []
@@ -400,12 +422,24 @@ async def amain(args: argparse.Namespace) -> int:
                     first = (scores, adversarial, attribution)
             assert first is not None
             scores, adversarial, attribution = first
-            folder = RESULTS_DIR / f"{stamp}_{cfg.name}"
+            label = cfg.name if args.suite == "golden" else f"{args.suite}_{cfg.name}"
+            folder = RESULTS_DIR / f"{stamp}_{label}"
             meta = {
                 "started": datetime.now().isoformat(timespec="seconds"),
                 "repeat": args.repeat,
                 "database": eval_url.rsplit("/", 1)[-1],
+                "suite": args.suite,
+                "dataset_sha256": dataset,
             }
+            if args.suite == "heldout":
+                meta["heldout_run"] = log_heldout_run(
+                    {
+                        "run": folder.name,
+                        "claims": len(cases),
+                        "decisions_correct": sum(s["decision_correct"] for s in scores),
+                        "dataset_sha256": dataset,
+                    }
+                )
             write_results(
                 folder,
                 cfg,
@@ -425,6 +459,7 @@ async def amain(args: argparse.Namespace) -> int:
                     scores,
                     adversarial,
                     [r for r in all_runs if r.get("repeat", 0) == 0],
+                    args.suite,
                 )
             logger.info("[%s] report: %s", cfg.name, folder / "report.md")
             from eval.e2e.report import load_result

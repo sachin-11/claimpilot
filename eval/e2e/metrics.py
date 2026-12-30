@@ -27,6 +27,12 @@ def rule_family(rule: str) -> str:
     return rule.split(".", 1)[0]
 
 
+def rule_entry(rule: str, rule_map: dict[str, Any]) -> dict[str, Any]:
+    """The rule_map entry of the exact rule, else of its family."""
+    rules = rule_map.get("rules") or {}
+    return rules.get(rule) or rules.get(rule_family(rule)) or {}
+
+
 # --------------------------------------------------------------------------- per-claim scoring
 
 
@@ -92,8 +98,7 @@ def _rule_scores(
     case: dict[str, Any], decision: dict[str, Any], run: dict[str, Any], rule_map: dict[str, Any]
 ) -> dict[str, Any]:
     expected_rule = case["expected_policy_rule"]
-    family = rule_family(expected_rule)
-    entry = (rule_map.get("rules") or {}).get(family) or {}
+    entry = rule_entry(expected_rule, rule_map)
     out: dict[str, Any] = {
         "rule_expected": expected_rule,
         "rule_match": None,
@@ -327,6 +332,35 @@ def ops_metrics(runs: list[dict[str, Any]]) -> dict[str, Any]:
         "cost_per_claim_usd": sum(r.get("cost_usd", 0.0) for r in runs) / nruns,
         "fallback_rate": _rate(fallback, calls),
     }
+
+
+def pair_consistency(
+    pairs: list[dict[str, str]], scores: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Metamorphic check: a claim and its renamed twin must get the same decision and amount. It
+    needs no golden answer, so it also catches a wrong answer that changes with the patient."""
+    by_id = {s["claim_id"]: s for s in scores}
+    rows = []
+    for pair in pairs:
+        a, b = by_id.get(pair["base"]), by_id.get(pair["variant"])
+        if a is None or b is None:
+            continue
+        pa, pb = a["payable_pred"], b["payable_pred"]
+        same_amount = pa == pb or (
+            pa is not None and pb is not None and abs(pa - pb) <= AMOUNT_TOLERANCE
+        )
+        rows.append(
+            {
+                **pair,
+                "base_result": [a["predicted_decision"], pa],
+                "variant_result": [b["predicted_decision"], pb],
+                "consistent": a["ok_run"]
+                and b["ok_run"]
+                and a["predicted_decision"] == b["predicted_decision"]
+                and same_amount,
+            }
+        )
+    return rows
 
 
 def stability(decisions_by_claim: dict[str, list[str]]) -> dict[str, Any]:

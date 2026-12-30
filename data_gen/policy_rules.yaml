@@ -43,6 +43,10 @@ policies:
         unit: per_eye
     # dental is not excluded: 4.1.1 ii covers dental treatment "necessitated due to disease or injury"
     exclusions: [cosmetic_surgery, obesity_treatment]   # 7.5, 7.3
+    exclusions_waived_by_accident: [cosmetic_surgery]   # 7.5: "unless for reconstruction following an Accident"
+    accident_waives_specific_waiting: true   # 6.3 a: "shall not be applicable for claims arising due to an accident"
+    icu_excess_reduces_other_charges: true   # 4.1 Note 2 names "room/ICU/ICCU"
+    ambulance_limit: 2000   # 4.1.1 v, per hospitalisation
     maternity:
       covered: false
       waiting_months: 0
