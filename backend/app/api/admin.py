@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.feedback import Review, summarize
 from app.auth.deps import CurrentUser, require_admin
 from app.core.db import get_session
-from app.core.eval_results import EvalNotFoundError, list_eval_runs, read_eval_run
+from app.core.eval_results import EvalNotFoundError, eval_overview, list_eval_runs, read_eval_run
 from app.models import (
     ActorType,
     AuditLog,
@@ -255,6 +255,13 @@ async def update_user(
 async def evals(request: Request) -> list[dict[str, Any]]:
     """The RAG and end-to-end evaluation runs found on disk, newest first."""
     return list_eval_runs(request.app.state.settings.eval_dir)
+
+
+# Declared before /evals/{eval_id}, which would otherwise take "overview" for an id.
+@router.get("/evals/overview")
+async def evals_overview(request: Request) -> dict[str, Any]:
+    """The newest full run of every suite and the automation-vs-risk report."""
+    return eval_overview(request.app.state.settings.eval_dir)
 
 
 @router.get("/evals/{eval_id}")

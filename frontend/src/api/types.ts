@@ -213,6 +213,7 @@ export interface MetricsSummary {
 export interface EvalRunSummary {
   id: string
   kind: 'rag' | 'e2e'
+  suite: string | null
   name: string
   created_at: string | null
   has_report: boolean
@@ -222,6 +223,41 @@ export interface EvalRunSummary {
 export interface EvalRunDetail extends EvalRunSummary {
   report_md: string
   config?: unknown
+}
+
+/** `hits` of `n`, with the 95% interval of that share. */
+export interface EvalCount {
+  hits: number
+  n: number
+  ci: [number, number] | null
+}
+
+export interface EvalTally {
+  decisions: EvalCount
+  amounts: EvalCount
+  silent_errors: EvalCount
+  to_human: number
+}
+
+export interface EvalSuiteRow extends EvalTally {
+  id: string
+  suite: string
+  config: string
+  created_at: string | null
+  claims: number
+  failed_runs: number
+  adversarial: EvalCount | null
+  cost_per_claim_usd: number | null
+  heldout_run: number | null
+  twins: { consistent: number; n: number } | null
+  by_policy: Record<string, EvalTally>
+  by_document_quality: Record<string, EvalTally>
+  first_run: (EvalTally & { id: string }) | null
+}
+
+export interface EvalOverview {
+  suites: EvalSuiteRow[]
+  automation_md: string | null
 }
 
 // ---- streaming events

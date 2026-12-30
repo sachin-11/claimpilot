@@ -579,3 +579,8 @@ agent state, are typed by hand in `src/api/types.ts`). Details and layout: `fron
   `eval/e2e/automation_report.md`): simulates settling some drafts without a reviewer (all, payments only, payments under a cap, digital only) and
   reports automation rate, wrong settlements, rupees overpaid / withheld, and a pessimistic loss (upper 95% error rate x average payment), because
   zero errors in a small test is not zero risk. The product itself still asks a human for every settlement.
+- **Admin -> Evaluations shows all of this** (`GET /admin/evals/overview`, `core/eval_results.py`): one row per suite from its newest FULL run (the largest number of
+  claims, so a `--claims` re-run never replaces it) with 95% ranges, silent errors, sent to a human, image quality and the first run on the same `dataset_sha256`;
+  counted from `scores.json`, so runs from before the silent-error metric have it too. Tabs: Summary, Automation vs risk (`eval/e2e/automation_report.md` as committed:
+  re-run `make automation ... --out` after new evals), All runs (filter by suite). Report tables render with `remark-gfm` (they were plain text before).
+- The browser-test stack sets `RERANKER=none`: with `RERANKER=local` in `.env` it downloaded the model into a fresh stack and the chat / claim tests timed out.

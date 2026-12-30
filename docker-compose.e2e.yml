@@ -14,6 +14,7 @@ x-e2e-env: &e2e-env
   LANGFUSE_PUBLIC_KEY: ""
   LANGFUSE_SECRET_KEY: ""
   APP_ENV: development
+  RERANKER: none  # not the value in .env: the local one downloads ~1 GB into a fresh stack and is slow on CPU
 
 services:
   postgres:

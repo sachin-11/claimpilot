@@ -11,7 +11,12 @@ from fake_redis import FakeRedis
 from sqlalchemy.ext.asyncio import AsyncSession
 from test_auth import client_for, make_settings, make_user
 
-from app.core.eval_results import EvalNotFoundError, list_eval_runs, read_eval_run
+from app.core.eval_results import (
+    EvalNotFoundError,
+    eval_overview,
+    list_eval_runs,
+    read_eval_run,
+)
 from app.models import UserRole
 from app.observability.usage import runs_key, spend_key, today
 
@@ -93,6 +98,71 @@ def test_a_symlinked_folder_pointing_outside_is_not_followed(tmp_path: Path) -> 
         read_eval_run(tmp_path, "e2e:20261001-000000_link")
 
 
+def write_suite_run(root: Path, folder: str, scores: list[dict], **meta: object) -> None:
+    path = root / "e2e" / "results" / folder
+    path.mkdir(parents=True)
+    (path / "scores.json").write_text(json.dumps(scores))
+    (path / "metrics.json").write_text(json.dumps({"all": {"cost_per_claim_usd": 0.01}}))
+    (path / "meta.json").write_text(json.dumps(meta))
+
+
+def a_score(predicted: str, correct: bool, amount: bool | None = True, **extra: object) -> dict:
+    return {
+        "predicted_decision": predicted,
+        "decision_correct": correct,
+        "amount_ok": amount,
+        "ok_run": True,
+        "policy_id": "POL-AS",
+        **extra,
+    }
+
+
+def test_the_overview_takes_the_newest_full_run_not_the_newest_run(tmp_path: Path) -> None:
+    good, silent = a_score("approve", True), a_score("reject", False, None)
+    meta = {"suite": "hard", "dataset_sha256": "same"}
+    write_suite_run(tmp_path, "20261230-010000_hard_default", [good], **meta)
+    write_suite_run(tmp_path, "20261230-020000_hard_default", [good, silent], **meta)
+    write_suite_run(tmp_path, "20261230-030000_hard_default", [good, good], **meta)
+    write_suite_run(tmp_path, "20261230-040000_hard_default", [good], **meta)  # one claim re-run
+    (row,) = eval_overview(tmp_path)["suites"]
+    assert row["id"] == "e2e:20261230-030000_hard_default" and row["suite"] == "hard"
+    assert (row["decisions"]["hits"], row["decisions"]["n"]) == (2, 2)
+    assert row["silent_errors"]["hits"] == 0 and row["silent_errors"]["ci"][1] > 0.5
+    assert row["first_run"]["decisions"]["hits"] == 1  # before the fix, same claims
+    assert row["first_run"]["silent_errors"]["hits"] == 1
+
+
+def test_an_earlier_run_on_other_answers_is_not_compared(tmp_path: Path) -> None:
+    good = [a_score("approve", True)]
+    write_suite_run(tmp_path, "20261230-010000_default", good)  # before suites: no meta fields
+    write_suite_run(tmp_path, "20261230-020000_default", good, suite="golden", dataset_sha256="new")
+    (row,) = eval_overview(tmp_path)["suites"]
+    assert row["suite"] == "golden" and row["first_run"] is None
+
+
+def test_the_overview_counts_a_wrong_draft_sent_to_a_human_as_not_silent(tmp_path: Path) -> None:
+    write_suite_run(
+        tmp_path,
+        "20261230-010000_hard_scan_default",
+        [
+            a_score("flag_for_review", False, None, scan_kind="fax"),
+            a_score("partial_approve", True, False, scan_kind="fax"),  # right decision, wrong sum
+            a_score("approve", True, scan_kind="photo"),
+        ],
+        suite="hard_scan",
+    )
+    (tmp_path / "e2e" / "automation_report.md").write_text("# Automation vs risk")
+    overview = eval_overview(tmp_path)
+    fax = overview["suites"][0]["by_document_quality"]["fax"]
+    assert fax["to_human"] == 1 and fax["silent_errors"]["hits"] == 1
+    assert (fax["amounts"]["hits"], fax["amounts"]["n"]) == (0, 1)
+    assert overview["automation_md"] == "# Automation vs risk"
+
+
+def test_the_overview_of_an_empty_folder_is_empty(tmp_path: Path) -> None:
+    assert eval_overview(tmp_path) == {"suites": [], "automation_md": None}
+
+
 async def test_eval_endpoints_are_admin_only_and_404_on_unknown_ids(
     session: AsyncSession, tmp_path: Path
 ) -> None:
@@ -104,6 +174,10 @@ async def test_eval_endpoints_are_admin_only_and_404_on_unknown_ids(
         as_officer = await http.get("/admin/evals", headers=bearer(settings, officer))
         assert as_officer.status_code == 403
         headers = bearer(settings, admin)
+        for_officer = await http.get("/admin/evals/overview", headers=bearer(settings, officer))
+        assert for_officer.status_code == 403
+        overview = await http.get("/admin/evals/overview", headers=headers)
+        assert overview.status_code == 200 and "suites" in overview.json()
         listing = await http.get("/admin/evals", headers=headers)
         assert listing.status_code == 200 and len(listing.json()) == 3
         one = await http.get("/admin/evals/e2e:20261025-154911_default", headers=headers)
