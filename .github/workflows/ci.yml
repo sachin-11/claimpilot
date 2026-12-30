@@ -1,0 +1,115 @@
+# Lint, tests (with Postgres + pgvector and Redis) and a dependency audit on every push and PR.
+# No test calls a real LLM or network API: the OPENAI_API_KEY below is a dummy.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - run: pip install "ruff>=0.6"
+      - name: ruff check
+        working-directory: backend
+        run: ruff check --config pyproject.toml . ../eval ../mcp_servers
+      - name: ruff format
+        working-directory: backend
+        run: ruff format --check --config pyproject.toml . ../eval ../mcp_servers
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: claimpilot
+          POSTGRES_PASSWORD: claimpilot
+          POSTGRES_DB: claimpilot
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U claimpilot"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql+asyncpg://claimpilot:claimpilot@localhost:5432/claimpilot
+      REDIS_URL: redis://localhost:6379/0
+      OPENAI_API_KEY: sk-test-dummy
+      USE_WORKER: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - name: System packages (OCR)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin libglib2.0-0 libgl1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install
+        working-directory: backend
+        run: |
+          pip install -e ".[dev]"
+          python -m spacy download en_core_web_sm
+      - name: pytest
+        working-directory: backend
+        run: pytest -q
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install the runtime dependencies
+        working-directory: backend
+        run: pip install -e . pip-audit
+      - name: pip-audit
+        working-directory: backend
+        run: pip-audit --skip-editable

@@ -1,10 +1,71 @@
 # ClaimPilot
 
-Health-insurance claims copilot: RAG over policy wordings (with clause citations), LangGraph agents
-(intake, coverage, risk, decision and a supervisor) with human approval, MCP servers for data access,
-and an evaluation harness that measures all of it. Built module by module; [CLAUDE.md](CLAUDE.md) is
-the project record and the roadmap. Status: modules 0-11 done (backend, agents, evaluation,
-observability and hardening, the React web app); the cloud deployment comes next.
+A health-insurance claims copilot. It reads the hospital bill and discharge summary, checks the claim
+against the policy wording, calculates the payable amount, and drafts a decision with a citation for
+every coverage check. A human approves every settlement.
+
+- **LangGraph agents** (intake, coverage, risk, decision, supervisor) that pause for human approval and
+  survive a restart
+- **RAG with clause citations** over the policy PDF (pgvector + keyword search); a check without a
+  valid citation becomes "unclear" and goes to a reviewer
+- **Rules in code, reading by the LLM**: the model finds and quotes the clause, a plain calculator
+  does the money
+- **MCP servers** for data access, with separate permissions per agent
+- **Evaluation** on boundary cases, a held-out set and bad scans, with confidence intervals
+
+```mermaid
+flowchart LR
+  D[Bill, discharge summary] --> I[Intake: OCR + extraction]
+  I --> S{Supervisor}
+  S --> C[Coverage: RAG + citations]
+  S --> R[Risk: rules]
+  C --> S
+  R --> S
+  S --> X[Decision: calculator + rules]
+  X --> H[Human approval]
+  H --> N[Notify customer]
+```
+
+## Results
+
+30 December 2026, Claude Haiku 5.5, real policy wording (Arogya Sanjeevani). Brackets are 95% intervals.
+
+| Test set | Claims | Decision correct | Wrong without asking a human |
+|---|---|---|---|
+| Boundary cases, used while fixing | 30 | 30/30 [89-100%] | 0 |
+| **Boundary cases, held out (first run)** | 30 | **30/30 [89-100%]** | 0 |
+| The same claims as bad scans, faxes and phone photos | 30 | 26/30 [70-95%] | 0 |
+| Prompt-injection and evasion attempts | 5 | 5/5 handled safely | - |
+
+About $0.01 per claim; typically 25 seconds, 33 for images. Reports: [held-out](eval/e2e/results/20261230-083228_heldout_default/report.md),
+[bad images](eval/e2e/results/20261230-091631_hard_scan_default/report.md),
+[automation vs risk](eval/e2e/automation_report.md).
+
+**What these numbers do not show.** All claims are synthetic and the bad scans are simulated. The
+held-out claims cover the same 30 situations as the first set, with other patients, diagnoses, dates and
+amounts. Only one real policy wording is loaded; claims on the other two policies go to a human because
+there is no clause to cite. The evaluation runs on Claude, while the app itself defaults to OpenAI, so
+the numbers describe the pipeline with Claude and not every model.
+
+## What the evaluation taught me
+
+**A 100% score was hiding a wrong rejection.** The original 40-claim test set had reached 100%. Thirty new
+claims placed exactly on the policy's limits and exceptions found four failures, including a valid
+accident claim of Rs 87,384 that the system rejected because it did not know the accident exemption in
+clause 6.3.
+
+**The model was not the problem.** Correct answers on the real wording once dropped to 2 of 7 after a
+model change. The cause was my code: it cut every clause at 1,500 characters, so the sentence with the
+co-payment percentage never reached the model. The old model had passed by citing the definition of
+co-payment instead. The new one said "unclear", which was the honest answer.
+
+**Right for the wrong reason.** With unreadable faxes, the system still produced some correct amounts
+without having read a single line of the bill, because the total alone was enough to calculate one. A
+bill whose lines do not add up to its total now goes to a reviewer.
+
+**Zero errors is not zero risk.** None of 97 test claims would have been settled wrongly without a human,
+yet the true error rate could still be about 5%. Showing it is below 1% takes about 380 independent claims
+without an error, so the approval step stays.
 
 ## Run
 
@@ -65,6 +126,7 @@ uploaded (an admin can, with a written reason that goes to the audit log).
 | `make eval-rag` / `make eval-e2e` | RAG evaluation / end-to-end agent evaluation (spend API credits) |
 | `make e2e-up` / `make e2e` / `make e2e-down` | isolated MOCK_LLM stack + Playwright browser tests (no API cost) |
 | `cd frontend && npm test` / `npm run lint` | Vitest + ESLint + `tsc` for the web app, see [frontend/README.md](frontend/README.md) |
+| `make automation ARGS="<run folders>"` | what could be settled without a human, and the risk (saved results, no API cost) |
 | `make langfuse-up` | optional self-hosted Langfuse on http://localhost:3001 |
 | `make shell` / `make logs` | bash in the backend container / follow its logs |
 
@@ -106,3 +168,8 @@ default). The ones you will touch:
   agent runs, OCR pages, MCP tool calls. The worker serves its own on port 9102.
 - **Evaluation in Langfuse**: `--langfuse` on the two evaluation runners pushes scores, the golden
   datasets and one dataset run per evaluation.
+
+## More
+
+[CLAUDE.md](CLAUDE.md) is the full project record: design decisions, every evaluation run and known
+limits. A one-server deployment (`deploy/`) is written but has not been run on a server yet.

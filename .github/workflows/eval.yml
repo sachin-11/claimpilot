@@ -1,0 +1,124 @@
+# Manual: run the RAG evaluation and/or the end-to-end agent evaluation against real LLMs and upload
+# report.md. This spends API credits, so it never runs on a push.
+#
+# Repository secrets: OPENAI_API_KEY (embeddings, RAG eval), ANTHROPIC_API_KEY (the evaluation LLM),
+# POLICY_PDF_URL (a download URL for arogya_sanjeevani.pdf: the wording is not in the repository).
+# Optional: GROQ_API_KEY, LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_HOST.
+name: Evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Which evaluation"
+        type: choice
+        options: [both, rag, e2e]
+        default: both
+      e2e_configs:
+        description: "Configs for the end-to-end evaluation (space separated)"
+        default: "synthetic_wording default"
+      ragas:
+        description: "Run the RAGAS judge in the RAG evaluation (costs more)"
+        type: boolean
+        default: false
+      langfuse:
+        description: "Push scores and the dataset to Langfuse (needs the Langfuse secrets)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: claimpilot
+          POSTGRES_PASSWORD: claimpilot
+          POSTGRES_DB: claimpilot
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U claimpilot"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      APP_ENV: development
+      DATABASE_URL: postgresql+asyncpg://claimpilot:claimpilot@localhost:5432/claimpilot
+      REDIS_URL: redis://localhost:6379/0
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+      LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+      LANGFUSE_HOST: ${{ secrets.LANGFUSE_HOST }}
+      SEED_ADMIN_PASSWORD: ci-admin-password-1
+      SEED_OFFICER_PASSWORD: ci-officer-password-1
+      PYTHONPATH: ${{ github.workspace }}/backend:${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: System packages (OCR)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin libglib2.0-0 libgl1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install
+        working-directory: backend
+        run: |
+          pip install -e ".[dev]"
+          python -m spacy download en_core_web_sm
+      - name: RAGAS environment (only with the judge)
+        if: inputs.ragas && inputs.suite != 'e2e'
+        run: |
+          python -m venv /opt/ragas-venv
+          /opt/ragas-venv/bin/pip install --no-cache-dir "ragas==0.4.3"
+          /opt/ragas-venv/bin/pip install --no-cache-dir --no-deps "langchain-community==0.3.31"
+      - name: Policy wording (not in the repository)
+        env:
+          POLICY_PDF_URL: ${{ secrets.POLICY_PDF_URL }}
+        run: |
+          test -n "$POLICY_PDF_URL" || { echo "::error::set the POLICY_PDF_URL secret"; exit 1; }
+          mkdir -p data/policies
+          curl -fsSL "$POLICY_PDF_URL" -o data/policies/arogya_sanjeevani.pdf
+      - name: Database, seed and ingest POL-AS
+        working-directory: backend
+        run: |
+          alembic upgrade head
+          python -m app.scripts.seed
+          python -m app.ingestion.run --policy POL-AS
+      - name: RAG evaluation
+        if: inputs.suite != 'e2e'
+        working-directory: backend
+        run: |
+          python -m eval.rag.run_eval --gate ${{ inputs.ragas && '' || '--no-ragas' }} ${{ inputs.langfuse && '--langfuse' || '' }}
+      - name: End-to-end evaluation
+        if: inputs.suite != 'rag'
+        working-directory: backend
+        run: |
+          python -m eval.e2e.run_eval --gate --configs ${{ inputs.e2e_configs }} ${{ inputs.langfuse && '--langfuse' || '' }}
+      - name: Collect the reports
+        if: always()
+        run: |
+          mkdir -p reports
+          for f in $(find eval/rag/results eval/e2e/results \( -name report.md -o -name metrics.json \) -newer backend/pyproject.toml 2>/dev/null); do
+            mkdir -p "reports/$(dirname "$f")"
+            cp "$f" "reports/$f"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluation-reports
+          path: reports/
+          if-no-files-found: warn
