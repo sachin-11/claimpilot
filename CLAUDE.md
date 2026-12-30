@@ -550,7 +550,7 @@ agent state, are typed by hand in `src/api/types.ts`). Details and layout: `fron
   Run: `python -m eval.e2e.run_eval --suite hard|heldout --configs default` (no adversarial claims, no `--gate`). Fix failures on `hard` only;
   every `heldout` run is appended to `eval/e2e/hard/heldout_runs.jsonl` and numbered in its report.
 - **First hard run (dev, Haiku 5.5, `20261230-075629_hard_default`): 28/30 decisions, 26/29 amounts, twins 3/3, $0.0091 per claim.** Fixed after it, one
-  root cause each (failed claims re-run and pass; the FULL dev suite and `heldout` have not been run after the fixes):
+  root cause each:
   accident waives the specific waiting (6.3 a) and the cosmetic exclusion (7.5), ICU above the limit also reduces the other charges (4.1 Note 2),
   ambulance cap (4.1.1 v). Switches in `policy_rules.yaml`, off for other policies: `accident_waives_specific_waiting`, `exclusions_waived_by_accident`,
   `icu_excess_reduces_other_charges`, `ambulance_limit` (run `make seed` after changing them).
@@ -558,3 +558,8 @@ agent state, are typed by hand in `src/api/types.ts`). Details and layout: `fron
 - Stay in both ICU (above the limit) and a room: the wording does not say which charges to reduce -> `icu_limit` is `unclear` -> human review.
 - `reconcile_waiting_checks` counts calendar months (24 months can be 730 days, less than 24 average months). Not caught by the suite, found by reading.
 - The extraction sometimes reports the ICU rate as `room_rent_per_day`; `facts.py` ignores it when the bill has no room charge.
+- **After the fixes (2026-12-30, Haiku 5.5):** dev 30/30 (`20261230-082155_hard_default`), golden synthetic_wording 40/40 and default 40% with real POL-AS
+  7/7, adversarial 5/5, gate passes (`20261230-082524_*`), then held-out run no. 1: **30/30 decisions [89-100], 29/29 amounts, 25/25 citations,
+  twins 3/3, $0.0095 per claim** (`20261230-083228_heldout_default`). Quote it with its limits: same 30 situations as dev (3 are twins), clean synthetic
+  documents, one policy, one run. It shows the fixes carry over to new numbers, not to new kinds of claims. Next: scanned / messy documents,
+  situations the app has not been built for, and a second real policy wording.

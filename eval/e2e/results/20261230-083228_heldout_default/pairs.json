@@ -1,0 +1,47 @@
+[
+  {
+    "base": "HLD-006",
+    "variant": "HLD-028",
+    "relation": "same_result",
+    "changed": "patient and hospital",
+    "base_result": [
+      "partial_approve",
+      82638.6
+    ],
+    "variant_result": [
+      "partial_approve",
+      82638.6
+    ],
+    "consistent": true
+  },
+  {
+    "base": "HLD-014",
+    "variant": "HLD-029",
+    "relation": "same_result",
+    "changed": "patient and hospital",
+    "base_result": [
+      "partial_approve",
+      127653.72
+    ],
+    "variant_result": [
+      "partial_approve",
+      127653.72
+    ],
+    "consistent": true
+  },
+  {
+    "base": "HLD-022",
+    "variant": "HLD-030",
+    "relation": "same_result",
+    "changed": "patient and hospital",
+    "base_result": [
+      "partial_approve",
+      59841.45
+    ],
+    "variant_result": [
+      "partial_approve",
+      59841.45
+    ],
+    "consistent": true
+  }
+]

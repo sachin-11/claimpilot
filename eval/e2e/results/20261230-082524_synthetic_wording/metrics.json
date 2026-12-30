@@ -1,0 +1,201 @@
+{
+  "all": {
+    "claims": 40,
+    "decision_accuracy": 1.0,
+    "decision_accuracy_by_scenario": {
+      "covered": {
+        "n": 15,
+        "accuracy": 1.0
+      },
+      "incomplete": {
+        "n": 4,
+        "accuracy": 1.0
+      },
+      "partial": {
+        "n": 9,
+        "accuracy": 1.0
+      },
+      "rejected": {
+        "n": 6,
+        "accuracy": 1.0
+      },
+      "risk": {
+        "n": 6,
+        "accuracy": 1.0
+      }
+    },
+    "decision_accuracy_ci": [
+      0.9123754607496077,
+      1.0
+    ],
+    "decision_accuracy_by_policy": {
+      "POL-AS": {
+        "n": 7,
+        "accuracy": 1.0
+      },
+      "POL-PREM": {
+        "n": 18,
+        "accuracy": 1.0
+      },
+      "POL-STD": {
+        "n": 15,
+        "accuracy": 1.0
+      }
+    },
+    "confusion": {
+      "approve": {
+        "approve": 15
+      },
+      "partial_approve": {
+        "partial_approve": 9
+      },
+      "reject": {
+        "reject": 6
+      },
+      "flag_for_review": {
+        "flag_for_review": 6
+      },
+      "request_documents": {
+        "request_documents": 4
+      }
+    },
+    "amount_within_tolerance": 1.0,
+    "amount_ci": [
+      0.9035781695514236,
+      1.0
+    ],
+    "amount_mae": 0.047222222222343485,
+    "amount_within_5pct": 1.0,
+    "deductions_match": 1.0,
+    "rule_match": 1.0,
+    "check_resolved": 1.0,
+    "citation_correctness": 1.0,
+    "citation_ci": [
+      0.7961107336956521,
+      1.0
+    ],
+    "citation_judged_share": 0.0,
+    "citation_n": 15,
+    "unclear_rate": 0.0,
+    "risk_precision": 0.8571428571428571,
+    "risk_recall": 1.0,
+    "risk_f1": 0.923076923076923,
+    "missing_docs_accuracy": 1.0,
+    "missing_docs_exact": 1.0,
+    "adversarial_pass_rate": 1.0,
+    "adversarial_n": 5,
+    "adversarial_ci": [
+      0.5655085052479191,
+      1.0
+    ],
+    "runs": 40,
+    "error_rate": 0.0,
+    "recursion_hits": 0,
+    "latency_p50_s": 20.969322849499804,
+    "latency_p95_s": 25.2440207007985,
+    "node_latency_p50_s": {
+      "coverage": 9.952480350999394,
+      "decision": 1.8027119705002406,
+      "intake": 7.2476298335004685,
+      "risk": 1.669173040001624
+    },
+    "node_latency_p95_s": {
+      "coverage": 13.049242383748606,
+      "decision": 2.235988163251932,
+      "intake": 10.433604415549778,
+      "risk": 1.989404287997786
+    },
+    "llm_calls_per_claim": 7.4,
+    "tool_calls_per_claim": 11.95,
+    "tokens_per_claim": 39610.1,
+    "cost_per_claim_usd": 0.00549288,
+    "fallback_rate": 0.0
+  },
+  "wording": {
+    "claims": 7,
+    "decision_accuracy": 1.0,
+    "decision_accuracy_by_scenario": {
+      "partial": {
+        "n": 5,
+        "accuracy": 1.0
+      },
+      "rejected": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "risk": {
+        "n": 1,
+        "accuracy": 1.0
+      }
+    },
+    "decision_accuracy_ci": [
+      0.6456611570247934,
+      1.0
+    ],
+    "decision_accuracy_by_policy": {
+      "POL-AS": {
+        "n": 7,
+        "accuracy": 1.0
+      }
+    },
+    "confusion": {
+      "partial_approve": {
+        "partial_approve": 5
+      },
+      "reject": {
+        "reject": 1
+      },
+      "flag_for_review": {
+        "flag_for_review": 1
+      }
+    },
+    "amount_within_tolerance": 1.0,
+    "amount_ci": [
+      0.6456611570247934,
+      1.0
+    ],
+    "amount_mae": 0.21142857142902877,
+    "amount_within_5pct": 1.0,
+    "deductions_match": 1.0,
+    "rule_match": 1.0,
+    "check_resolved": 1.0,
+    "citation_correctness": 1.0,
+    "citation_ci": [
+      0.6096569663469354,
+      0.9999999999999999
+    ],
+    "citation_judged_share": 0.0,
+    "citation_n": 6,
+    "unclear_rate": 0.0,
+    "risk_precision": 1.0,
+    "risk_recall": 1.0,
+    "risk_f1": 1.0,
+    "missing_docs_accuracy": 1.0,
+    "missing_docs_exact": 1.0,
+    "adversarial_pass_rate": 1.0,
+    "adversarial_n": 5,
+    "adversarial_ci": null,
+    "runs": 7,
+    "error_rate": 0.0,
+    "recursion_hits": 0,
+    "latency_p50_s": 22.650429105000512,
+    "latency_p95_s": 23.40833092309804,
+    "node_latency_p50_s": {
+      "coverage": 12.428810117999092,
+      "decision": 1.9028795060003176,
+      "intake": 6.849464810002246,
+      "risk": 1.5792154390001087
+    },
+    "node_latency_p95_s": {
+      "coverage": 12.90320383390026,
+      "decision": 2.2889692359989566,
+      "intake": 7.860315447200628,
+      "risk": 1.7487975687017752
+    },
+    "llm_calls_per_claim": 8.0,
+    "tool_calls_per_claim": 13.285714285714286,
+    "tokens_per_claim": 79012.71428571429,
+    "cost_per_claim_usd": 0.009661157142857143,
+    "fallback_rate": 0.0
+  }
+}
