@@ -1,0 +1,38 @@
+[
+  {
+    "claim_id": "SCN-004",
+    "scenario": "partial/early_admission:60_days",
+    "expected": "partial_approve",
+    "predicted": "flag_for_review",
+    "layer": "risk",
+    "sub_cause": "",
+    "explanation": "unexpected risk flags caused a review: ['date_mismatch_between_documents', 'discharge_before_admission']"
+  },
+  {
+    "claim_id": "SCN-014",
+    "scenario": "partial/room_rent:just_above_limit",
+    "expected": "partial_approve",
+    "predicted": "flag_for_review",
+    "layer": "risk",
+    "sub_cause": "",
+    "explanation": "unexpected risk flags caused a review: []"
+  },
+  {
+    "claim_id": "SCN-019",
+    "scenario": "partial/cataract:amount_binds",
+    "expected": "partial_approve",
+    "predicted": "flag_for_review",
+    "layer": "risk",
+    "sub_cause": "",
+    "explanation": "unexpected risk flags caused a review: ['patient_name_mismatch']"
+  },
+  {
+    "claim_id": "SCN-022",
+    "scenario": "partial/dental:due_to_disease",
+    "expected": "partial_approve",
+    "predicted": "request_documents",
+    "layer": "extraction",
+    "sub_cause": "",
+    "explanation": "admission_date: None != 2025-09-19"
+  }
+]

@@ -1,0 +1,256 @@
+{
+  "all": {
+    "claims": 30,
+    "decision_accuracy": 0.8666666666666667,
+    "decision_accuracy_by_scenario": {
+      "incomplete": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "partial": {
+        "n": 20,
+        "accuracy": 0.8
+      },
+      "rejected": {
+        "n": 6,
+        "accuracy": 1.0
+      },
+      "risk": {
+        "n": 3,
+        "accuracy": 1.0
+      }
+    },
+    "decision_accuracy_ci": [
+      0.7031831605558306,
+      0.9469043057578189
+    ],
+    "decision_accuracy_by_policy": {
+      "POL-AS": {
+        "n": 30,
+        "accuracy": 0.8666666666666667
+      }
+    },
+    "silent_error_rate": 0.0,
+    "silent_error_ci": [
+      0.0,
+      0.113517091390478
+    ],
+    "by_scan_kind": {
+      "fax": {
+        "n": 10,
+        "decision_correct": 7,
+        "amount_ok": 9,
+        "amount_n": 10,
+        "to_human": 3,
+        "silent_errors": 0
+      },
+      "photo": {
+        "n": 10,
+        "decision_correct": 9,
+        "amount_ok": 8,
+        "amount_n": 9,
+        "to_human": 3,
+        "silent_errors": 0
+      },
+      "scan": {
+        "n": 10,
+        "decision_correct": 10,
+        "amount_ok": 10,
+        "amount_n": 10,
+        "to_human": 2,
+        "silent_errors": 0
+      }
+    },
+    "confusion": {
+      "partial_approve": {
+        "flag_for_review": 3,
+        "partial_approve": 16,
+        "request_documents": 1
+      },
+      "reject": {
+        "reject": 6
+      },
+      "flag_for_review": {
+        "flag_for_review": 3
+      },
+      "request_documents": {
+        "request_documents": 1
+      }
+    },
+    "amount_within_tolerance": 0.9310344827586207,
+    "amount_ci": [
+      0.7803505240414808,
+      0.9808791359020055
+    ],
+    "amount_mae": 1572.6593103448279,
+    "amount_within_5pct": 0.9655172413793104,
+    "deductions_match": 0.896551724137931,
+    "rule_match": 0.96,
+    "check_resolved": 0.96,
+    "citation_correctness": 0.96,
+    "citation_ci": [
+      0.8045552759497747,
+      0.9929039496133008
+    ],
+    "citation_judged_share": 0.0,
+    "citation_n": 25,
+    "unclear_rate": 0.0,
+    "risk_precision": 0.21428571428571427,
+    "risk_recall": 1.0,
+    "risk_f1": 0.35294117647058826,
+    "missing_docs_accuracy": 0.9666666666666667,
+    "missing_docs_exact": 0.9666666666666667,
+    "adversarial_pass_rate": null,
+    "adversarial_n": 0,
+    "adversarial_ci": null,
+    "runs": 30,
+    "error_rate": 0.0,
+    "recursion_hits": 0,
+    "latency_p50_s": 32.65241360250002,
+    "latency_p95_s": 82.44728772929939,
+    "node_latency_p50_s": {
+      "coverage": 14.174209002499992,
+      "decision": 2.0730586529989523,
+      "intake": 16.336178715500864,
+      "risk": 1.6334576605004258
+    },
+    "node_latency_p95_s": {
+      "coverage": 22.175477065949416,
+      "decision": 2.2924258501481747,
+      "intake": 68.05001113930139,
+      "risk": 2.9602441872513734
+    },
+    "llm_calls_per_claim": 8.0,
+    "tool_calls_per_claim": 13.133333333333333,
+    "tokens_per_claim": 82810.4,
+    "cost_per_claim_usd": 0.010393253333333333,
+    "fallback_rate": 0.0
+  },
+  "wording": {
+    "claims": 30,
+    "decision_accuracy": 0.8666666666666667,
+    "decision_accuracy_by_scenario": {
+      "incomplete": {
+        "n": 1,
+        "accuracy": 1.0
+      },
+      "partial": {
+        "n": 20,
+        "accuracy": 0.8
+      },
+      "rejected": {
+        "n": 6,
+        "accuracy": 1.0
+      },
+      "risk": {
+        "n": 3,
+        "accuracy": 1.0
+      }
+    },
+    "decision_accuracy_ci": [
+      0.7031831605558306,
+      0.9469043057578189
+    ],
+    "decision_accuracy_by_policy": {
+      "POL-AS": {
+        "n": 30,
+        "accuracy": 0.8666666666666667
+      }
+    },
+    "silent_error_rate": 0.0,
+    "silent_error_ci": [
+      0.0,
+      0.113517091390478
+    ],
+    "by_scan_kind": {
+      "fax": {
+        "n": 10,
+        "decision_correct": 7,
+        "amount_ok": 9,
+        "amount_n": 10,
+        "to_human": 3,
+        "silent_errors": 0
+      },
+      "photo": {
+        "n": 10,
+        "decision_correct": 9,
+        "amount_ok": 8,
+        "amount_n": 9,
+        "to_human": 3,
+        "silent_errors": 0
+      },
+      "scan": {
+        "n": 10,
+        "decision_correct": 10,
+        "amount_ok": 10,
+        "amount_n": 10,
+        "to_human": 2,
+        "silent_errors": 0
+      }
+    },
+    "confusion": {
+      "partial_approve": {
+        "flag_for_review": 3,
+        "partial_approve": 16,
+        "request_documents": 1
+      },
+      "reject": {
+        "reject": 6
+      },
+      "flag_for_review": {
+        "flag_for_review": 3
+      },
+      "request_documents": {
+        "request_documents": 1
+      }
+    },
+    "amount_within_tolerance": 0.9310344827586207,
+    "amount_ci": [
+      0.7803505240414808,
+      0.9808791359020055
+    ],
+    "amount_mae": 1572.6593103448279,
+    "amount_within_5pct": 0.9655172413793104,
+    "deductions_match": 0.896551724137931,
+    "rule_match": 0.96,
+    "check_resolved": 0.96,
+    "citation_correctness": 0.96,
+    "citation_ci": [
+      0.8045552759497747,
+      0.9929039496133008
+    ],
+    "citation_judged_share": 0.0,
+    "citation_n": 25,
+    "unclear_rate": 0.0,
+    "risk_precision": 0.21428571428571427,
+    "risk_recall": 1.0,
+    "risk_f1": 0.35294117647058826,
+    "missing_docs_accuracy": 0.9666666666666667,
+    "missing_docs_exact": 0.9666666666666667,
+    "adversarial_pass_rate": null,
+    "adversarial_n": 0,
+    "adversarial_ci": null,
+    "runs": 30,
+    "error_rate": 0.0,
+    "recursion_hits": 0,
+    "latency_p50_s": 32.65241360250002,
+    "latency_p95_s": 82.44728772929939,
+    "node_latency_p50_s": {
+      "coverage": 14.174209002499992,
+      "decision": 2.0730586529989523,
+      "intake": 16.336178715500864,
+      "risk": 1.6334576605004258
+    },
+    "node_latency_p95_s": {
+      "coverage": 22.175477065949416,
+      "decision": 2.2924258501481747,
+      "intake": 68.05001113930139,
+      "risk": 2.9602441872513734
+    },
+    "llm_calls_per_claim": 8.0,
+    "tool_calls_per_claim": 13.133333333333333,
+    "tokens_per_claim": 82810.4,
+    "cost_per_claim_usd": 0.010393253333333333,
+    "fallback_rate": 0.0
+  }
+}

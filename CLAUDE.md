@@ -571,4 +571,7 @@ agent state, are typed by hand in `src/api/types.ts`). Details and layout: `fron
   failing the claim; `facts.bill_problem` sends a bill whose line items do not add up to its total to review (it used to pay with NO line read,
   because the total alone gave a payable amount). The guard gave 0 false alarms on 192 earlier digital runs.
 - After (`20261230-085357_hard_scan_default`, only the 10 fax claims + SCN-002 / 014 re-run): fax 7/10, the other 3 went to a human, 0 failed runs,
-  0 silent errors. Not re-run after this change: scan / photo in full, golden, held-out. The images are simulated, and the fax cleanup was tuned on them.
+  0 silent errors. The images are simulated, and the fax cleanup was tuned on them.
+- **Confirmed on one code version (commit 6a5ccac, 2026-12-30):** bad images 26/30 decisions [70-95] (scan 10/10, photo 9/10, fax 7/10), the 4 misses all went to a
+  human, 0 silent errors [0-11], $0.0104 per claim (`20261230-091631_hard_scan_default`); golden unchanged: synthetic_wording 40/40, real POL-AS 7/7, adversarial
+  5/5, 0 silent errors, gate passes (`20261230-092139_*`). Clean dev and held-out were last run before this commit.
