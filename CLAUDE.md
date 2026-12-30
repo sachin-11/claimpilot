@@ -575,3 +575,7 @@ agent state, are typed by hand in `src/api/types.ts`). Details and layout: `fron
 - **Confirmed on one code version (commit 6a5ccac, 2026-12-30):** bad images 26/30 decisions [70-95] (scan 10/10, photo 9/10, fax 7/10), the 4 misses all went to a
   human, 0 silent errors [0-11], $0.0104 per claim (`20261230-091631_hard_scan_default`); golden unchanged: synthetic_wording 40/40, real POL-AS 7/7, adversarial
   5/5, 0 silent errors, gate passes (`20261230-092139_*`). Clean dev and held-out were last run before this commit.
+- **Automation vs risk** (`python -m eval.e2e.automation [--policy POL-AS] <results dirs> [--out ...]`, no LLM, reads only `scores.json`; output committed as
+  `eval/e2e/automation_report.md`): simulates settling some drafts without a reviewer (all, payments only, payments under a cap, digital only) and
+  reports automation rate, wrong settlements, rupees overpaid / withheld, and a pessimistic loss (upper 95% error rate x average payment), because
+  zero errors in a small test is not zero risk. The product itself still asks a human for every settlement.

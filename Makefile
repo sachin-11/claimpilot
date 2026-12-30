@@ -1,4 +1,4 @@
-.PHONY: e2e-up e2e-down e2e demo-data auditlangfuse-up langfuse-down mcp-smoke up down logs test lint fmt migrate seed ingest ingest-dry try-queries eval-candidates eval-review eval-rag eval-run eval-e2e revision shell
+.PHONY: e2e-up e2e-down e2e demo-data auditlangfuse-up langfuse-down mcp-smoke up down logs test lint fmt migrate seed ingest ingest-dry try-queries eval-candidates eval-review eval-rag eval-run eval-e2e automation revision shell
 
 up:
 	docker compose up -d --build
@@ -98,3 +98,7 @@ e2e-down:
 
 e2e:
 	cd frontend && npx playwright test
+
+# What if some drafts were settled without a reviewer? Usage: make automation ARGS="/eval/e2e/results/<run> ..."
+automation:
+	docker compose exec -T backend python -m eval.e2e.automation --policy POL-AS $(ARGS)

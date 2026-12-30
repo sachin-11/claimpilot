@@ -78,3 +78,66 @@ def test_co_pay_citation_must_state_the_percentage(section: str, text: str, stat
     }  # fmt: skip
     run = {"status": "awaiting_approval", "coverage": [check], "clause_texts": {"c1": text}}
     assert score_claim(case, run, load_yaml(RULE_MAP_PATH))["citation"]["status"] == status
+
+
+# ------------------------------------------------------------------------------ automation
+
+
+def _score(claim: str, expected: str, exp: float | None, got: str, pred: float | None, **kw):
+    amount_ok = None if exp is None else pred is not None and abs(pred - exp) <= 1
+    return {
+        "claim_id": claim,
+        "subtype": "x",
+        "ok_run": got != "error",
+        "expected_decision": expected,
+        "predicted_decision": got,
+        "payable_expected": exp,
+        "payable_pred": pred,
+        "decision_correct": expected == got,
+        "amount_ok": amount_ok,
+        **kw,
+    }
+
+
+def test_automation_counts_only_what_nobody_would_have_checked() -> None:
+    from eval.e2e.automation import RULES, money_error, simulate, unneeded_reviews
+
+    pay = "partial_approve"
+    scores = [
+        _score("ok", pay, 40000, pay, 40000.4),
+        _score("over", pay, 60000, pay, 70000),
+        _score("held", pay, 30000, "reject", 0.0),
+        _score("should_ask", "flag_for_review", 20000, pay, 20000),
+        _score("asked", pay, 50000, "flag_for_review", 90000),
+        _score("crashed", pay, 50000, "error", None),
+        _score("fax", pay, 45000, pay, 45000, scan_kind="fax"),
+    ]
+    assert [money_error(s) for s in scores[:4]] == [(0, 0), (10000, 0), (0, 30000), (20000, 0)]
+    everything, payments, _, small, digital = (simulate(scores, r) for r in RULES)
+    assert (everything["auto"], everything["wrong"]) == (5, ["over", "held", "should_ask"])
+    assert (everything["overpaid"], everything["withheld"]) == (30000, 30000)
+    assert payments["auto"] == 4 and payments["withheld"] == 0
+    assert small["auto"] == 3 and small["wrong"] == ["should_ask"]
+    assert digital["auto"] == 3
+    assert unneeded_reviews(scores) == ["asked"]
+
+
+def test_a_rejection_is_not_counted_as_a_free_claim() -> None:
+    from eval.e2e.automation import RULES, claims_needed, simulate
+
+    paid = [_score(str(i), "approve", 1000, "approve", 1000) for i in range(10)]
+    rejected = [_score(f"r{i}", "reject", 0, "reject", 0) for i in range(10)]
+    result = simulate(paid + rejected, RULES[0])
+    assert result["risk_per_claim"] == pytest.approx(result["error_upper"] * 1000)
+    assert claims_needed(0.05) == 73
+
+
+def test_no_error_seen_is_not_reported_as_no_risk() -> None:
+    from eval.e2e.automation import RULES, render, simulate
+
+    scores = [_score(str(i), "approve", 1000, "approve", 1000) for i in range(20)]
+    result = simulate(scores, RULES[0])
+    assert result["overpaid"] == 0 and 100 < result["risk_per_claim"] < 200
+    text = render({"a": scores, "b": scores})
+    assert "All runs pooled" in text and "20/20 (100%)" in text
+    assert "0/1" in render({"none": [_score("x", "approve", 1, "flag_for_review", 1)]})
