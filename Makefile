@@ -14,7 +14,7 @@ test:
 	docker compose run --rm backend pytest
 
 audit:
-	docker compose run --rm --no-deps backend pip-audit --skip-editable
+	docker compose run --rm --no-deps backend sh audit.sh
 
 lint:
 	docker compose run --rm --no-deps backend ruff check --config pyproject.toml . ../eval ../mcp_servers

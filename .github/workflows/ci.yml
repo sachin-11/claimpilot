@@ -112,4 +112,4 @@ jobs:
         run: pip install -e . pip-audit
       - name: pip-audit
         working-directory: backend
-        run: pip-audit --skip-editable
+        run: sh audit.sh

@@ -48,6 +48,7 @@ dependencies = [
   "langgraph==1.2.17",
   "langgraph-checkpoint-postgres==3.2.0",
   "psycopg[binary,pool]>=3.2",
+  "orjson>=3.11.5,<3.12",  # 3.12 and 3.13 have PYSEC-2026-4404 (heap overflow); see audit.sh
 ]
 
 [project.optional-dependencies]
