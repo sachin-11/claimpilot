@@ -16,8 +16,10 @@ class McpSettings(BaseSettings):
     # Caller identity in stdio mode, where there is no bearer token.
     mcp_caller_id: str = "stdio-user"
     notify_max_per_claim_per_hour: int = 5
-    # Longest clause text returned by policy_docs tools / resources.
-    max_clause_chars: int = 1500
+    # Longest clause text returned by policy_docs tools / resources. Must hold a whole chunk
+    # (CHUNK_MAX_TOKENS=800, longest real one 3,934 characters): at 1500 the end of 18 of the 53
+    # POL-AS chunks was cut off, including "Co-payment of 5%", so no agent could ever cite it.
+    max_clause_chars: int = 4500
 
 
 @lru_cache

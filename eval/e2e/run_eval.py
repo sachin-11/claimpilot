@@ -271,9 +271,15 @@ def write_results(
     write_report(folder)
 
 
-def check_gate(metrics: dict[str, Any]) -> list[str]:
-    spec = load_yaml(THRESHOLDS_PATH)
+def check_gate(metrics: dict[str, Any], spec: dict[str, Any] | None = None) -> list[str]:
+    """`metrics` = the whole metrics.json: "all" claims and the real "wording" slice."""
+    spec = load_yaml(THRESHOLDS_PATH) if spec is None else spec
     failures = []
+    for name, minimum in (spec.get("real_wording_thresholds") or {}).items():
+        value = metrics["wording"].get(name)
+        if value is None or value < minimum:
+            failures.append(f"real wording: {name} = {value} < {minimum}")
+    metrics = metrics["all"]
     for name, minimum in (spec.get("thresholds") or {}).items():
         value = metrics.get(name)
         if value is None or value < minimum:
@@ -424,9 +430,7 @@ async def amain(args: argparse.Namespace) -> int:
             from eval.e2e.report import load_result
 
             results.append(load_result(folder))
-            first_metrics = (
-                first_metrics or json.loads((folder / "metrics.json").read_text())["all"]
-            )
+            first_metrics = first_metrics or json.loads((folder / "metrics.json").read_text())
         if len(results) > 1:
             compare = RESULTS_DIR / f"{stamp}_compare"
             compare.mkdir(parents=True, exist_ok=True)

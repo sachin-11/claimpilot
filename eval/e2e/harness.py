@@ -327,7 +327,7 @@ class EvalEnv:
                         PolicyChunk.id.in_([UUID(c) for c in chunk_ids])
                     )
                 )
-                clause_texts = {str(i): text[:1400] for i, text in rows}
+                clause_texts = {str(i): text for i, text in rows}
 
         cost = sum(
             price_usd(model, tin, tout, self.pricing)

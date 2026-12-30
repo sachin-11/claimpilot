@@ -125,6 +125,14 @@ async def test_search_policy_returns_clauses_with_section_paths(session: AsyncSe
         assert err and "list_policies" in msg
 
 
+def test_default_clause_limit_holds_a_whole_chunk() -> None:
+    """The longest real chunk is 3,934 characters. At the old limit of 1,500 the clause "Co-payment
+    of 5%" (character 1,865 of its chunk) never reached the coverage agent."""
+    from mcp_servers.common.settings import McpSettings
+
+    assert McpSettings(_env_file=None).max_clause_chars >= 4000
+
+
 async def test_other_policy_tools_and_resources(session: AsyncSession) -> None:
     world = await make_world(session)
     server = create_policy_docs(deps_for(session, rag=FakeRag(world.chunk)))

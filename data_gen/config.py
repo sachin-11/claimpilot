@@ -10,6 +10,8 @@ from pydantic import BaseModel, Field
 
 PACKAGE_DIR = Path(__file__).parent
 DEFAULT_POLICY_RULES = PACKAGE_DIR / "policy_rules.yaml"
+# What the existing documents were planned with (frozen); golden answers use DEFAULT_POLICY_RULES.
+DOCUMENT_RULES = PACKAGE_DIR / "policy_rules_documents_v1.yaml"
 DEFAULT_TYPICAL_COSTS = PACKAGE_DIR / "typical_costs.yaml"
 
 
@@ -31,6 +33,13 @@ class PerDayLimit(BaseModel):
 class SubLimit(BaseModel):
     amount: int
     unit: Literal["per_eye", "per_admission"] = "per_admission"
+    percent_of_si: float | None = None
+
+    def limit(self, sum_insured: int) -> int:
+        """Per eye / admission: the lower of the amount and percent_of_si of the sum insured."""
+        if self.percent_of_si is None:
+            return self.amount
+        return min(self.amount, round(sum_insured * self.percent_of_si / 100))
 
 
 class MaternityRule(BaseModel):

@@ -175,7 +175,7 @@ def compute_payout(policy: Policy, facts: ClaimFacts) -> PayoutResult:
     # Sub-limit
     sub_limit = policy.sub_limits.get(facts.sub_limit_key) if facts.sub_limit_key else None
     if sub_limit is not None:
-        cap = sub_limit.amount * (facts.units if sub_limit.unit == "per_eye" else 1)
+        cap = sub_limit.limit(facts.sum_insured) * (facts.units if sub_limit.unit == "per_eye" else 1)
         if running > cap:
             deductions.append(
                 Deduction(

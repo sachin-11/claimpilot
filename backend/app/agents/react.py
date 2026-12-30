@@ -16,7 +16,7 @@ from app.agents.tools import ToolBox, ToolFailure
 
 logger = logging.getLogger(__name__)
 
-MAX_TOOL_TEXT = 6000
+MAX_TOOL_TEXT = 24000  # room for 5 whole policy clauses (see ClauseRefs.render)
 
 
 class ReactState(TypedDict):

@@ -1,6 +1,7 @@
 """policy_docs MCP server (read-only): policy wordings, clause search, grounded answers."""
 
 import json
+import logging
 from typing import Annotated, Any
 from uuid import UUID
 
@@ -15,6 +16,8 @@ from mcp_servers.common.deps import ServerDeps, default_deps
 from mcp_servers.common.errors import ToolError, policy_not_found
 from mcp_servers.common.instrument import instrumented
 from mcp_servers.common.runtime import run_cli
+
+logger = logging.getLogger(__name__)
 
 NAME = "policy_docs"
 
@@ -38,6 +41,15 @@ def _clip(text: str, limit: int) -> str:
 
 
 def _clause(chunk: RetrievedChunk, limit: int) -> dict[str, Any]:
+    if len(chunk.content) > limit:  # the reader cannot know that a rule was cut off: say so
+        logger.warning(
+            "clause_truncated",
+            extra={
+                "chunk_id": str(chunk.chunk_id),
+                "chars": len(chunk.content),
+                "limit": limit,
+            },
+        )
     score = chunk.rerank_score if chunk.rerank_score is not None else chunk.fused_score
     return {
         "chunk_id": str(chunk.chunk_id),

@@ -19,9 +19,10 @@ from typing import Annotated
 
 import typer
 
-from data_gen.config import load_policy_rules, load_typical_costs
+from data_gen.config import DOCUMENT_RULES, load_policy_rules, load_typical_costs
 from data_gen.models import PlannedClaim
 from data_gen.planner import plan_claims
+from data_gen.regrade import regrade
 
 logger = logging.getLogger("data_gen.export_truth")
 app = typer.Typer(add_completion=False, help="Export extraction ground truth for the intake eval.")
@@ -147,7 +148,7 @@ def main(
     out: Annotated[Path, typer.Option(help="Output root containing claims/ and golden/")] = Path("data"),
 ) -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    planned = plan_claims(count, seed, load_policy_rules(None), load_typical_costs(None), None)
+    planned = plan_claims(count, seed, load_policy_rules(DOCUMENT_RULES), load_typical_costs(None), None)
     scan_ids = {p.parent.name for p in (out / "claims").glob("*/*_scanned.png")}
     for p in planned:  # same flag the generator stored in expected.json
         p.golden.has_scanned_copy = p.spec.claim_id in scan_ids
@@ -159,6 +160,8 @@ def main(
         sys.stderr.write("Nothing written. Use the same --count/--seed/policy rules as generation.\n")
         raise typer.Exit(1)
 
+    rules, costs = load_policy_rules(), load_typical_costs()
+    planned = [regrade(p, rules, costs) for p in planned]
     records = [truth_record(p) for p in planned]
     target = out / "golden" / "extraction_truth.json"
     target.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")

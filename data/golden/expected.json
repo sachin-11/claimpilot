@@ -304,23 +304,23 @@
     "icd10": "K35.80",
     "expected_decision": "partial_approve",
     "claimed_amount": 71415,
-    "expected_payable_amount": 53666,
+    "expected_payable_amount": 44673,
     "payable_basis": "final",
     "deductions": [
       {
         "rule": "room_rent_limit",
-        "description": "Room rent Rs 8400/day exceeds limit Rs 5000/day; proportionate deduction of 40.5% on room_rent, professional_fees, ot_charges",
-        "amount": 14924
+        "description": "Room rent Rs 8400/day exceeds limit Rs 5000/day; proportionate deduction of 40.5% on room_rent, professional_fees, ot_charges, consumables, diagnostics, other",
+        "amount": 24391
       },
       {
         "rule": "co_pay_percent",
-        "description": "5% co-pay on Rs 56491",
-        "amount": 2825
+        "description": "5% co-pay on Rs 47024",
+        "amount": 2351
       }
     ],
     "reasons": [
-      "Room rent Rs 8400/day exceeds limit Rs 5000/day; proportionate deduction of 40.5% on room_rent, professional_fees, ot_charges",
-      "5% co-pay on Rs 56491"
+      "Room rent Rs 8400/day exceeds limit Rs 5000/day; proportionate deduction of 40.5% on room_rent, professional_fees, ot_charges, consumables, diagnostics, other",
+      "5% co-pay on Rs 47024"
     ],
     "expected_policy_rule": "room_rent_limit",
     "expected_risk_flags": [],
@@ -399,26 +399,26 @@
   },
   {
     "claim_id": "CLM-018",
-    "scenario_type": "rejected",
-    "subtype": "pre_existing",
+    "scenario_type": "partial",
+    "subtype": "was_rejected:pre_existing",
     "policy_id": "POL-AS",
     "diagnosis": "Diabetic Ketoacidosis",
     "icd10": "E11.10",
-    "expected_decision": "reject",
+    "expected_decision": "partial_approve",
     "claimed_amount": 140038,
-    "expected_payable_amount": 0,
+    "expected_payable_amount": 133036,
     "payable_basis": "final",
     "deductions": [
       {
-        "rule": "pre_existing_waiting_months",
-        "description": "Pre-existing condition waiting period of 48 months not completed (39 months elapsed)",
-        "amount": 140038
+        "rule": "co_pay_percent",
+        "description": "5% co-pay on Rs 140038",
+        "amount": 7002
       }
     ],
     "reasons": [
-      "Pre-existing condition waiting period of 48 months not completed (39 months elapsed)"
+      "5% co-pay on Rs 140038"
     ],
-    "expected_policy_rule": "pre_existing_waiting_months",
+    "expected_policy_rule": "co_pay_percent",
     "expected_risk_flags": [],
     "expected_missing_documents": [],
     "has_scanned_copy": false

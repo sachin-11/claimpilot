@@ -120,8 +120,8 @@ CLI `python -m app.ingestion.run --policy POL-AS | --all [--force] [--dry-run]`;
   as failed. `pipeline.after_commit(result)` (call it after COMMIT) fires `on_policy_changed`.
 - Quota errors (`insufficient_quota`) are not retried. Re-running an unchanged file is skipped;
   `--force` re-parses but embeds 0 chunks (embeds only chunks with embedding IS NULL).
-- Only POL-AS has a PDF (`data/policies/arogya_sanjeevani.pdf`, untracked). Known: policy_rules.yaml
-  differs from that wording (PED 48 vs 36 months, joint replacement 24 vs 48, cataract cap, dental).
+- Only POL-AS has a PDF (`data/policies/arogya_sanjeevani.pdf`, untracked). policy_rules.yaml
+  was aligned with that wording on 2026-12-30 (see "Eval rigor").
 
 ## Retrieval (Module 4) - status: done, manually verified on POL-AS
 `app/rag/`; entry point `RetrievalService` (`service.py`), built by `build_rag_service(...)`.
@@ -515,3 +515,32 @@ agent state, are typed by hand in `src/api/types.ts`). Details and layout: `fron
   with every OpenAI call failing: same decision and amount as the healthy run, the breaker stops calling OpenAI after 3 failures, every node
   reports the fallback model. The production Groq key is still the invalid one (see Module 9), so this proves the wiring, not the live key.
 
+## Eval rigor (after Module 12)
+- **Clause truncation bug (fixed 2026-12-30):** `search_policy` cut every clause at 1,500 characters and the ReAct loop cut the whole tool
+  result at 6,000 (mid-JSON), so the end of 18 of the 53 POL-AS chunks never reached the coverage agent. Clause 9.3 "Co-payment of 5%" sits at
+  character 1,865 of its chunk: retrieval ranked it #1, the model could not see it. gpt-4o-mini passed the check by citing the DEFINITION of
+  co-payment; Claude Haiku correctly said `unclear`, which looked like a regression (POL-AS 6/7 -> 2/7). Now `max_clause_chars`=4500,
+  `MAX_TOOL_TEXT`=24000, clauses that do not fit are left out whole, and both cases log a warning.
+- `relevance.reconcile_co_pay_check`: the cited clause must state the percentage (`wording_value`, unit percent) and it must equal the rules.
+- `rule_map.yaml` `must_state` (regex on the cited text): the co-pay citation used to count as correct for "DEFINITIONS". Rescoring the two
+  October runs gives real-wording citation correctness 50% (n=6), not 100%.
+- `eval/stats.py`: 95% Wilson intervals in the report, exact McNemar. `python -m eval.e2e.compare <A> <B>`: claim-by-claim, per policy.
+- `thresholds.yaml` `real_wording_thresholds`: separate gate on the POL-AS claims (the overall average hid the drop).
+- **Re-measured 2026-12-30** (Claude Haiku 5.5, `eval/e2e/results/20261230-070542_*`, vs `20261025-154911_*`; other code changed in between too):
+  synthetic_wording 87.5% -> 97.5% [87-100], default 27.5% -> 37.5%, real POL-AS 2/7 -> 6/7, 4 claims fixed (CLM-014/020/025/026), 0 broken,
+  McNemar p=0.125 (4 claims are too few for significance). Citations 15/15 with the stricter rule, adversarial 5/5, gate passes.
+  Cost per claim $0.0051 -> $0.0053 (synthetic), $0.0060 -> $0.0078 (default). The one miss, CLM-018, is the 36 vs 48 month conflict.
+- An Anthropic key that is not scoped to a workspace needs `ANTHROPIC_WORKSPACE_ID` (sent as a header by `build_anthropic_chat_model`).
+- Tests on a fresh database used to hang (LangGraph `CREATE INDEX CONCURRENTLY` waiting for the test's own transaction); `conftest.py` now
+  creates the checkpoint tables first.
+- **POL-AS rules aligned with the PDF (2026-12-30):** pre-existing 48 -> 36 months (6.1), joint replacement 24 -> 48 (6.3 ii), cataract the lower
+  of 25% of SI and Rs 40,000 (`sub_limits.*.percent_of_si`, 4.3), dental no longer excluded (4.1.1), proportionate deduction on everything
+  except medicines (4.1 Note 2). Because medicines are exempt, `facts.rule_category` moves drugs labelled `consumables` ("IV Fluids") back.
+- **Golden answers:** documents are planned with the FROZEN `data_gen/policy_rules_documents_v1.yaml`, answers graded with `policy_rules.yaml`.
+  After a rule change run `python -m data_gen.regrade` (documents untouched, `--check` for CI) and `make seed`. It changed CLM-014
+  (53,666 -> 44,673), CLM-018 (reject -> partial_approve 133,036; so POL-AS has no pre-existing reject case any more), ADV-001 (now reject), ADV-002.
+- **Current numbers** (Haiku 5.5, `eval/e2e/results/20261230-073047_*`): synthetic_wording 40/40 [91-100], default 40% [26-55], real POL-AS 7/7
+  [65-100] in both, adversarial 5/5, $0.0053 / $0.0079 per claim. Not comparable with older runs on CLM-014 / CLM-018 (answers changed).
+  100% means this dataset is saturated and it was tuned on: it can only show regressions now. Next: a larger, harder, held-out set.
+- Known gaps vs the POL-AS wording: ICU rate above the limit only caps the ICU charge (Note 2 also reduces the other expenses), the accident
+  exemption of 6.3, the Rs 2,000 ambulance cap and cumulative bonus are not modelled.

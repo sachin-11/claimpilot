@@ -2879,8 +2879,8 @@
   },
   {
     "claim_id": "CLM-018",
-    "scenario": "rejected",
-    "subtype": "pre_existing",
+    "scenario": "partial",
+    "subtype": "was_rejected:pre_existing",
     "has_scanned_copy": false,
     "expected_missing_documents": [],
     "expected_consistency_issues": [],

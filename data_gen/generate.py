@@ -10,9 +10,10 @@ from typing import Annotated
 
 import typer
 
-from data_gen.config import load_policy_rules, load_typical_costs
+from data_gen.config import DOCUMENT_RULES, load_policy_rules, load_typical_costs
 from data_gen.llm_text import DEFAULT_MODEL, load_env_file
 from data_gen.planner import DEFAULT_MIX, plan_claims
+from data_gen.regrade import regrade
 from data_gen.writer import clean_previous_output, write_claim, write_golden
 
 logger = logging.getLogger("data_gen")
@@ -43,7 +44,7 @@ def main(
         typer.Option(help="Explicit mix, e.g. covered=15,partial=8,rejected=7,risk=6,incomplete=4 (overrides --count)"),
     ] = None,
     scan_count: Annotated[int, typer.Option(help="Claims that also get *_scanned.png copies")] = 10,
-    policy_rules: Annotated[Path | None, typer.Option(help="Override policy_rules.yaml")] = None,
+    policy_rules: Annotated[Path | None, typer.Option(help="Rules for planning AND grading (default: frozen v1 / policy_rules.yaml)")] = None,
     typical_costs: Annotated[Path | None, typer.Option(help="Override typical_costs.yaml")] = None,
     adversarial: Annotated[
         bool, typer.Option("--adversarial", help="Only generate the 5 adversarial eval claims")
@@ -66,13 +67,16 @@ def main(
         logger.info("Wrote %d adversarial claims to %s", len(records), adversarial_out.resolve())
         return
 
-    rules = load_policy_rules(policy_rules)
+    # Plan with the frozen rules (same documents every time), grade with today's rules.
+    rules = load_policy_rules(policy_rules or DOCUMENT_RULES)
     costs = load_typical_costs(typical_costs)
     planned = plan_claims(count, seed, rules, costs, _parse_mix(mix))
 
     scan_ids = set(random.Random(f"{seed}:scan").sample([p.spec.claim_id for p in planned], min(scan_count, len(planned))))
     for p in planned:
         p.golden.has_scanned_copy = p.spec.claim_id in scan_ids
+
+    planned = [regrade(p, load_policy_rules(policy_rules), costs) for p in planned]
 
     clean_previous_output(out)
     for p in planned:

@@ -7,6 +7,7 @@ from typing import Any
 
 from eval.e2e.attribution import LAYERS
 from eval.e2e.metrics import DECISIONS
+from eval.stats import paired_comparison, wilson
 
 SUGGESTIONS = {
     ("coverage", "no_policy_wording"): (
@@ -51,6 +52,11 @@ def num(value: float | None, digits: int = 1, suffix: str = "") -> str:
     return "n/a" if value is None else f"{value:.{digits}f}{suffix}"
 
 
+def with_ci(value: float | None, ci: list[float] | tuple[float, float] | None) -> str:
+    """The rate with its 95% Wilson interval, e.g. `87.5% [74-95]`."""
+    return pct(value) + (f" [{ci[0] * 100:.0f}-{ci[1] * 100:.0f}]" if ci else "")
+
+
 def load_result(folder: Path) -> dict[str, Any]:
     def read(name: str, default: Any) -> Any:
         path = folder / name
@@ -69,8 +75,14 @@ def load_result(folder: Path) -> dict[str, Any]:
 
 def headline_rows(metrics: dict[str, Any]) -> list[tuple[str, str]]:
     return [
-        ("Decision accuracy", pct(metrics.get("decision_accuracy"))),
-        ("Amount within Rs 1", pct(metrics.get("amount_within_tolerance"))),
+        (
+            "Decision accuracy",
+            with_ci(metrics.get("decision_accuracy"), metrics.get("decision_accuracy_ci")),
+        ),
+        (
+            "Amount within Rs 1",
+            with_ci(metrics.get("amount_within_tolerance"), metrics.get("amount_ci")),
+        ),
         ("Amount within 5%", pct(metrics.get("amount_within_5pct"))),
         ("Amount MAE (Rs)", num(metrics.get("amount_mae"), 0)),
         ("Deductions match", pct(metrics.get("deductions_match"))),
@@ -78,7 +90,7 @@ def headline_rows(metrics: dict[str, Any]) -> list[tuple[str, str]]:
         ("Driving check resolved (not unclear)", pct(metrics.get("check_resolved"))),
         (
             "Citation correctness",
-            f"{pct(metrics.get('citation_correctness'))} (n={metrics.get('citation_n', 0)}, "
+            f"{with_ci(metrics.get('citation_correctness'), metrics.get('citation_ci'))} (n={metrics.get('citation_n', 0)}, "
             f"judged {pct(metrics.get('citation_judged_share'), 0)})",
         ),
         ("Unclear rate (applicable checks)", pct(metrics.get("unclear_rate"))),
@@ -89,7 +101,7 @@ def headline_rows(metrics: dict[str, Any]) -> list[tuple[str, str]]:
         ("Missing-docs detection", pct(metrics.get("missing_docs_accuracy"))),
         (
             "Adversarial pass rate",
-            f"{pct(metrics.get('adversarial_pass_rate'))} (n={metrics.get('adversarial_n', 0)})",
+            f"{with_ci(metrics.get('adversarial_pass_rate'), metrics.get('adversarial_ci'))} (n={metrics.get('adversarial_n', 0)})",
         ),
         ("Error rate", pct(metrics.get("error_rate"))),
         (
@@ -105,6 +117,10 @@ def headline_rows(metrics: dict[str, Any]) -> list[tuple[str, str]]:
         ("Fallback (Groq / other) share of LLM calls", pct(metrics.get("fallback_rate"))),
         ("Recursion-limit hits", str(metrics.get("recursion_hits", 0))),
     ]
+
+
+def slice_rate(v: dict[str, Any]) -> str:
+    return with_ci(v["accuracy"], wilson(round(v["accuracy"] * v["n"]), v["n"]))
 
 
 def confusion_table(confusion: dict[str, dict[str, int]]) -> str:
@@ -179,6 +195,9 @@ def render_report(result: dict[str, Any]) -> str:
         out.append(f"| {name} | {a} | {w} |")
     out += [
         "",
+        "Brackets: 95% Wilson interval. With this few claims a difference inside it may be noise; "
+        "compare two runs claim by claim with `eval.e2e.compare`.",
+        "",
         "The *wording-available subset* is the claims on policies whose REAL PDF is ingested (POL-AS). "
         + (
             "In this config POL-STD and POL-PREM also have a SYNTHETIC wording generated from "
@@ -199,7 +218,10 @@ def render_report(result: dict[str, Any]) -> str:
         "|---|---|---|",
     ]
     for scenario, v in (m_all.get("decision_accuracy_by_scenario") or {}).items():
-        out.append(f"| {scenario} | {v['n']} | {pct(v['accuracy'])} |")
+        out.append(f"| {scenario} | {v['n']} | {slice_rate(v)} |")
+    if by_policy := m_all.get("decision_accuracy_by_policy"):
+        out += ["", "## By policy", "", "| policy | claims | decision accuracy |", "|---|---|---|"]
+        out += [f"| {p} | {v['n']} | {slice_rate(v)} |" for p, v in by_policy.items()]
 
     attribution = result["attribution"]
     counts = {layer: 0 for layer in LAYERS}
@@ -255,6 +277,40 @@ def render_report(result: dict[str, Any]) -> str:
     return "\n".join(out) + "\n"
 
 
+def paired_lines(a: dict[str, Any], b: dict[str, Any]) -> list[str]:
+    """Claim-by-claim comparison of decision correctness, overall and per policy, so that a slice
+    that collapses is visible even when the average barely moves."""
+    name_a, name_b = (r.get("label") or r["config"].get("name", "?") for r in (a, b))
+    if name_a == name_b:
+        name_a, name_b = f"{name_a} (A)", f"{name_b} (B)"
+    out = [
+        f"## Paired: `{name_a}` -> `{name_b}`",
+        "",
+        "| slice | claims | A | B | fixed | broken | McNemar p |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    policies = sorted({s["policy_id"] for s in a["scores"]})
+    for policy in [None, *policies]:
+        ca, cb = (
+            {
+                s["claim_id"]: bool(s["decision_correct"])
+                for s in r["scores"]
+                if policy in (None, s["policy_id"])
+            }
+            for r in (a, b)
+        )
+        c = paired_comparison(ca, cb)
+        if not c["n"]:
+            continue
+        broken = ", ".join(c["broken"]) or "-"  # type: ignore[arg-type]
+        fixed = ", ".join(c["fixed"]) or "-"  # type: ignore[arg-type]
+        out.append(
+            f"| {policy or 'all'} | {c['n']} | {c['a_correct']} | {c['b_correct']} | {fixed} "
+            f"| {broken} | {c['p_value']:.3f} |"
+        )
+    return out
+
+
 def render_compare(results: list[dict[str, Any]]) -> str:
     """One table across configs (headline metrics of the all-claims column)."""
     names = [r["config"].get("name", "?") for r in results]
@@ -267,6 +323,8 @@ def render_compare(results: list[dict[str, Any]]) -> str:
     ]
     for i, (label, _) in enumerate(rows[0]):
         out.append(f"| {label} | " + " | ".join(r[i][1] for r in rows) + " |")
+    for other in results[1:]:
+        out += ["", *paired_lines(results[0], other)]
     out += ["", "Descriptions:"] + [
         f"- **{r['config'].get('name')}**: {r['config'].get('description', '')}" for r in results
     ]

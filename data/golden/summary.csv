@@ -12,11 +12,11 @@ CLM-010,risk,date_mismatch,POL-STD,Community Acquired Pneumonia,J18.9,83111,8311
 CLM-011,partial,room_rent,POL-STD,Cholelithiasis (Gallstones) with Cholecystitis,K80.20,95353,76333,partial_approve,room_rent_limit,,,True
 CLM-012,rejected,exclusion:obesity_treatment,POL-PREM,Morbid Obesity,E66.01,316424,0,reject,exclusions.obesity_treatment,,,False
 CLM-013,rejected,initial_waiting,POL-PREM,Senile Cataract,H25.9,51851,0,reject,initial_waiting_days,,,False
-CLM-014,partial,room_rent,POL-AS,Acute Appendicitis,K35.80,71415,53666,partial_approve,room_rent_limit,,,False
+CLM-014,partial,room_rent,POL-AS,Acute Appendicitis,K35.80,71415,44673,partial_approve,room_rent_limit,,,False
 CLM-015,covered,base,POL-PREM,Inguinal Hernia,K40.90,64127,64127,approve,base_coverage,,,False
 CLM-016,risk,discharge_before_admission,POL-STD,Dengue Fever with Thrombocytopenia,A90,122797,122797,flag_for_review,risk.discharge_before_admission,discharge_before_admission,,False
 CLM-017,risk,high_bill,POL-STD,Fracture Shaft of Tibia (road traffic accident),S82.201A,524620,500000,flag_for_review,risk.bill_exceeds_typical_range,bill_exceeds_typical_range,,False
-CLM-018,rejected,pre_existing,POL-AS,Diabetic Ketoacidosis,E11.10,140038,0,reject,pre_existing_waiting_months,,,False
+CLM-018,partial,was_rejected:pre_existing,POL-AS,Diabetic Ketoacidosis,E11.10,140038,133036,partial_approve,co_pay_percent,,,False
 CLM-019,covered,base,POL-PREM,Cholelithiasis (Gallstones) with Cholecystitis,K80.20,114905,114905,approve,base_coverage,,,False
 CLM-020,partial,copay,POL-AS,Dengue Fever with Thrombocytopenia,A90,97275,92411,partial_approve,co_pay_percent,,,False
 CLM-021,partial,sub_limit,POL-PREM,Senile Cataract,H25.9,67535,60000,partial_approve,sub_limits.cataract,,,False

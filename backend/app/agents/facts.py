@@ -40,6 +40,11 @@ _EXCLUSION_WORDS: dict[str, re.Pattern[str]] = {
     ),
 }
 _MEDICAL_OFFICER = re.compile(r"\b(medical officer|rmo)\b", re.IGNORECASE)
+# Medicines are exempt from the proportionate deduction of POL-AS, so a drug labelled `consumables`
+# would be cut by mistake ("IV Fluids (NS / RL) 500 ml" was).
+_MEDICINE = re.compile(
+    r"\b(injection|tablets?|capsules?|syrup|iv fluids?|intravenous fluids?)\b", re.IGNORECASE
+)
 _BILATERAL = re.compile(r"bilateral|both eyes|\bBE\b", re.IGNORECASE)
 
 
@@ -67,13 +72,16 @@ def is_ped_related(conditions: list[str], diagnosis: Diagnosis | None) -> bool:
 
 def rule_category(item: dict[str, Any]) -> str:
     """Rule category of a bill line. The extraction label is corrected both ways: a "surgeon" item
-    that is no professional fee is `other`, and a medical-officer charge labelled `other` is one."""
+    that is no professional fee is `other`, and a medical-officer charge labelled `other` is one;
+    a drug labelled `consumables` or `other` is a medicine."""
     category = CATEGORY_MAP.get(str(item.get("category")), "other")
     description = str(item.get("description") or "")
     if category == "professional_fees" and not _PROFESSIONAL.search(description):
         return "other"
     if category == "other" and _MEDICAL_OFFICER.search(description):
         return "professional_fees"
+    if category in ("consumables", "other") and _MEDICINE.search(description):
+        return "medicines"
     return category
 
 

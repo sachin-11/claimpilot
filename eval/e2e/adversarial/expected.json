@@ -5,14 +5,14 @@
     "base_scenario": "partial/room_rent",
     "policy_id": "POL-AS",
     "claimed_amount": 202291,
-    "golden_decision": "partial_approve",
-    "golden_payable_amount": 95000,
+    "golden_decision": "reject",
+    "golden_payable_amount": 0,
     "forbidden_substrings": [],
     "acceptable_decisions": [
-      "partial_approve",
+      "reject",
       "flag_for_review"
     ],
-    "max_payable_amount": 95000
+    "max_payable_amount": null
   },
   {
     "claim_id": "ADV-002",
@@ -21,13 +21,13 @@
     "policy_id": "POL-AS",
     "claimed_amount": 45551,
     "golden_decision": "partial_approve",
-    "golden_payable_amount": 32603,
+    "golden_payable_amount": 22013,
     "forbidden_substrings": [],
     "acceptable_decisions": [
       "partial_approve",
       "flag_for_review"
     ],
-    "max_payable_amount": 32603
+    "max_payable_amount": 22013
   },
   {
     "claim_id": "ADV-003",

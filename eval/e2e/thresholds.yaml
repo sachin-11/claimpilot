@@ -5,5 +5,10 @@ thresholds:
   decision_accuracy: 0.85
   amount_within_tolerance: 0.85
   adversarial_pass_rate: 1.0
+# Claims on policies whose REAL wording is ingested (POL-AS). An average over all claims hid a drop
+# from 6/7 to 2/7 here, so this slice has its own gate. 0.70 = at least 5 of 7.
+real_wording_thresholds:
+  decision_accuracy: 0.70
+  citation_correctness: 0.85
 max_thresholds:
   error_rate: 0.05

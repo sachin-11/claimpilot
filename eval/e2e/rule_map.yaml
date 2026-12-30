@@ -2,7 +2,8 @@
 # the sections of the Arogya Sanjeevani wording (POL-AS) a correct citation lies in.
 # `sections` are case-insensitive substrings of the cited section_path. When none matches but a
 # clause IS cited, an LLM judge (EVAL_JUDGE_MODEL, temperature 0) decides, and the result is marked
-# "judged". Rules without a check (approve / risk / documents) are not scored for rule match.
+# "judged". `must_state` (optional regex): at least one cited clause text must match, else the
+# citation is wrong whatever its section. Rules without a check (approve / risk / documents) are not scored for rule match.
 wording_policies: [POL-AS]   # policies whose wording is ingested: only these can be scored for citations
 synthetic_policies: [POL-STD, POL-PREM]   # wordings generated from policy_rules.yaml (config synthetic_wording)
 rules:
@@ -12,7 +13,10 @@ rules:
     describes: the proportionate deduction when the room rent is above the policy's daily limit
   co_pay_percent:
     check: co_pay
-    sections: ["COVERAGE", "Co-pay", "Copay", "DEFINITIONS"]
+    sections: ["COVERAGE", "Co-pay", "Copay", "CLAIM PROCEDURE"]   # POL-AS: clause 9.3
+    # The cited text itself must state a percentage: "DEFINITIONS" (3.11) used to count as correct
+    # although it only says "a specified percentage".
+    must_state: 'co-?\s?pay\w*[^.]{0,60}\d+(\.\d+)?\s*%|\d+(\.\d+)?\s*%[^.]{0,60}co-?\s?pay'
     describes: the co-payment the insured bears on every admissible claim
   sub_limits:
     check: sub_limit

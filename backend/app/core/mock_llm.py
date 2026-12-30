@@ -370,8 +370,13 @@ def _number(raw: str) -> int | None:
 
 
 def waiting_period(check: str, content: str, diagnosis_key: str | None) -> tuple[int, str] | None:
-    """The waiting period a clause states: (value, unit), or None when it states none."""
+    """The waiting period (or co-pay percentage) a clause states: (value, unit), else None."""
     text = content.replace("\n", " ")
+    if check == "co_pay":
+        match = re.search(r"co-?\s?payment of (\d+)\s*%", text, re.I) or re.search(
+            r"(\d+)\s*%[^.]*co-?\s?pay", text, re.I
+        )
+        return (int(match.group(1)), "percent") if match else None
     if check == "initial_waiting":
         match = re.search(r"first\s+(\w+)\s+days", text, re.I) or re.search(r"(\d+)\s*days", text)
         value = _number(match.group(1)) if match else None

@@ -102,10 +102,14 @@ def clauses(policy: dict[str, Any]) -> list[tuple[str, list[tuple[str, str]]]]:
         )
     for key, sub in (policy.get("sub_limits") or {}).items():
         unit = "per eye" if sub["unit"] == "per_eye" else "per admission"
+        share = sub.get("percent_of_si")
+        limit = _rs(sub["amount"]) + (
+            f" or {share:g}% of the sum insured, whichever is lower," if share else ""
+        )
         cover.append(
             (
                 f"4.{len(cover) + 1}. Sub-limit for {_words(key).title()}",
-                f"The maximum payable for {_words(key)} is {_rs(sub['amount'])} {unit}.",
+                f"The maximum payable for {_words(key)} is {limit} {unit}.",
             )
         )
     if policy["maternity"]["covered"]:

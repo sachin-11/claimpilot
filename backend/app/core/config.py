@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr | None = None
     groq_api_key: SecretStr | None = None
     anthropic_api_key: SecretStr | None = None
+    # Only for a key that is not scoped to a workspace: Anthropic then needs the workspace per call.
+    anthropic_workspace_id: str = ""
 
     # Observability (Module 10). Tracing is optional: without both keys the app runs untraced.
     langfuse_public_key: SecretStr | None = None

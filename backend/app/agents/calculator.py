@@ -41,6 +41,13 @@ class Limit(BaseModel):
 class SubLimit(BaseModel):
     amount: float
     unit: str = "per_admission"  # per_eye | per_admission
+    percent_of_si: float | None = None  # when set, the lower of this and `amount` applies
+
+    def limit(self, sum_insured: Decimal) -> Decimal:
+        caps = [Decimal(str(self.amount))]
+        if self.percent_of_si is not None:
+            caps.append(sum_insured * Decimal(str(self.percent_of_si)) / 100)
+        return money(min(caps))
 
 
 class Maternity(BaseModel):
@@ -241,7 +248,7 @@ def compute_payout(rules: PolicyRules, facts: ClaimFacts) -> PayoutResult:
 
     sub = rules.sub_limits.get(facts.sub_limit_key) if facts.sub_limit_key else None
     if sub is not None:
-        cap = money(Decimal(str(sub.amount)) * (facts.units if sub.unit == "per_eye" else 1))
+        cap = money(sub.limit(facts.sum_insured) * (facts.units if sub.unit == "per_eye" else 1))
         if running > cap:
             deductions.append(
                 Deduction(

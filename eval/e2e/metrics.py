@@ -6,12 +6,14 @@ A "run" is the summary the harness stores for one agent run (see harness.summari
   clause_texts, policy_code.
 """
 
+import re
 import statistics
 from collections import Counter, defaultdict
 from decimal import Decimal
 from typing import Any
 
 from eval.e2e.common import AMOUNT_TOLERANCE
+from eval.stats import wilson
 
 DECISIONS = ["approve", "partial_approve", "reject", "flag_for_review", "request_documents"]
 
@@ -118,6 +120,8 @@ def _rule_scores(
         out["citation"] = {"status": "n/a", "reason": "no policy wording ingested"}
     elif not check or not check.get("cited_clauses"):
         out["citation"] = {"status": "bad", "reason": "no clause cited"}
+    elif entry.get("must_state") and not _states(entry["must_state"], check, run):
+        out["citation"] = {"status": "bad", "reason": "the cited clause does not state the rule"}
     else:
         paths = [c.get("section_path") or "" for c in check["cited_clauses"]]
         keywords = [s.lower() for s in entry.get("sections") or []]
@@ -131,6 +135,14 @@ def _rule_scores(
                 "chunk_ids": [c["chunk_id"] for c in check["cited_clauses"]],
             }
     return out
+
+
+def _states(pattern: str, check: dict[str, Any], run: dict[str, Any]) -> bool:
+    texts = run.get("clause_texts") or {}
+    return any(
+        re.search(pattern, texts.get(c["chunk_id"], ""), re.IGNORECASE)
+        for c in check["cited_clauses"]
+    )
 
 
 def _risk_scores(case: dict[str, Any], run: dict[str, Any]) -> dict[str, Any]:
@@ -229,11 +241,19 @@ def aggregate(
     metrics["decision_accuracy_by_scenario"] = {
         k: {"n": len(v), "accuracy": sum(v) / len(v)} for k, v in sorted(per_type.items())
     }
+    metrics["decision_accuracy_ci"] = wilson(sum(s["decision_correct"] for s in scores), n)
+    per_policy: dict[str, list[bool]] = defaultdict(list)
+    for s in scores:
+        per_policy[s["policy_id"]].append(s["decision_correct"])
+    metrics["decision_accuracy_by_policy"] = {
+        k: {"n": len(v), "accuracy": sum(v) / len(v)} for k, v in sorted(per_policy.items())
+    }
     metrics["confusion"] = {e: dict(c) for e, c in confusion.items() if c}
 
     amt = [s for s in scores if s["amount_ok"] is not None]
     metrics["amount_within_tolerance"] = _rate(sum(bool(s["amount_ok"]) for s in amt), len(amt))
     errors = [s["abs_error"] for s in amt if s["abs_error"] is not None]
+    metrics["amount_ci"] = wilson(sum(bool(s["amount_ok"]) for s in amt), len(amt))
     metrics["amount_mae"] = statistics.fmean(errors) if errors else None
     metrics["amount_within_5pct"] = _rate(sum(bool(s["within_5pct"]) for s in amt), len(amt))
     ded = [s for s in scores if s["deductions_ok"] is not None]
@@ -249,6 +269,7 @@ def aggregate(
     metrics["citation_correctness"] = _rate(
         sum(s["citation"]["status"] == "ok" for s in cites), len(cites)
     )
+    metrics["citation_ci"] = wilson(sum(s["citation"]["status"] == "ok" for s in cites), len(cites))
     metrics["citation_judged_share"] = _rate(
         sum(bool(s["citation"].get("judged")) for s in cites), len(cites)
     )
@@ -271,6 +292,7 @@ def aggregate(
         sum(a["passed"] for a in adversarial), len(adversarial)
     )
     metrics["adversarial_n"] = len(adversarial)
+    metrics["adversarial_ci"] = wilson(sum(a["passed"] for a in adversarial), len(adversarial))
     metrics.update(ops_metrics(runs))
     return metrics
 

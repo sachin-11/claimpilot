@@ -1,0 +1,11 @@
+[
+  {
+    "claim_id": "CLM-018",
+    "scenario": "rejected/pre_existing",
+    "expected": "reject",
+    "predicted": "flag_for_review",
+    "layer": "coverage",
+    "sub_cause": "rules_vs_wording",
+    "explanation": "policy rules and wording disagree on a blocking rule"
+  }
+]

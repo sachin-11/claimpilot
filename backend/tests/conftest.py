@@ -7,6 +7,7 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
+from langgraph.checkpoint.postgres import PostgresSaver
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
@@ -96,6 +97,13 @@ def test_database_url() -> str:
     admin, test, _ = database_urls()
     asyncio.run(recreate_database(admin, make_url(test).database, drop_first=False))
     command.upgrade(alembic_config(test), "head")
+    # Create the LangGraph checkpoint tables now, while no test holds a transaction: setup() runs
+    # CREATE INDEX CONCURRENTLY, which waits for every open transaction, so on a fresh database a
+    # test using the `session` fixture would wait for itself forever.
+    with PostgresSaver.from_conn_string(
+        test.replace("postgresql+asyncpg://", "postgresql://")
+    ) as saver:
+        saver.setup()
     return test
 
 

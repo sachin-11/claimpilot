@@ -22,10 +22,11 @@ from app.agents.events import forward_events
 from app.agents.facts import build_facts
 from app.agents.llm import ask_structured
 from app.agents.prompts import load_prompt
-from app.agents.react import ToolRecord, run_react
+from app.agents.react import MAX_TOOL_TEXT, ToolRecord, run_react
 from app.agents.relevance import (
     RelevantCheck,
     reconcile_amount_checks,
+    reconcile_co_pay_check,
     reconcile_waiting_checks,
     relevant_checks,
 )
@@ -60,15 +61,23 @@ class ClauseRefs:
         self.by_ref: dict[str, str] = {}
 
     def render(self, tool: str, result: Any) -> str:
-        """Tool result as text for the model: clauses carry `ref` instead of `chunk_id`."""
+        """Tool result as text for the model: clauses carry `ref` instead of `chunk_id`. Clauses
+        that do not fit are left out whole (worst ranked first), never cut in the middle."""
         if tool != "search_policy" or not isinstance(result, list):
             return json.dumps(result, default=str)
-        shown = []
+        shown: list[dict[str, Any]] = []
         for clause in result:
             chunk_id = str(clause.get("chunk_id"))
-            ref = self.by_chunk.setdefault(chunk_id, f"C{len(self.by_chunk) + 1}")
+            ref = self.by_chunk.get(chunk_id, f"C{len(self.by_chunk) + 1}")
+            entry = {"ref": ref, **{k: v for k, v in clause.items() if k != "chunk_id"}}
+            if shown and len(json.dumps([*shown, entry], default=str)) > MAX_TOOL_TEXT:
+                logger.warning(
+                    "clauses_left_out", extra={"shown": len(shown), "returned": len(result)}
+                )
+                break
+            self.by_chunk[chunk_id] = ref
             self.by_ref[ref] = chunk_id
-            shown.append({"ref": ref, **{k: v for k, v in clause.items() if k != "chunk_id"}})
+            shown.append(entry)
         return json.dumps(shown, default=str)
 
     def resolve(self, token: str) -> str:
@@ -100,10 +109,11 @@ class CoverageCheckLLM(BaseModel):
     )
     wording_value: float | None = Field(
         default=None,
-        description="waiting checks only: the waiting period the clause states, e.g. 24",
+        description="waiting checks: the waiting period the clause states, e.g. 24; "
+        "co_pay: the percentage the clause states, e.g. 5; null for other checks",
     )
     wording_unit: str | None = Field(
-        default=None, description="waiting checks only: days | months | years"
+        default=None, description="waiting checks: days | months | years; co_pay: percent"
     )
 
     @model_validator(mode="after")
@@ -303,17 +313,13 @@ def make_coverage_node(deps: AgentDeps):  # type: ignore[no-untyped-def]
         output, model_name = await ask_structured(
             model, CoverageLLMOutput, [*messages, HumanMessage(content=closing)]
         )
-        checks = reconcile_amount_checks(
-            reconcile_waiting_checks(
-                validate_checks(
-                    output, known_clauses(records), expected=[c.check for c in wanted], refs=refs
-                ),
-                {c.check: (c.wording_value, c.wording_unit) for c in output.checks},
-                policy_rules,
-                facts,
-            ),
-            payout,
+        stated = {c.check: (c.wording_value, c.wording_unit) for c in output.checks}
+        checks = validate_checks(
+            output, known_clauses(records), expected=[c.check for c in wanted], refs=refs
         )
+        checks = reconcile_waiting_checks(checks, stated, policy_rules, facts)
+        checks = reconcile_co_pay_check(checks, stated, policy_rules)
+        checks = reconcile_amount_checks(checks, payout)
         return {
             "policy_rules": rules,
             "coverage": [c.model_dump(mode="json") for c in checks],

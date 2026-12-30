@@ -1,8 +1,9 @@
-# VERIFY these values against the downloaded policy wording PDFs before final use.
+# POL-AS is checked clause by clause against data/policies/arogya_sanjeevani.pdf (IFFCO-Tokio,
+# UIN IFFHLIP20161V011920); POL-STD and POL-PREM are fictional. After a change here run
+# `python -m data_gen.regrade` (new golden answers, same documents) and re-seed.
 #
 # The generator computes every expected outcome ONLY from this file, so the golden
-# dataset stays consistent with whatever values are put here. Values below are
-# placeholders modelled loosely on common Indian health-insurance wordings.
+# dataset stays consistent with whatever values are put here.
 #
 # Conventions
 #   room_rent_limit / icu_limit : per-day cap = min(percent_of_si_per_day % of SI, max_per_day).
@@ -11,6 +12,7 @@
 #                                 rent exceeds the limit (limit / actual room rent).
 #   sub_limits                  : keyed by diagnosis key (see typical_costs.yaml); unit is
 #                                 per_eye (x number of eyes operated) or per_admission.
+#                                 Optional percent_of_si: the lower of the two applies.
 #   exclusions                  : *_unless_accident entries exclude the claim only when the
 #                                 admission is not accident-related.
 #   specific_disease_waiting    : diagnosis key -> months from policy start.
@@ -20,29 +22,32 @@ policies:
     name: Arogya Sanjeevani Policy (standard product)
     source_pdf: arogya_sanjeevani.pdf
     sum_insured_options: [100000, 200000, 300000, 500000]
-    room_rent_limit:
+    room_rent_limit:   # 4.1 i
       percent_of_si_per_day: 2.0
       max_per_day: 5000
-    icu_limit:
+    icu_limit:   # 4.1 ii
       percent_of_si_per_day: 5.0
       max_per_day: 10000
-    co_pay_percent: 5
-    initial_waiting_days: 30
-    specific_disease_waiting:
+    co_pay_percent: 5   # 9.3
+    initial_waiting_days: 30   # 6.2
+    specific_disease_waiting:   # 6.3
       cataract: 24
       hernia: 24
-      knee_replacement: 24
+      knee_replacement: 48   # 6.3 ii: joint replacement
       cholecystectomy: 24
-    pre_existing_waiting_months: 48
+    pre_existing_waiting_months: 36   # 6.1
     sub_limits:
       cataract:
-        amount: 40000
+        amount: 40000   # 4.3
+        percent_of_si: 25
         unit: per_eye
-    exclusions: [cosmetic_surgery, dental_unless_accident, obesity_treatment]
+    # dental is not excluded: 4.1.1 ii covers dental treatment "necessitated due to disease or injury"
+    exclusions: [cosmetic_surgery, obesity_treatment]   # 7.5, 7.3
     maternity:
       covered: false
       waiting_months: 0
-    proportionate_categories: [room_rent, professional_fees, ot_charges]
+    # 4.1 Note 2: "all other expenses ... with the exception of cost of medicines"
+    proportionate_categories: [room_rent, professional_fees, ot_charges, consumables, diagnostics, other]
 
   - policy_id: POL-STD
     name: Standard Individual Health Plan

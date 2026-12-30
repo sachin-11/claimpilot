@@ -833,3 +833,50 @@ def test_finalize_summary_shows_a_failed_notification_and_its_reason() -> None:
         summarize_update("finalize", update) == "failed: Claim CLM-031 is not linked to a customer."
     )
     assert summarize_update("finalize", {"notification": {"status": "sent_mock"}}) == "sent_mock"
+
+
+def test_co_pay_passes_only_when_the_clause_states_the_percentage_of_the_rules() -> None:
+    from app.agents.relevance import reconcile_co_pay_check
+
+    def result(value: float | None, unit: str | None, start: str = "pass") -> str:
+        check = CoverageCheck(check="co_pay", applies=True, result=start, explanation="e")
+        return reconcile_co_pay_check([check], {"co_pay": (value, unit)}, AS)[0].result
+
+    assert result(5, "percent") == "pass" and result(5, "%") == "pass"
+    assert result(None, None) == "unclear"  # only the definition was cited
+    assert result(10, "percent") == "unclear"  # wording and rules disagree
+    assert result(5, "months") == "unclear"
+    assert result(5, "percent", start="unclear") == "unclear"  # never upgraded
+
+
+def test_clauses_that_do_not_fit_are_left_out_whole() -> None:
+    from app.agents.nodes.coverage import ClauseRefs
+    from app.agents.react import MAX_TOOL_TEXT
+
+    refs = ClauseRefs()
+    clauses = [{"chunk_id": f"id-{i}", "content": "x" * 4000} for i in range(10)]
+    text = refs.render("search_policy", clauses)
+    shown = json.loads(text)  # still valid JSON
+    assert len(text) <= MAX_TOOL_TEXT and 5 <= len(shown) < 10
+    assert set(refs.by_ref) == {c["ref"] for c in shown}  # an unseen clause cannot be cited
+
+
+def test_sub_limit_uses_the_lower_of_the_amount_and_the_share_of_the_sum_insured() -> None:
+    from app.agents.calculator import SubLimit
+
+    cataract = SubLimit(amount=40000, unit="per_eye", percent_of_si=25)
+    assert cataract.limit(Decimal(100000)) == Decimal("25000.00")
+    assert cataract.limit(Decimal(500000)) == Decimal("40000.00")
+    assert SubLimit(amount=30000).limit(Decimal(50000)) == Decimal("30000.00")
+
+
+def test_a_drug_labelled_consumable_counts_as_medicine() -> None:
+    from app.agents.facts import rule_category
+
+    def category(label: str, description: str) -> str:
+        return rule_category({"category": label, "description": description})
+
+    assert category("consumables", "IV Fluids (NS / RL) 500 ml") == "medicines"
+    assert category("other", "Injection Ceftriaxone 1 g") == "medicines"
+    assert category("consumables", "IV Cannula, Syringes & Infusion Sets") == "consumables"
+    assert category("diagnostics", "Tablet count test") == "diagnostics"

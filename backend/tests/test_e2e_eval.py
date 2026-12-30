@@ -558,7 +558,8 @@ def test_findings_rank_layers_and_compare_table(tmp_path) -> None:
     result = load_result(fake_results(tmp_path))
     both = render_compare([result, {**result, "config": {"name": "other", "description": "d"}}])
     assert (
-        "| Decision accuracy | 50.0% | 50.0% |" in both and "| metric | default | other |" in both
+        "| Decision accuracy | 50.0% [9-91] | 50.0% [9-91] |" in both
+        and "| metric | default | other |" in both
     )
     assert "## Resume-ready numbers" in render_report(result)
 
@@ -642,3 +643,16 @@ def test_anthropic_model_needs_a_key_and_sends_no_temperature() -> None:
         Settings(anthropic_api_key=SecretStr("sk-ant-test")), temperature=0
     )
     assert model.model == "claude-haiku-5-5" and model.temperature is None
+
+
+def test_workspace_header_is_sent_only_when_configured() -> None:
+    from pydantic import SecretStr
+
+    from app.core.config import Settings
+    from app.core.llm import build_anthropic_chat_model
+
+    key = SecretStr("sk-ant-test")
+    scoped = build_anthropic_chat_model(Settings(anthropic_api_key=key, anthropic_workspace_id=""))
+    assert not scoped.default_headers
+    model = build_anthropic_chat_model(Settings(anthropic_api_key=key, anthropic_workspace_id="w1"))
+    assert model.default_headers == {"anthropic-workspace-id": "w1"}

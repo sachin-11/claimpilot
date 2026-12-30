@@ -22,6 +22,11 @@ How to decide:
   work out the comparison; set result to your best reading (pass when the elapsed time is at least
   the period, e.g. 27 months vs 24 months; fail when it is shorter, e.g. 22 months vs 24 months), and
   use months_from_policy_start_to_admission / days_from_policy_start_to_admission as given.
+- co_pay: find the clause that states the percentage, and give it in wording_value with wording_unit
+  "percent". A clause that only defines what a co-payment is does not state the rule: search again,
+  and if no clause gives the percentage the result is unclear.
+- sub_limit: in policy_rules a sub-limit with both `amount` and `percent_of_si` means the lower of the
+  two, so a clause such as "25% of Sum Insured or Rs 40,000, whichever is lower" agrees with it.
 - exclusion: if a clause excludes a category (e.g. cosmetic surgery, dental, obesity) and the diagnosis or
   procedure clearly belongs to it and no exception in the clause applies (check is_accident), the
   result is fail, not unclear.

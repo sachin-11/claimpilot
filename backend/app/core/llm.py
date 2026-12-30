@@ -397,6 +397,8 @@ def build_anthropic_chat_model(
         raise RuntimeError("ANTHROPIC_API_KEY is not set (needed for the evaluation runs)")
     kwargs.pop("temperature", None)
     callbacks = [ProviderLoggingHandler(), *kwargs.pop("callbacks", [])]
+    if workspace := settings.anthropic_workspace_id.strip():
+        kwargs.setdefault("default_headers", {"anthropic-workspace-id": workspace})
     return EvalChatAnthropic(
         model=settings.anthropic_model,
         api_key=settings.anthropic_api_key,

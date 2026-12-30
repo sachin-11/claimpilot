@@ -109,6 +109,9 @@ _DAYS_PER = {
 }  # fmt: skip
 
 
+_PERCENT_UNITS = {"percent", "%", "percentage", "per cent"}
+
+
 def _waiting_rule(name: str, rules: PolicyRules, facts: ClaimFacts) -> tuple[float, float] | None:
     """(required days, elapsed days) for a waiting check, from the rules and dates. None = not
     decidable here (accident exemption, missing dates, no rule)."""
@@ -174,6 +177,33 @@ def reconcile_waiting_checks(
             check = check.model_copy(
                 update={"result": result, "explanation": f"{check.explanation} [{suffix}]"}
             )
+        fixed.append(check)
+    return fixed
+
+
+def reconcile_co_pay_check(
+    checks: list[CoverageCheck],
+    stated: dict[str, tuple[float | None, str | None]],
+    rules: PolicyRules,
+) -> list[CoverageCheck]:
+    """Co-pay: the cited clause must state the percentage the calculator deducts. Without this, a
+    clause that only DEFINES co-payment ("a specified percentage") was accepted as proof of 5%."""
+    fixed: list[CoverageCheck] = []
+    for check in checks:
+        if check.check == "co_pay" and check.result != "unclear":
+            value, unit = stated.get("co_pay", (None, None))
+            note = None
+            if value is None or (unit or "").strip().lower() not in _PERCENT_UNITS:
+                note = "The clause's co-payment percentage was not stated, so this is unclear."
+            elif abs(value - rules.co_pay_percent) > 0.01:
+                note = (
+                    f"The wording states {value:g}% but the policy rules use "
+                    f"{rules.co_pay_percent:g}%: needs review."
+                )
+            if note:
+                check = check.model_copy(
+                    update={"result": "unclear", "explanation": f"{check.explanation} [{note}]"}
+                )
         fixed.append(check)
     return fixed
 

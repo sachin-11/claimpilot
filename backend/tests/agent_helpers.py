@@ -233,6 +233,7 @@ def passing_coverage(
             CoverageCheckLLM(
                 check="co_pay", applies=True, result="pass",
                 explanation="A 5% co-payment applies.", chunk_ids=cited,
+                wording_value=5, wording_unit="percent",
             ),
             *(extra or []),
         ]
